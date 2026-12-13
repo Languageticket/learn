@@ -22,4 +22,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://learn.languageticket.com/sitemap.xml
+Sitemap: https://www.languageticket.com/learn/sitemap.xml
