@@ -31,11 +31,12 @@
   a{color:var(--ink);text-decoration:none;font-weight:700}
   .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--acid);border:1px solid var(--ink);font-weight:800}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:22px}
-  .card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fafaf7}
+  .card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fafaf7;overflow-wrap:anywhere}
   .tag{font-size:11px;font-weight:800;text-transform:uppercase;color:#806000}
   .card h2{margin:6px 0;font-size:19px}
   .card p{margin:0;color:var(--muted);font-size:14px}
   footer{border-top:1px solid var(--ink);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .lang-links{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%}
 </style>
 <link rel="manifest" href="/manifest.webmanifest?v=6">
 <link rel="shortcut icon" href="/favicon.ico?v=6">
@@ -86,7 +87,7 @@
 </main>
 <footer>
   <span>© 2026 LanguageTicket · <a href="/articles/">619 Full English Research Articles →</a></span>
-  <span><a href="/" style="margin-inline:5px">English</a><a href="/ar" style="margin-inline:5px">العربية</a><a href="/fr" style="margin-inline:5px">Français</a><a href="/de" style="margin-inline:5px">Deutsch</a><a href="/es" style="margin-inline:5px">Español</a><a href="/it" style="margin-inline:5px">Italiano</a><a href="/pt" style="margin-inline:5px">Português</a><a href="/tr" style="margin-inline:5px">Türkçe</a><a href="/ru" style="margin-inline:5px">Русский</a><a href="/zh-CN" style="margin-inline:5px">简体中文</a><a href="/ja" style="margin-inline:5px">日本語</a><a href="/ko" style="margin-inline:5px">한국어</a><a href="/hi" style="margin-inline:5px">हिन्दी</a></span>
+  <span class="lang-links"><a href="/">English</a><a href="/ar">العربية</a><a href="/fr">Français</a><a href="/de">Deutsch</a><a href="/es">Español</a><a href="/it">Italiano</a><a href="/pt">Português</a><a href="/tr">Türkçe</a><a href="/ru">Русский</a><a href="/zh-CN">简体中文</a><a href="/ja">日本語</a><a href="/ko">한국어</a><a href="/hi">हिन्दी</a></span>
 </footer>
 </body>
 </html>
