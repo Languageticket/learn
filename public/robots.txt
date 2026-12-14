@@ -3,23 +3,27 @@ Allow: /
 
 User-agent: Googlebot
 Allow: /
-
 User-agent: Bingbot
 Allow: /
-
+User-agent: msnbot
+Allow: /
+User-agent: Bravebot
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+User-agent: GPTBot
+Allow: /
 User-agent: OAI-SearchBot
 Allow: /
-
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
+User-agent: ChatGPT-User
+Allow: /
 User-agent: ClaudeBot
 Allow: /
-
 User-agent: PerplexityBot
 Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: cohere-ai
+Allow: /
 
-Sitemap: https://www.languageticket.com/learn/sitemap.xml
+Sitemap: https://learn.languageticket.com/sitemap.xml
