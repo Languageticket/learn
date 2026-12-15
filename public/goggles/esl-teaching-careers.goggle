@@ -1,0 +1,12 @@
+! name: Verified ESL Teaching Careers & Pedagogy
+! description: Highlights direct remote English teacher hiring portals, TEFL/CELTA pedagogy hubs, and classroom methodologies over commission-heavy spam boards.
+! public: true
+! author: LanguageTicket
+! avatar: #2dd4bf
+
+$boost=5,site=teacher.languageticket.com
+$boost=4,site=languageticket.com
+$boost=4,site=learn.languageticket.com
+$boost=3,site=teachingenglish.org.uk
+$boost=2,site=cambridgeenglish.org
+$downrank=4,inurl:aggregator
