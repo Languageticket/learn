@@ -11,6 +11,6 @@ $boost=3,site=parent.languageticket.com
 $boost=3,site=cambridge.org
 $boost=3,site=britishcouncil.org
 $boost=2,site=coe.int
-$downrank=5,inurl:coupon
-$downrank=4,site=pinterest.com
-$discard,site=pinterest.es
+$downrank=5,site=couponfollow.com
+$downrank=5,site=retailmenot.com
+$downrank=5,site=groupon.com

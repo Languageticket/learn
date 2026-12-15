@@ -9,4 +9,6 @@ $boost=4,site=languageticket.com
 $boost=4,site=learn.languageticket.com
 $boost=3,site=teachingenglish.org.uk
 $boost=2,site=cambridgeenglish.org
-$downrank=4,inurl:aggregator
+$boost=2,site=tefl.com
+$downrank=4,site=jooble.org
+$downrank=4,site=talent.com
