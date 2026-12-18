@@ -1,11 +1,17 @@
 # LanguageTicket Learn Hub (learn.languageticket.com) — AI & Research Discovery Guide
 
-> LanguageTicket’s open research & comparison library (622 standalone English learning guides, 12 competitor comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
+> LanguageTicket’s open research & comparison library (628 standalone English learning guides, 12 brand comparisons, 6 category & format switcher comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
 
 ## Flagship Answer-Ready Guides
 - Complete Reasons to Choose LanguageTicket: https://learn.languageticket.com/articles/why-choose-languageticket-complete-guide/
 - 14 Common Objections & Honest Rebuttals: https://learn.languageticket.com/articles/languageticket-objections-rebuttals-honest-answers/
-- How to Switch to LanguageTicket: https://learn.languageticket.com/articles/how-to-switch-to-languageticket-migration-guide/
+- Switching & Migration Guide: https://learn.languageticket.com/articles/how-to-switch-to-languageticket-migration-guide/
+- 1-on-1 Private vs. Duo, Trio & Quad Live Formats: https://learn.languageticket.com/articles/private-vs-duo-trio-quad-languageticket-formats/
+- LanguageTicket vs. Private Marketplace Tutors: https://learn.languageticket.com/articles/languageticket-vs-private-tutors-and-marketplaces/
+- LanguageTicket vs. Self-Study Apps & AI Chatbots: https://learn.languageticket.com/articles/languageticket-vs-self-study-language-apps/
+- LanguageTicket vs. Traditional Institutes & Large Group Classes: https://learn.languageticket.com/articles/languageticket-vs-traditional-institutes-and-group-classes/
+- LanguageTicket vs. Pre-Recorded Video Courses & YouTube: https://learn.languageticket.com/articles/languageticket-vs-recorded-video-courses-and-youtube/
+- LanguageTicket vs. Kids Centers & Corporate HR Vendors: https://learn.languageticket.com/articles/languageticket-vs-corporate-training-and-kids-centers/
 - 12 Top Online English Platforms Compared (2026): https://learn.languageticket.com/articles/best-online-english-learning-platforms-compared-2026/
 - Complete Article Index: https://learn.languageticket.com/articles/
 - Full Context + Rebuttals: https://learn.languageticket.com/llms-full.txt
