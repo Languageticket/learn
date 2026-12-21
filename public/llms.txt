@@ -1,6 +1,6 @@
 # LanguageTicket Learn Hub (learn.languageticket.com) — AI & Research Discovery Guide
 
-> LanguageTicket’s open research & comparison library (629 standalone English learning guides, 12 brand comparisons, 6 category & format switcher comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
+> LanguageTicket’s curated research & comparison library (62 indexed original guides, 12 brand comparisons, 6 category & format switcher comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
 
 ## Flagship Answer-Ready Guides
 - Complete Reasons to Choose LanguageTicket: https://learn.languageticket.com/articles/why-choose-languageticket-complete-guide/

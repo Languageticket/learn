@@ -138,6 +138,7 @@ export function renderStandaloneArticle({
   canonicalOverride = null,
   rssUrl = `${LEARN_ORIGIN}/rss.xml`,
   switchLink = null,
+  robotsMeta = 'index,follow,max-image-preview:large,max-snippet:-1',
 }) {
   const ui = UI_COPY[lang] || UI_COPY.en;
   const isRtl = ui.dir === 'rtl';
@@ -205,7 +206,7 @@ export function renderStandaloneArticle({
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="robots" content="${esc(robotsMeta)}">
 <title>${docTitle}</title>
 <meta name="description" content="${cleanDesc}">
 <link rel="canonical" href="${esc(canonical)}">
