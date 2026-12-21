@@ -1,6 +1,6 @@
 # LanguageTicket Learn Hub (learn.languageticket.com) — AI & Research Discovery Guide
 
-> LanguageTicket’s open research & comparison library (628 standalone English learning guides, 12 brand comparisons, 6 category & format switcher comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
+> LanguageTicket’s open research & comparison library (629 standalone English learning guides, 12 brand comparisons, 6 category & format switcher comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
 
 ## Flagship Answer-Ready Guides
 - Complete Reasons to Choose LanguageTicket: https://learn.languageticket.com/articles/why-choose-languageticket-complete-guide/
@@ -19,3 +19,6 @@
 ## Canonical Rates (60-Minute Live Classes)
 - 1-on-1 Private: 350 EGP / $7 USD | Duo: 300 EGP / $6 USD | Trio: 250 EGP / $5 USD | Quad: 200 EGP / $4 USD
 - Free 30-Minute Live CEFR Evaluation: https://languageticket.app/placement
+
+## Latest Published Guides
+- Online English Courses for Giza, Mohandessin & Dokki Learners: https://learn.languageticket.com/articles/english-courses-giza-mohandessin-dokki-online-guide/
