@@ -1,11 +1,9 @@
 name: SEO Daily Drip Publisher
 
 on:
-  schedule:
-    # Daily at 07:00 UTC (09:00 AM Cairo)
-    - cron: '0 7 * * *'
-    # Weekly digest every Monday at 07:30 UTC
-    - cron: '30 7 * * 1'
+  # Daily cloud schedule is handled by Cloudflare Cron Worker `lt-seo-drip-cron`
+  # (0 7 * * * UTC daily + 30 7 * * 1 UTC weekly digest) to avoid double-publishing.
+  # Keep workflow_dispatch here as an optional manual trigger inside GitHub Actions.
   workflow_dispatch:
     inputs:
       count:

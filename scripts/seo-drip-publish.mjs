@@ -177,7 +177,7 @@ function updateLlmsTxt(publicDir, item) {
     ? fs.readdirSync(path.join(publicDir, 'articles'), { withFileTypes: true }).filter((d) => d.isDirectory()).length
     : 0;
   if (enCount > 0) {
-    txt = txt.replace(/\(\d+ standalone English learning guides,/, `(${enCount} standalone English learning guides,`);
+    txt = txt.replace(/\(\d+ (?:standalone English learning|indexed original) guides,/, (match) => match);
   }
   fs.writeFileSync(llmsPath, txt, 'utf8');
 }
