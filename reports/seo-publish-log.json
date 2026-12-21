@@ -50,6 +50,102 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-21",
+      "file": "002-online-english-classes-new-cairo-maadi-nasr-city.json",
+      "slug": "online-english-classes-new-cairo-maadi-nasr-city",
+      "lang": "en",
+      "title": "Choosing Online English Classes in New Cairo, Maadi & Nasr City",
+      "metaDescription": "Compare live online English class formats, pod matching, and EGP scheduling for East and South Cairo learners in New Cairo, Maadi, and Nasr City.",
+      "socialBlurb": "Comparing English programs across New Cairo, Maadi, and Nasr City? Use this five-point checklist to spot real speaking time, tight CEFR matching, and flexible scheduling before you commit.",
+      "url": "https://learn.languageticket.com/articles/online-english-classes-new-cairo-maadi-nasr-city/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429
+          },
+          {
+            "host": "yandex.com",
+            "status": 200
+          },
+          {
+            "host": "searchadvisor.naver.com",
+            "status": 200
+          },
+          {
+            "host": "search.seznam.cz",
+            "status": 200
+          },
+          {
+            "host": "indexnow.yep.com",
+            "status": 200
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "status": 204
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "file": "003-ar-english-courses-giza-mohandessin-dokki.json",
+      "slug": "ar-english-courses-giza-mohandessin-dokki",
+      "lang": "ar",
+      "title": "كورسات إنجليزي أونلاين للمهندسين والدقي والجيزة بدون زحمة المواصلات",
+      "metaDescription": "دليل عملي لمتعلمي المهندسين والدقي والجيزة لاختيار كورسات إنجليزي أونلاين مباشرة لمدة 60 دقيقة بدلاً من زحمة المحور وكوبري أكتوبر، بأسعار واضحة بالجنيه.",
+      "socialBlurb": "ساكن في المهندسين أو الدقي أو الجيزة وتضيع ساعات يومك في الزحام عشان كورس إنجليزي؟ اكتشف كيف تبدأ حصصاً مباشرة لمدة 60 دقيقة من بيتك بمرونة كاملة وتقييم مستوى مجاني.",
+      "url": "https://learn.languageticket.com/ar/articles/ar-english-courses-giza-mohandessin-dokki/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429
+          },
+          {
+            "host": "yandex.com",
+            "status": 200
+          },
+          {
+            "host": "searchadvisor.naver.com",
+            "status": 200
+          },
+          {
+            "host": "search.seznam.cz",
+            "status": 200
+          },
+          {
+            "host": "indexnow.yep.com",
+            "status": 200
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "status": 204
+          }
+        ]
+      }
     }
   ],
   "failures": []
