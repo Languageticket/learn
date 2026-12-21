@@ -1,0 +1,300 @@
+#!/usr/bin/env node
+/**
+ * Optional Auto-Distributor & Weekly Digest for LanguageTicket SEO Drip.
+ * Every channel activates ONLY when its secret env vars are present.
+ * Enforces: zero prices in social blurbs, UTM tracking, max 2 posts/channel/day,
+ * canonical_url / originalArticleURL on syndication platforms.
+ *
+ * Usage:
+ *   node scripts/seo-distribute.mjs
+ *   node scripts/seo-distribute.mjs --dry-run
+ *   node scripts/seo-distribute.mjs --weekly-digest
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { hasPriceInSocial, resolveLearnPaths } from './seo-quality-gate.mjs';
+
+const MAX_PER_CHANNEL_PER_DAY = 2;
+
+function readJsonSafe(fp, fallback) {
+  if (!fs.existsSync(fp)) return fallback;
+  try { return JSON.parse(fs.readFileSync(fp, 'utf8')); } catch { return fallback; }
+}
+
+function writeJson(fp, obj) {
+  fs.mkdirSync(path.dirname(fp), { recursive: true });
+  fs.writeFileSync(fp, JSON.stringify(obj, null, 2) + '\n', 'utf8');
+}
+
+export function withUtm(baseUrl, source, slug, medium = 'social') {
+  const u = new URL(baseUrl);
+  u.searchParams.set('utm_source', source);
+  u.searchParams.set('utm_medium', medium);
+  u.searchParams.set('utm_campaign', 'seo_drip');
+  u.searchParams.set('utm_content', slug);
+  return u.toString();
+}
+
+export function countPostsToday(distLog, channel, today) {
+  return (distLog.posts || []).filter((p) => p.channel === channel && p.date === today && p.status === 'posted').length;
+}
+
+export function buildDevtoPayload(entry) {
+  const utmUrl = withUtm(entry.url, 'devto', entry.slug, 'syndication');
+  return {
+    article: {
+      title: entry.title,
+      published: true,
+      canonical_url: entry.url,
+      description: entry.metaDescription,
+      tags: ['english', 'learning', 'career', 'education'],
+      body_markdown: `${entry.metaDescription}\n\n${entry.socialBlurb}\n\nRead the full guide (with comparison matrix, examples, and FAQ) on LanguageTicket Learn:\n\n[${entry.title}](${utmUrl})\n\n---\n*Originally published on [LanguageTicket Learn](https://learn.languageticket.com/).*`,
+    },
+  };
+}
+
+export function buildHashnodePayload(entry, publicationId) {
+  const utmUrl = withUtm(entry.url, 'hashnode', entry.slug, 'syndication');
+  return {
+    query: `mutation PublishPost($input: PublishPostInput!) { publishPost(input: $input) { post { id url } } }`,
+    variables: {
+      input: {
+        publicationId,
+        title: entry.title,
+        subtitle: entry.metaDescription,
+        originalArticleURL: entry.url,
+        contentMarkdown: `${entry.metaDescription}\n\n${entry.socialBlurb}\n\nRead the full guide on [LanguageTicket Learn](${utmUrl}).`,
+        tags: [{ slug: 'education', name: 'Education' }],
+      },
+    },
+  };
+}
+
+function loadEnvFromDevVars() {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const dv = path.join(root, '.dev.vars');
+  if (!fs.existsSync(dv)) return;
+  for (const line of fs.readFileSync(dv, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
+    if (m && !process.env[m[1]]) {
+      process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
+    }
+  }
+}
+
+async function postFacebook(entry, env) {
+  const link = withUtm(entry.url, 'facebook', entry.slug, 'social');
+  const message = `${entry.socialBlurb}\n\n${link}`;
+  const res = await fetch(`https://graph.facebook.com/v21.0/${env.META_PAGE_ID}/feed`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, link, access_token: env.META_PAGE_ACCESS_TOKEN }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`facebook_${res.status}:${data?.error?.message || 'error'}`);
+  return { remoteId: data.id };
+}
+
+async function postBluesky(entry, env) {
+  const authRes = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identifier: env.BLUESKY_HANDLE, password: env.BLUESKY_APP_PASSWORD }),
+  });
+  const session = await authRes.json().catch(() => ({}));
+  if (!authRes.ok || !session.accessJwt) throw new Error(`bluesky_auth_${authRes.status}`);
+
+  const link = withUtm(entry.url, 'bluesky', entry.slug, 'social');
+  const prefix = entry.socialBlurb.slice(0, 220).trim();
+  const fullText = `${prefix}\n\n${link}`;
+  const byteStart = Buffer.byteLength(`${prefix}\n\n`, 'utf8');
+  const byteEnd = byteStart + Buffer.byteLength(link, 'utf8');
+
+  const postRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.accessJwt}`,
+    },
+    body: JSON.stringify({
+      repo: session.did,
+      collection: 'app.bsky.feed.post',
+      record: {
+        $type: 'app.bsky.feed.post',
+        text: fullText,
+        createdAt: new Date().toISOString(),
+        facets: [{
+          index: { byteStart, byteEnd },
+          features: [{ $type: 'app.bsky.richtext.facet#link', uri: link }],
+        }],
+      },
+    }),
+  });
+  const data = await postRes.json().catch(() => ({}));
+  if (!postRes.ok) throw new Error(`bluesky_post_${postRes.status}`);
+  return { remoteId: data.uri };
+}
+
+async function postDevto(entry, env) {
+  if (entry.lang !== 'en') return { skipped: 'english_only_channel' };
+  const res = await fetch('https://dev.to/api/articles', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'api-key': env.DEVTO_API_KEY,
+    },
+    body: JSON.stringify(buildDevtoPayload(entry)),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`devto_${res.status}:${data.error || 'error'}`);
+  return { remoteId: String(data.id || ''), remoteUrl: data.url };
+}
+
+async function postHashnode(entry, env) {
+  if (entry.lang !== 'en') return { skipped: 'english_only_channel' };
+  const res = await fetch('https://gql.hashnode.com/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: env.HASHNODE_API_KEY,
+    },
+    body: JSON.stringify(buildHashnodePayload(entry, env.HASHNODE_PUBLICATION_ID)),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.errors?.length) throw new Error(`hashnode_${res.status}`);
+  const post = data?.data?.publishPost?.post;
+  return { remoteId: post?.id, remoteUrl: post?.url };
+}
+
+export async function distributeEntries(options = {}) {
+  loadEnvFromDevVars();
+  const env = options.env || process.env;
+  const dryRun = Boolean(options.dryRun);
+  const today = options.today || new Date().toISOString().slice(0, 10);
+  const paths = resolveLearnPaths();
+  const pubLogPath = options.pubLogPath || paths.logPath;
+  const distLogPath = options.distLogPath || path.join(path.dirname(pubLogPath), 'seo-distribution-log.json');
+
+  const pubLog = readJsonSafe(pubLogPath, { entries: [], failures: [] });
+  const distLog = readJsonSafe(distLogPath, { posts: [] });
+  const candidates = options.entries || (pubLog.entries || []).filter((e) => e.date === today);
+
+  const channels = [
+    { name: 'facebook', enabled: Boolean(env.META_PAGE_ID && env.META_PAGE_ACCESS_TOKEN), fn: postFacebook },
+    { name: 'bluesky', enabled: Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD), fn: postBluesky },
+    { name: 'devto', enabled: Boolean(env.DEVTO_API_KEY), fn: postDevto },
+    { name: 'hashnode', enabled: Boolean(env.HASHNODE_API_KEY && env.HASHNODE_PUBLICATION_ID), fn: postHashnode },
+  ];
+
+  const results = [];
+  for (const entry of candidates) {
+    if (hasPriceInSocial(entry.socialBlurb)) {
+      results.push({ slug: entry.slug, channel: 'all', status: 'blocked_price_in_social' });
+      continue;
+    }
+    for (const ch of channels) {
+      if (!ch.enabled) {
+        results.push({ slug: entry.slug, channel: ch.name, status: 'skipped_unconfigured' });
+        continue;
+      }
+      const already = (distLog.posts || []).some((p) => p.channel === ch.name && p.slug === entry.slug && p.status === 'posted');
+      if (already) {
+        results.push({ slug: entry.slug, channel: ch.name, status: 'skipped_already_posted' });
+        continue;
+      }
+      if (countPostsToday(distLog, ch.name, today) >= MAX_PER_CHANNEL_PER_DAY) {
+        results.push({ slug: entry.slug, channel: ch.name, status: 'skipped_daily_cap' });
+        continue;
+      }
+      if (dryRun) {
+        results.push({ slug: entry.slug, channel: ch.name, status: 'dry_run_ready' });
+        continue;
+      }
+      try {
+        const res = await ch.fn(entry, env);
+        if (res.skipped) {
+          results.push({ slug: entry.slug, channel: ch.name, status: `skipped_${res.skipped}` });
+          continue;
+        }
+        const rec = { date: today, slug: entry.slug, channel: ch.name, status: 'posted', ...res };
+        distLog.posts.push(rec);
+        results.push(rec);
+      } catch (e) {
+        const rec = { date: today, slug: entry.slug, channel: ch.name, status: 'error', error: String(e?.message || e) };
+        distLog.posts.push(rec);
+        results.push(rec);
+      }
+    }
+  }
+
+  if (!dryRun) writeJson(distLogPath, distLog);
+  console.log(JSON.stringify({ today, results }, null, 2));
+  return { today, results };
+}
+
+async function runWeeklyDigest() {
+  loadEnvFromDevVars();
+  const paths = resolveLearnPaths();
+  const pubLog = readJsonSafe(paths.logPath, { entries: [], failures: [] });
+  const distLog = readJsonSafe(path.join(path.dirname(paths.logPath), 'seo-distribution-log.json'), { posts: [] });
+  const since = new Date(Date.now() - 7 * 86400 * 1000).toISOString().slice(0, 10);
+  const weekPubs = (pubLog.entries || []).filter((e) => e.date >= since);
+  const weekFails = (pubLog.failures || []).filter((f) => f.date >= since);
+  const weekDist = (distLog.posts || []).filter((p) => p.date >= since);
+  const remaining = fs.existsSync(paths.queueDir)
+    ? fs.readdirSync(paths.queueDir).filter((f) => f.endsWith('.json')).length
+    : 0;
+
+  let brokenUrls = [];
+  for (const p of weekPubs.slice(-10)) {
+    try {
+      const r = await fetch(p.url, { method: 'HEAD' });
+      if (r.status >= 400) brokenUrls.push(`${p.url} (${r.status})`);
+    } catch {
+      brokenUrls.push(`${p.url} (network_error)`);
+    }
+  }
+
+  const byChannel = {};
+  for (const d of weekDist) {
+    byChannel[d.channel] = byChannel[d.channel] || { posted: 0, error: 0 };
+    if (d.status === 'posted') byChannel[d.channel].posted++;
+    if (d.status === 'error') byChannel[d.channel].error++;
+  }
+
+  const digest = [
+    `📊 LanguageTicket SEO Drip — Weekly Digest (since ${since})`,
+    `• Published: ${weekPubs.length} article(s)`,
+    `• Gate failures: ${weekFails.length}`,
+    `• Queue remaining: ${remaining} day(s)`,
+    `• Broken URLs (checked ${Math.min(10, weekPubs.length)}): ${brokenUrls.length ? brokenUrls.join(', ') : '0'}`,
+    `• Distribution: ${Object.keys(byChannel).length ? JSON.stringify(byChannel) : 'no active social channels configured'}`,
+  ].join('\n');
+  console.log(digest);
+
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_FOUNDER_CHAT_ID) {
+    await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: process.env.TELEGRAM_FOUNDER_CHAT_ID, text: digest }),
+    }).catch(() => {});
+  }
+  if (process.env.DISCORD_ESCALATION_WEBHOOK) {
+    await fetch(process.env.DISCORD_ESCALATION_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: digest }),
+    }).catch(() => {});
+  }
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const args = process.argv.slice(2);
+  if (args.includes('--weekly-digest')) {
+    runWeeklyDigest().catch((e) => { console.error(e); process.exit(1); });
+  } else {
+    distributeEntries({ dryRun: args.includes('--dry-run') }).catch((e) => { console.error(e); process.exit(1); });
+  }
+}

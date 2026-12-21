@@ -1,0 +1,92 @@
+name: SEO Daily Drip Publisher
+
+on:
+  schedule:
+    # Daily at 07:00 UTC (09:00 AM Cairo)
+    - cron: '0 7 * * *'
+    # Weekly digest every Monday at 07:30 UTC
+    - cron: '30 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of articles to publish (1 or 2)'
+        required: false
+        default: '1'
+      dry_run:
+        description: 'Dry run only (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-drip-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.SEO_DRIP_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run daily drip publisher
+        if: github.event.schedule != '30 7 * * 1'
+        env:
+          SEO_DRIP_ENABLED: ${{ vars.SEO_DRIP_ENABLED || 'true' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_FOUNDER_CHAT_ID: ${{ secrets.TELEGRAM_FOUNDER_CHAT_ID }}
+          DISCORD_ESCALATION_WEBHOOK: ${{ secrets.DISCORD_ESCALATION_WEBHOOK }}
+        run: |
+          COUNT="${{ github.event.inputs.count || '1' }}"
+          DRY="${{ github.event.inputs.dry_run || 'false' }}"
+          ARGS="--count=${COUNT} --ping"
+          if [ "$DRY" = "true" ]; then
+            ARGS="--count=${COUNT} --dry-run"
+          fi
+          node scripts/seo-drip-publish.mjs $ARGS
+
+      - name: Run optional auto-distribution
+        if: github.event.schedule != '30 7 * * 1' && github.event.inputs.dry_run != 'true'
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_FOUNDER_CHAT_ID: ${{ secrets.TELEGRAM_FOUNDER_CHAT_ID }}
+          DISCORD_ESCALATION_WEBHOOK: ${{ secrets.DISCORD_ESCALATION_WEBHOOK }}
+        run: node scripts/seo-distribute.mjs
+
+      - name: Send weekly digest
+        if: github.event.schedule == '30 7 * * 1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_FOUNDER_CHAT_ID: ${{ secrets.TELEGRAM_FOUNDER_CHAT_ID }}
+          DISCORD_ESCALATION_WEBHOOK: ${{ secrets.DISCORD_ESCALATION_WEBHOOK }}
+        run: node scripts/seo-distribute.mjs --weekly-digest
+
+      - name: Commit & push published article
+        if: github.event.schedule != '30 7 * * 1' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "lt-seo-bot"
+          git config user.email "notifications@languageticket.app"
+          git add public/ content-queue/ reports/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(seo-drip): publish daily article ($(date -u +%Y-%m-%d))"
+          git push origin main
