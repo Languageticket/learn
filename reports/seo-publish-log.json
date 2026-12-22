@@ -146,6 +146,54 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-22",
+      "file": "004-online-english-courses-alexandria-smouha-gleem.json",
+      "slug": "online-english-courses-alexandria-smouha-gleem",
+      "lang": "en",
+      "title": "Live Online English Courses for Alexandria Students & Professionals",
+      "metaDescription": "Skip Corniche congestion and winter rain delays. A practical guide to live 60-minute English classes for Smouha, Gleem, Stanley, and Alexandria learners.",
+      "socialBlurb": "From rainy winter detours in Smouha to packed summer Corniche traffic, Alexandria learners share how live online classes keep speaking habits steady year-round across campus and coastal careers.",
+      "url": "https://learn.languageticket.com/articles/online-english-courses-alexandria-smouha-gleem/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429
+          },
+          {
+            "host": "yandex.com",
+            "status": 200
+          },
+          {
+            "host": "searchadvisor.naver.com",
+            "status": 200
+          },
+          {
+            "host": "search.seznam.cz",
+            "status": 429
+          },
+          {
+            "host": "indexnow.yep.com",
+            "status": 200
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "status": 204
+          }
+        ]
+      }
     }
   ],
   "failures": []
