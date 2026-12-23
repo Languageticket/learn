@@ -495,6 +495,24 @@
     });
   }
 
+  function initAnalytics() {
+    try {
+      const c = localStorage.getItem('lt_cookie_consent');
+      if (c === 'essential_only' || c === 'rejected') return;
+    } catch {}
+    const id = 'G-CPD65FS01T';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    }
+  }
+
   initTheme();
   initNav();
   initArticleUx();
@@ -502,4 +520,5 @@
   initSearch();
   initQuiz();
   initDiscountPopup();
+  initAnalytics();
 })();
