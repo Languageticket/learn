@@ -194,6 +194,54 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-23",
+      "file": "005-pay-online-english-classes-egypt-egp-meeza-wallets.json",
+      "slug": "pay-online-english-classes-egypt-egp-meeza-wallets",
+      "lang": "en",
+      "title": "Pay for Online English Classes in Egypt in EGP: Cards, Meeza & Wallets",
+      "metaDescription": "Avoid declined international cards and hidden FX fees. Pay for live English classes in Egypt in EGP via Kashier, Meeza, bank cards, and wallets.",
+      "socialBlurb": "Tired of declined international cards when trying to book English lessons from Egypt? Here is a practical guide to smooth local checkout using domestic bank cards, Meeza, and mobile wallets.",
+      "url": "https://learn.languageticket.com/articles/pay-online-english-classes-egypt-egp-meeza-wallets/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429
+          },
+          {
+            "host": "yandex.com",
+            "status": 200
+          },
+          {
+            "host": "searchadvisor.naver.com",
+            "status": 200
+          },
+          {
+            "host": "search.seznam.cz",
+            "status": 429
+          },
+          {
+            "host": "indexnow.yep.com",
+            "status": 200
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "status": 204
+          }
+        ]
+      }
     }
   ],
   "failures": []
