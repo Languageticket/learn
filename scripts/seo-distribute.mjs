@@ -16,6 +16,15 @@ import { fileURLToPath } from 'node:url';
 import { hasPriceInSocial, resolveLearnPaths } from './seo-quality-gate.mjs';
 
 const MAX_PER_CHANNEL_PER_DAY = 2;
+const LEARN_ORIGIN = 'https://learn.languageticket.com';
+const PERSONA_OG_IMAGES = {
+  students: `${LEARN_ORIGIN}/images/spoken-english.webp`,
+  parents: `${LEARN_ORIGIN}/images/kids-picture-cards.webp`,
+  teachers: `${LEARN_ORIGIN}/images/teachers-workshop.webp`,
+  organizations: `${LEARN_ORIGIN}/images/corporate-workplace.webp`,
+  affiliates: `${LEARN_ORIGIN}/images/edtech-laptop.webp`,
+  compare: `${LEARN_ORIGIN}/images/cefr-review.webp`,
+};
 
 function readJsonSafe(fp, fallback) {
   if (!fs.existsSync(fp)) return fallback;
@@ -69,6 +78,143 @@ export function buildHashnodePayload(entry, publicationId) {
       },
     },
   };
+}
+
+export function buildPinterestPayload(entry, boardId) {
+  const link = withUtm(entry.url, 'pinterest', entry.slug, 'social');
+  const personaKey = String(entry.persona || 'students').toLowerCase();
+  const isAr = String(entry.lang || '').toLowerCase() === 'ar';
+  const defaultPin = isAr
+    ? 'https://www.languageticket.com/pinterest-assets/v2/pin-v2-16-ar-free-cefr.webp'
+    : (PERSONA_OG_IMAGES[personaKey] || 'https://www.languageticket.com/pinterest-assets/v2/pin-v2-01-readiness-check.webp');
+  const imageUrl = entry.pinImageUrl || defaultPin;
+  return {
+    board_id: boardId,
+    title: String(entry.title || '').slice(0, 100),
+    description: `${String(entry.socialBlurb || entry.metaDescription || '').slice(0, 420)}\n\nLearn more: ${link}`,
+    link,
+    alt_text: String(entry.altText || entry.title || 'LanguageTicket English learning visual guide').slice(0, 500),
+    media_source: {
+      source_type: 'image_url',
+      url: imageUrl,
+    },
+  };
+}
+
+export function buildXPayload(entry) {
+  const link = withUtm(entry.url, 'x', entry.slug, 'social');
+  const prefix = String(entry.socialBlurb || entry.title || '').replace(/\s+/g, ' ').trim().slice(0, 235);
+  return { text: `${prefix}\n\n${link}` };
+}
+
+async function postX(entry, env) {
+  const payload = buildXPayload(entry);
+  if (env.X_POST_WEBHOOK_URL) {
+    const r = await fetch(env.X_POST_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, slug: entry.slug, url: entry.url }),
+    });
+    if (!r.ok) throw new Error(`x_webhook_${r.status}`);
+    return { remoteId: 'x_webhook_ok' };
+  }
+  const res = await fetch('https://api.x.com/2/tweets', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.X_BEARER_TOKEN}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`x_${res.status}:${data?.detail || data?.title || 'error'}`);
+  return { remoteId: String(data?.data?.id || '') };
+}
+
+export function buildLinkedInPayload(entry, orgUrn) {
+  const link = withUtm(entry.url, 'linkedin', entry.slug, 'social');
+  return {
+    author: orgUrn,
+    commentary: `${entry.socialBlurb}\n\n${entry.metaDescription}\n\nRead full guide: ${link}`,
+    visibility: 'PUBLIC',
+    distribution: {
+      feedDistribution: 'MAIN_FEED',
+      targetEntities: [],
+      thirdPartyDistributionChannels: [],
+    },
+    content: {
+      article: {
+        source: link,
+        title: String(entry.title || '').slice(0, 200),
+        description: String(entry.metaDescription || '').slice(0, 250),
+      },
+    },
+    lifecycleState: 'PUBLISHED',
+    isReshareDisabledByAuthor: false,
+  };
+}
+
+async function postPinterest(entry, env) {
+  const res = await fetch('https://api.pinterest.com/v5/pins', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.PINTEREST_ACCESS_TOKEN}`,
+    },
+    body: JSON.stringify(buildPinterestPayload(entry, env.PINTEREST_BOARD_ID)),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`pinterest_${res.status}:${data?.message || 'error'}`);
+  return { remoteId: String(data.id || '') };
+}
+
+async function postLinkedIn(entry, env) {
+  const res = await fetch('https://api.linkedin.com/rest/posts', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.LINKEDIN_ACCESS_TOKEN}`,
+      'Linkedin-Version': '202401',
+      'X-Restli-Protocol-Version': '2.0.0',
+    },
+    body: JSON.stringify(buildLinkedInPayload(entry, env.LINKEDIN_ORG_URN)),
+  });
+  const remoteId = res.headers.get('x-restli-id') || '';
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`linkedin_${res.status}:${errText.slice(0, 120)}`);
+  }
+  return { remoteId };
+}
+
+async function postTelegramChannel(entry, env) {
+  const link = withUtm(entry.url, 'telegram', entry.slug, 'social');
+  const text = `${entry.title}\n\n${entry.socialBlurb}\n\n${link}`;
+  const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: env.TELEGRAM_PUBLIC_CHANNEL_ID,
+      text,
+      disable_web_page_preview: false,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.ok === false) throw new Error(`telegram_${res.status}`);
+  return { remoteId: String(data?.result?.message_id || '') };
+}
+
+async function postDiscordAnnounce(entry, env) {
+  const link = withUtm(entry.url, 'discord', entry.slug, 'social');
+  const res = await fetch(env.DISCORD_ANNOUNCEMENTS_WEBHOOK, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      content: `**${entry.title}**\n${entry.socialBlurb}\n${link}`.slice(0, 1950),
+    }),
+  });
+  if (!res.ok) throw new Error(`discord_${res.status}`);
+  return { remoteId: 'webhook_ok' };
 }
 
 function loadEnvFromDevVars() {
@@ -185,6 +331,11 @@ export async function distributeEntries(options = {}) {
     { name: 'bluesky', enabled: Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD), fn: postBluesky },
     { name: 'devto', enabled: Boolean(env.DEVTO_API_KEY), fn: postDevto },
     { name: 'hashnode', enabled: Boolean(env.HASHNODE_API_KEY && env.HASHNODE_PUBLICATION_ID), fn: postHashnode },
+    { name: 'pinterest', enabled: Boolean(env.PINTEREST_ACCESS_TOKEN && env.PINTEREST_BOARD_ID), fn: postPinterest },
+    { name: 'linkedin', enabled: Boolean(env.LINKEDIN_ACCESS_TOKEN && env.LINKEDIN_ORG_URN), fn: postLinkedIn },
+    { name: 'telegram_channel', enabled: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_PUBLIC_CHANNEL_ID), fn: postTelegramChannel },
+    { name: 'discord_announce', enabled: Boolean(env.DISCORD_ANNOUNCEMENTS_WEBHOOK), fn: postDiscordAnnounce },
+    { name: 'x', enabled: Boolean(env.X_BEARER_TOKEN || env.X_POST_WEBHOOK_URL), fn: postX },
   ];
 
   const results = [];
