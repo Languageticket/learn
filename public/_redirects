@@ -1,6 +1,10 @@
 # Canonical LanguageTicket Learn redirects (zero 404s from legacy hubs/duplicates)
 https://languageticket.org/* https://www.languageticket.com/:splat 301
 
+# Malformed trailing source-typo URLs seen in Search Console
+/articles/:slug/t /articles/:slug/ 301
+/articles/:slug/u /articles/:slug/ 301
+
 # Legacy duplicate landing HTML dumps -> canonical home
 /language-ticket-learning-landing%20page.html / 301
 /learn-languageticket-com.html / 301
