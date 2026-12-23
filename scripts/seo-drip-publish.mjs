@@ -17,10 +17,16 @@ import {
   LEARN_ORIGIN,
   esc,
   stripTags,
+  estimateReadMin,
   discoverHreflangs,
   renderStandaloneArticle,
   renderFaqBlockHtml,
 } from './learn-article-renderer.mjs';
+import {
+  ALL_LANGS,
+  classifyArticle,
+  getUiCopy,
+} from './learn-taxonomy.mjs';
 import {
   resolveLearnPaths,
   loadExistingCorpus,
@@ -28,14 +34,8 @@ import {
 } from './seo-quality-gate.mjs';
 
 const INDEXNOW_KEY = 'lt2026indexnow8f4c1a9e7b2d503a';
-const INDEXNOW_ENGINES = [
-  'api.indexnow.org',
-  'www.bing.com',
-  'yandex.com',
-  'searchadvisor.naver.com',
-  'search.seznam.cz',
-  'indexnow.yep.com',
-];
+const PRIMARY_INDEXNOW_HOST = 'api.indexnow.org';
+const FALLBACK_INDEXNOW_HOST = 'www.bing.com';
 
 function escXml(s) {
   return String(s ?? '')
@@ -63,19 +63,105 @@ function writeJson(filePath, obj) {
   fs.writeFileSync(filePath, JSON.stringify(obj, null, 2) + '\n', 'utf8');
 }
 
-function updateSitemapXml(sitemapPath, url, lastmod) {
-  let xml = fs.existsSync(sitemapPath)
-    ? fs.readFileSync(sitemapPath, 'utf8')
+function updateSitemapXml(publicDir, lang, url, lastmod) {
+  const indexPath = path.join(publicDir, 'sitemap.xml');
+  const rootXml = fs.existsSync(indexPath)
+    ? fs.readFileSync(indexPath, 'utf8')
     : '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';
+
+  if (/<sitemapindex\b/i.test(rootXml)) {
+    const shardName = `sitemap-${lang}.xml`;
+    const shardPath = path.join(publicDir, shardName);
+    let shardXml = fs.existsSync(shardPath)
+      ? fs.readFileSync(shardPath, 'utf8')
+      : '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';
+    const entry = `  <url><loc>${escXml(url)}</loc><lastmod>${escXml(lastmod)}</lastmod></url>`;
+    const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const existingRe = new RegExp(`\\s*<url><loc>${escaped}</loc>(?:<lastmod>[^<]*</lastmod>)?</url>`, 'g');
+    shardXml = existingRe.test(shardXml)
+      ? shardXml.replace(existingRe, `\n${entry}`)
+      : shardXml.replace(/<\/urlset>\s*$/i, `${entry}\n</urlset>\n`);
+    fs.writeFileSync(shardPath, shardXml, 'utf8');
+
+    const shardLoc = `${LEARN_ORIGIN}/${shardName}`;
+    const escapedShard = shardLoc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const idxEntryRe = new RegExp(`(<sitemap><loc>${escapedShard}</loc>)(?:<lastmod>[^<]*</lastmod>)?(</sitemap>)`, 'i');
+    const nextRoot = idxEntryRe.test(rootXml)
+      ? rootXml.replace(idxEntryRe, `$1<lastmod>${escXml(lastmod)}</lastmod>$2`)
+      : rootXml.replace(/<\/sitemapindex>\s*$/i, `  <sitemap><loc>${escXml(shardLoc)}</loc><lastmod>${escXml(lastmod)}</lastmod></sitemap>\n</sitemapindex>\n`);
+    fs.writeFileSync(indexPath, nextRoot, 'utf8');
+    return;
+  }
+
   const entry = `  <url><loc>${escXml(url)}</loc><lastmod>${escXml(lastmod)}</lastmod></url>`;
   const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const existingRe = new RegExp(`\\s*<url><loc>${escaped}</loc>(?:<lastmod>[^<]*</lastmod>)?</url>`, 'g');
-  if (existingRe.test(xml)) {
-    xml = xml.replace(existingRe, `\n${entry}`);
-  } else {
-    xml = xml.replace(/<\/urlset>\s*$/i, `${entry}\n</urlset>\n`);
+  const nextXml = existingRe.test(rootXml)
+    ? rootXml.replace(existingRe, `\n${entry}`)
+    : rootXml.replace(/<\/urlset>\s*$/i, `${entry}\n</urlset>\n`);
+  fs.writeFileSync(indexPath, nextXml, 'utf8');
+}
+
+function updateSearchIndexJson(publicDir, { lang, lp, item, pKey, tKey, tags, readMin }) {
+  const dataDir = path.join(publicDir, 'data');
+  const idxPath = path.join(dataDir, `articles-index-${lang}.json`);
+  if (!fs.existsSync(idxPath)) return;
+  const ui = getUiCopy(lang);
+  const arr = readJsonSafe(idxPath, []);
+  if (!Array.isArray(arr)) return;
+  const rec = {
+    slug: item.slug,
+    title: item.title,
+    deck: String(item.deck || item.metaDescription || '').slice(0, 140),
+    persona: pKey,
+    personaLabel: ui.personas[pKey]?.short || pKey,
+    track: tKey,
+    trackLabel: ui.tracks[tKey] || tKey,
+    tags: Array.isArray(tags) ? tags : [],
+    readMin,
+    featured: false,
+    url: `${lp}/articles/${item.slug}/`,
+  };
+  const next = [rec, ...arr.filter((x) => x?.slug !== item.slug)];
+  fs.writeFileSync(idxPath, JSON.stringify(next), 'utf8');
+}
+
+function updatePersonaHubHtml(publicDir, { lang, lp, item, pKey, tKey, today, readMin }) {
+  const relPath = pKey === 'compare'
+    ? path.join(lang === 'en' ? '' : lang, 'compare', 'index.html')
+    : path.join(lang === 'en' ? '' : lang, 'for', pKey, 'index.html');
+  const hubPath = path.join(publicDir, relPath);
+  if (!fs.existsSync(hubPath)) return;
+  let html = fs.readFileSync(hubPath, 'utf8');
+  const relHref = `${lp}/articles/${item.slug}/`;
+  if (html.includes(`href="${relHref}"`)) return;
+  const ui = getUiCopy(lang);
+  const trackLabel = ui.tracks[tKey] || tKey;
+  const deckShort = esc(String(item.deck || item.metaDescription || '').slice(0, 140));
+  const card = `<article class="lt-card" data-track="${esc(tKey)}">\n      <div class="lt-card-meta"><span class="lt-card-track">${esc(trackLabel)}</span></div>\n      <h3><a href="${esc(relHref)}">${esc(item.title)}</a></h3>\n      <p>${deckShort}</p>\n      <div class="lt-card-foot"><span>${esc(today)}</span><span>${readMin} ${esc(ui.readMin)}</span></div>\n    </article>`;
+  if (html.includes('data-lt-filter-grid>')) {
+    html = html.replace('data-lt-filter-grid>', `data-lt-filter-grid>${card}\n`);
   }
-  fs.writeFileSync(sitemapPath, xml, 'utf8');
+  html = html.replace(/(<span class="lt-eyebrow">)(\d+)(\s)/, (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+  html = html.replace(/(data-track-filter="all">[^<]*?\()(\d+)(\))/, (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+  const trackRe = new RegExp(`(data-track-filter="${tKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">[^<]*?\\()(\\d+)(\\))`);
+  if (trackRe.test(html)) {
+    html = html.replace(trackRe, (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+  }
+  fs.writeFileSync(hubPath, html, 'utf8');
+}
+
+function updateLocaleHomeHtml(publicDir, { lang, lp, pKey }) {
+  const homePath = lang === 'en' ? path.join(publicDir, 'index.html') : path.join(publicDir, lang, 'index.html');
+  if (!fs.existsSync(homePath)) return;
+  let html = fs.readFileSync(homePath, 'utf8');
+  const escapedLp = lp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  html = html.replace(new RegExp(`(href="${escapedLp}/articles/"[^>]*>[^<]*\\()(\\d+)(\\))`, 'g'), (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+  const cardRe = new RegExp(`(data-persona="${pKey}"[\\s\\S]{0,600}?margin-top:auto">)(\\d+)(\\s)`);
+  if (cardRe.test(html)) {
+    html = html.replace(cardRe, (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+  }
+  fs.writeFileSync(homePath, html, 'utf8');
 }
 
 function updateRssXml(rssPath, newItems) {
@@ -124,12 +210,41 @@ ${freshEntries.join('\n')}
   fs.writeFileSync(rssPath, out, 'utf8');
 }
 
-function updateArticlesDirectory(publicDir, item) {
-  if (item.lang === 'ar') {
+function updateArticlesDirectory(publicDir, item, pKey) {
+  const lang = item.lang || 'en';
+  const lp = lang === 'en' ? '' : `/${lang}`;
+  const relHref = `${lp}/articles/${item.slug}/`;
+  const idxPath = lang === 'en'
+    ? path.join(publicDir, 'articles', 'index.html')
+    : path.join(publicDir, lang, 'articles', 'index.html');
+
+  if (fs.existsSync(idxPath)) {
+    let html = fs.readFileSync(idxPath, 'utf8');
+    if (!html.includes(`href="${relHref}"`)) {
+      const li = `<li style="margin:6px 0"><a href="${esc(relHref)}" style="text-decoration:underline">${esc(item.title)}</a></li>`;
+      const secMarker = `<section id="dir-${pKey}"`;
+      if (html.includes(secMarker)) {
+        html = html.replace(
+          new RegExp(`(<section id="dir-${pKey}"[\\s\\S]*?<h2[^>]*>[^<]*?\\()(\\d+)(\\)<\\/h2>[\\s\\S]*?<ul[^>]*>)`),
+          (_, head, n, mid) => `${head}${Number(n) + 1}${mid}\n${li}`
+        );
+      } else {
+        html = html.replace('<ul>', `<ul>\n${li}`);
+      }
+      html = html.replace(/(<title>[^<]*?\()(\d+)(\)[^<]*<\/title>)/i, (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+      html = html.replace(/(<h1[^>]*>[^<]*?\()(\d+)(\)<\/h1>)/i, (_, a, n, b) => `${a}${Number(n) + 1}${b}`);
+      const count = (html.match(new RegExp(`href="${lp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\/articles\\/`, 'g')) || []).length;
+      html = html.replace(/Complete Article Archive \(\d+ Guides\)/, `Complete Article Archive (${count} Guides)`);
+      html = html.replace(/All \d+ English Learning &amp; Comparison Articles/, `All ${count} English Learning &amp; Comparison Articles`);
+      fs.writeFileSync(idxPath, html, 'utf8');
+    }
+  }
+
+  // Also keep v1 ar/index.html test fixture supported if no v2 ar/articles/index.html exists
+  if (lang === 'ar' && !fs.existsSync(idxPath)) {
     const arIdxPath = path.join(publicDir, 'ar', 'index.html');
     if (fs.existsSync(arIdxPath)) {
       let html = fs.readFileSync(arIdxPath, 'utf8');
-      const relHref = `/ar/articles/${item.slug}/`;
       if (!html.includes(`href="${relHref}"`)) {
         const card = `<article class="card"><span class="tag">${esc(item.eyebrow)}</span><h2><a href="${esc(relHref)}">${esc(item.title)}</a></h2><p>${esc(item.metaDescription)}</p></article>`;
         if (html.includes('<div class="grid">')) {
@@ -139,21 +254,6 @@ function updateArticlesDirectory(publicDir, item) {
         }
         fs.writeFileSync(arIdxPath, html, 'utf8');
       }
-    }
-    return;
-  }
-
-  const idxPath = path.join(publicDir, 'articles', 'index.html');
-  if (fs.existsSync(idxPath)) {
-    let html = fs.readFileSync(idxPath, 'utf8');
-    const relHref = `/articles/${item.slug}/`;
-    if (!html.includes(`href="${relHref}"`)) {
-      const li = `<li><a href="${esc(relHref)}">${esc(item.title)}</a></li>`;
-      html = html.replace('<ul>', `<ul>\n${li}`);
-      const count = (html.match(/<li><a href="\/articles\//g) || []).length;
-      html = html.replace(/Complete Article Archive \(\d+ Guides\)/, `Complete Article Archive (${count} Guides)`);
-      html = html.replace(/All \d+ English Learning &amp; Comparison Articles/, `All ${count} English Learning &amp; Comparison Articles`);
-      fs.writeFileSync(idxPath, html, 'utf8');
     }
   }
 }
@@ -221,7 +321,11 @@ function postJson(hostname, reqPath, payload) {
       },
       (res) => {
         res.resume();
-        res.on('end', () => resolve({ host: hostname, status: res.statusCode || 0 }));
+        res.on('end', () => resolve({
+          host: hostname,
+          status: res.statusCode || 0,
+          retryAfter: res.headers['retry-after'] || null,
+        }));
       }
     );
     req.on('timeout', () => { req.destroy(); resolve({ host: hostname, status: 0, error: 'timeout' }); });
@@ -257,18 +361,27 @@ function pingWebSub(hubHost, feedUrl) {
   });
 }
 
-async function pingSearchEngines(urls) {
+async function pingSearchEngines(urls, langs = ['en']) {
   const payload = {
     host: 'learn.languageticket.com',
     key: INDEXNOW_KEY,
     keyLocation: `${LEARN_ORIGIN}/${INDEXNOW_KEY}.txt`,
     urlList: [...new Set([...urls, `${LEARN_ORIGIN}/rss.xml`, `${LEARN_ORIGIN}/sitemap.xml`])],
   };
-  const indexNow = await Promise.all(INDEXNOW_ENGINES.map((h) => postJson(h, '/indexnow', payload)));
-  const webSub = await Promise.all([
-    pingWebSub('pubsubhubbub.appspot.com', `${LEARN_ORIGIN}/rss.xml`),
-    pingWebSub('pubsubhubbub.superfeedr.com', `${LEARN_ORIGIN}/rss.xml`),
-  ]);
+  const primary = await postJson(PRIMARY_INDEXNOW_HOST, '/indexnow', payload);
+  const indexNow = [primary];
+  if (!primary.status || primary.status < 200 || primary.status >= 300) {
+    await new Promise((r) => setTimeout(r, 500));
+    indexNow.push(await postJson(FALLBACK_INDEXNOW_HOST, '/indexnow', payload));
+  }
+  const feedUrls = new Set([`${LEARN_ORIGIN}/rss.xml`]);
+  for (const lc of langs) {
+    if (lc && lc !== 'en') feedUrls.add(`${LEARN_ORIGIN}/${lc}/rss.xml`);
+  }
+  const webSub = await Promise.all([...feedUrls].flatMap((fUrl) => [
+    pingWebSub('pubsubhubbub.appspot.com', fUrl),
+    pingWebSub('pubsubhubbub.superfeedr.com', fUrl),
+  ]));
   return { indexNow, webSub };
 }
 
@@ -352,19 +465,20 @@ export async function runDripPublish(options = {}) {
       continue;
     }
 
-    const lang = item.lang === 'ar' ? 'ar' : 'en';
-    const url = lang === 'ar'
-      ? `${LEARN_ORIGIN}/ar/articles/${item.slug}/`
-      : `${LEARN_ORIGIN}/articles/${item.slug}/`;
-    const outDir = lang === 'ar'
-      ? path.join(publicDir, 'ar', 'articles', item.slug)
-      : path.join(publicDir, 'articles', item.slug);
+    const lang = ALL_LANGS.some((l) => l.code === item.lang) ? item.lang : 'en';
+    const lp = lang === 'en' ? '' : `/${lang}`;
+    const cls = classifyArticle(item.pairSlug || item.slug, item.categoryFile || '', item.title || '');
+    const pKey = item.persona || cls.persona;
+    const tKey = item.track || cls.track;
+    const url = `${LEARN_ORIGIN}${lp}/articles/${item.slug}/`;
+    const outDir = lang === 'en'
+      ? path.join(publicDir, 'articles', item.slug)
+      : path.join(publicDir, lang, 'articles', item.slug);
 
-    const faqHeading = lang === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions';
-    const metaLabel = lang === 'ar'
-      ? `تاريخ النشر ${today} · فريق التحرير في LanguageTicket`
-      : `Published ${today} · LanguageTicket Editorial Team`;
-    const innerHtml = `<header><h1>${esc(item.title)}</h1><p class="article-deck">${esc(item.deck)}</p><small class="meta">${esc(metaLabel)}</small></header><div class="prose">${item.bodyHtml}\n${renderFaqBlockHtml(item.faqEntities, faqHeading)}</div>`;
+    const ui = getUiCopy(lang);
+    const faqHeading = ui.faqHeading || (lang === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions');
+    const readMin = estimateReadMin(item.bodyHtml);
+    const innerHtml = `<header class="lt-article-head"><h1>${esc(item.title)}</h1><p class="lt-article-deck">${esc(item.deck || item.metaDescription)}</p></header><div class="prose">${item.bodyHtml}\n${renderFaqBlockHtml(item.faqEntities, faqHeading)}</div>`;
 
     const hreflangs = [];
     if (item.pairSlug) {
@@ -404,6 +518,8 @@ export async function runDripPublish(options = {}) {
       deck: item.metaDescription,
       categoryFile: lang === 'ar' ? '/ar/' : item.categoryFile,
       categoryName: item.categoryName,
+      persona: pKey,
+      track: tKey,
       innerHtml,
       datePublished: today,
       dateModified: today,
@@ -417,8 +533,11 @@ export async function runDripPublish(options = {}) {
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
       syncPartnerHreflang(publicDir, item);
-      updateSitemapXml(path.join(publicDir, 'sitemap.xml'), url, today);
-      updateArticlesDirectory(publicDir, item);
+      updateSitemapXml(publicDir, lang, url, today);
+      updateSearchIndexJson(publicDir, { lang, lp, item, pKey, tKey, tags: item.tags || cls.tags, readMin });
+      updatePersonaHubHtml(publicDir, { lang, lp, item, pKey, tKey, today, readMin });
+      updateArticlesDirectory(publicDir, item, pKey);
+      updateLocaleHomeHtml(publicDir, { lang, lp, pKey });
       updateLlmsTxt(publicDir, item);
       fs.mkdirSync(publishedQueueDir, { recursive: true });
       fs.renameSync(fp, path.join(publishedQueueDir, file));
@@ -438,6 +557,8 @@ export async function runDripPublish(options = {}) {
       file,
       slug: item.slug,
       lang,
+      persona: pKey,
+      track: tKey,
       title: item.title,
       metaDescription: item.metaDescription,
       socialBlurb: item.socialBlurb,
@@ -451,8 +572,19 @@ export async function runDripPublish(options = {}) {
   let pingResults = null;
   if (!dryRun && published.length) {
     updateRssXml(path.join(publicDir, 'rss.xml'), published);
+    const byLoc = new Map();
+    for (const p of published) {
+      if (p.lang && p.lang !== 'en') {
+        if (!byLoc.has(p.lang)) byLoc.set(p.lang, []);
+        byLoc.get(p.lang).push(p);
+      }
+    }
+    for (const [lc, items] of byLoc.entries()) {
+      const locRss = path.join(publicDir, lc, 'rss.xml');
+      if (fs.existsSync(locRss)) updateRssXml(locRss, items);
+    }
     if (doPing) {
-      pingResults = await pingSearchEngines(published.map((p) => p.url));
+      pingResults = await pingSearchEngines(published.map((p) => p.url), [...new Set(published.map((p) => p.lang))]);
     }
   }
 

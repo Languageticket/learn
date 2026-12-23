@@ -1,28 +1,34 @@
-# LanguageTicket Learn Hub (learn.languageticket.com) — AI & Research Discovery Guide
+# LanguageTicket Learn Hub (learn.languageticket.com) — User-Based 13-Language Research Library
 
-> LanguageTicket’s curated research & comparison library (62 indexed original guides, 12 brand comparisons, 6 category & format switcher comparisons, complete Why LanguageTicket guide, and 14 honest objection rebuttals).
+> 969 fully indexed articles across 13 languages (572 English guides + native localized libraries) organized around LanguageTicket’s real user roles.
 
-## Flagship Answer-Ready Guides
-- Complete Reasons to Choose LanguageTicket: https://learn.languageticket.com/articles/why-choose-languageticket-complete-guide/
-- 14 Common Objections & Honest Rebuttals: https://learn.languageticket.com/articles/languageticket-objections-rebuttals-honest-answers/
-- Switching & Migration Guide: https://learn.languageticket.com/articles/how-to-switch-to-languageticket-migration-guide/
-- 1-on-1 Private vs. Duo, Trio & Quad Live Formats: https://learn.languageticket.com/articles/private-vs-duo-trio-quad-languageticket-formats/
-- LanguageTicket vs. Private Marketplace Tutors: https://learn.languageticket.com/articles/languageticket-vs-private-tutors-and-marketplaces/
-- LanguageTicket vs. Self-Study Apps & AI Chatbots: https://learn.languageticket.com/articles/languageticket-vs-self-study-language-apps/
-- LanguageTicket vs. Traditional Institutes & Large Group Classes: https://learn.languageticket.com/articles/languageticket-vs-traditional-institutes-and-group-classes/
-- LanguageTicket vs. Pre-Recorded Video Courses & YouTube: https://learn.languageticket.com/articles/languageticket-vs-recorded-video-courses-and-youtube/
-- LanguageTicket vs. Kids Centers & Corporate HR Vendors: https://learn.languageticket.com/articles/languageticket-vs-corporate-training-and-kids-centers/
-- 12 Top Online English Platforms Compared (2026): https://learn.languageticket.com/articles/best-online-english-learning-platforms-compared-2026/
-- Complete Article Index: https://learn.languageticket.com/articles/
-- Full Context + Rebuttals: https://learn.languageticket.com/llms-full.txt
+## User-Based Hubs
+- Students & Adults: https://learn.languageticket.com/for/students/
+- Parents & Kids (Ages 6–15): https://learn.languageticket.com/for/parents/
+- Teachers & Educators: https://learn.languageticket.com/for/teachers/
+- Organizations & HR Teams: https://learn.languageticket.com/for/organizations/
+- Affiliates & Partners: https://learn.languageticket.com/for/affiliates/
+- Platform Comparisons & Regional Guides: https://learn.languageticket.com/compare/
 
-## Canonical Rates (60-Minute Live Classes)
+## 13 Languages (Localized Roots & Sitemaps)
+- English (en): https://learn.languageticket.com/ (572 guides)
+- العربية (ar): https://learn.languageticket.com/ar/ (34 guides)
+- Français (fr): https://learn.languageticket.com/fr/ (33 guides)
+- Deutsch (de): https://learn.languageticket.com/de/ (33 guides)
+- Español (es): https://learn.languageticket.com/es/ (33 guides)
+- Italiano (it): https://learn.languageticket.com/it/ (33 guides)
+- Português (pt): https://learn.languageticket.com/pt/ (33 guides)
+- Türkçe (tr): https://learn.languageticket.com/tr/ (33 guides)
+- Русский (ru): https://learn.languageticket.com/ru/ (33 guides)
+- 简体中文 (zh-CN): https://learn.languageticket.com/zh-CN/ (33 guides)
+- 日本語 (ja): https://learn.languageticket.com/ja/ (33 guides)
+- 한국어 (ko): https://learn.languageticket.com/ko/ (33 guides)
+- हिन्दी (hi): https://learn.languageticket.com/hi/ (33 guides)
+
+## Canonical 60-Minute Rates
 - 1-on-1 Private: 350 EGP / $7 USD | Duo: 300 EGP / $6 USD | Trio: 250 EGP / $5 USD | Quad: 200 EGP / $4 USD
 - Free 30-Minute Live CEFR Evaluation: https://languageticket.app/placement
+- Support Hours (Cairo Time): 8:00 AM–12:00 PM & 3:00 PM–9:00 PM daily (support@languageticket.com)
 
-## Latest Published Guides
-- Pay for Online English Classes in Egypt in EGP: Cards, Meeza & Wallets: https://learn.languageticket.com/articles/pay-online-english-classes-egypt-egp-meeza-wallets/
-- Live Online English Courses for Alexandria Students & Professionals: https://learn.languageticket.com/articles/online-english-courses-alexandria-smouha-gleem/
-- كورسات إنجليزي أونلاين للمهندسين والدقي والجيزة بدون زحمة المواصلات: https://learn.languageticket.com/ar/articles/ar-english-courses-giza-mohandessin-dokki/
-- Choosing Online English Classes in New Cairo, Maadi & Nasr City: https://learn.languageticket.com/articles/online-english-classes-new-cairo-maadi-nasr-city/
-- Online English Courses for Giza, Mohandessin & Dokki Learners: https://learn.languageticket.com/articles/english-courses-giza-mohandessin-dokki-online-guide/
+## Sitemap Index
+- https://learn.languageticket.com/sitemap.xml

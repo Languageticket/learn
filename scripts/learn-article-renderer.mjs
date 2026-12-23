@@ -1,25 +1,26 @@
 /**
- * Shared standalone HTML renderer for LanguageTicket Learn (EN + AR + 12 locales).
- * Used identically by scripts/build-learn-content.mjs and scripts/seo-drip-publish.mjs.
+ * Shared standalone HTML renderer for LanguageTicket Learn v2 (13 languages, 6 personas).
+ * Used identically by build-learn-content.mjs, build-multilingual-sites.mjs & seo-drip-publish.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  LEARN_ORIGIN,
+  APP_ORIGIN,
+  MKT_ORIGIN,
+  TCH_ORIGIN,
+  ALL_LANGS,
+  NON_EN_LANGS,
+  PERSONA_KEYS,
+  PERSONA_DEFS,
+  PERSONA_SVG_ICONS,
+  QUIZ_QUESTIONS,
+  getUiCopy,
+  classifyArticle,
+} from './learn-taxonomy.mjs';
 
-export const LEARN_ORIGIN = 'https://learn.languageticket.com';
-export const SUPPORTED_LOCALES = [
-  { code: 'ar', hreflang: 'ar', dir: 'rtl', label: 'العربية' },
-  { code: 'fr', hreflang: 'fr', dir: 'ltr', label: 'Français' },
-  { code: 'de', hreflang: 'de', dir: 'ltr', label: 'Deutsch' },
-  { code: 'es', hreflang: 'es', dir: 'ltr', label: 'Español' },
-  { code: 'it', hreflang: 'it', dir: 'ltr', label: 'Italiano' },
-  { code: 'pt', hreflang: 'pt', dir: 'ltr', label: 'Português' },
-  { code: 'tr', hreflang: 'tr', dir: 'ltr', label: 'Türkçe' },
-  { code: 'ru', hreflang: 'ru', dir: 'ltr', label: 'Русский' },
-  { code: 'zh-CN', hreflang: 'zh-Hans', dir: 'ltr', label: '简体中文' },
-  { code: 'ja', hreflang: 'ja', dir: 'ltr', label: '日本語' },
-  { code: 'ko', hreflang: 'ko', dir: 'ltr', label: '한국어' },
-  { code: 'hi', hreflang: 'hi', dir: 'ltr', label: 'हिन्दी' },
-];
+export { LEARN_ORIGIN };
+export const SUPPORTED_LOCALES = NON_EN_LANGS;
 
 export function esc(s) {
   return String(s ?? '')
@@ -30,7 +31,21 @@ export function esc(s) {
 }
 
 export function stripTags(html) {
-  return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function estimateReadMin(html) {
+  const words = stripTags(html).split(/\s+/).filter(Boolean).length;
+  return Math.max(3, Math.round(words / 200));
 }
 
 export const FAVICON_TAGS = `<link rel="manifest" href="/manifest.webmanifest?v=6">
@@ -44,59 +59,6 @@ export const FAVICON_TAGS = `<link rel="manifest" href="/manifest.webmanifest?v=
 <link rel="icon" type="image/svg+xml" href="/icon.svg?v=6">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=6">`;
 
-const UI_COPY = {
-  en: {
-    dir: 'ltr',
-    siteName: 'LanguageTicket Learn',
-    allHubs: 'All Hubs',
-    homeHref: '/',
-    visuals: '312 Free Visuals',
-    tools: 'Free Tools',
-    teach: 'Teach With Us',
-    ctaNav: 'Free CEFR Check',
-    ctaNavHref: 'https://languageticket.app/placement',
-    crumbRoot: 'Learn Hub',
-    crumbRootHref: '/',
-    ctaTitle: 'Practice Live for 60 Full Minutes',
-    ctaBody: 'Start with a free 30-minute 1-on-1 CEFR evaluation. Choose Private (350 EGP / $7), Duo (300 EGP / $6), Trio (250 EGP / $5), or Quad (200 EGP / $4).',
-    ctaPrimary: 'Book Free CEFR Evaluation →',
-    ctaPrimaryHref: 'https://languageticket.app/register/student',
-    ctaSecondary: 'Download Free Study Visuals',
-    ctaSecondaryHref: 'https://www.languageticket.com/free-visuals/',
-    footerBrand: '© 2026 LanguageTicket Learning &amp; Research Hub',
-    mainSite: 'Main Site',
-    studentApp: 'Student App',
-    supportLabel: 'Support:',
-    faqHeading: 'Frequently Asked Questions',
-    altLangLabel: 'اقرأ بالعربية',
-  },
-  ar: {
-    dir: 'rtl',
-    siteName: 'مركز تعلّم LanguageTicket',
-    allHubs: 'كل الأدلة',
-    homeHref: '/ar/',
-    visuals: '312 بطاقة بصرية مجانية',
-    tools: 'أدوات مجانية',
-    teach: 'درّس معنا',
-    ctaNav: 'فحص مستوى CEFR مجاناً',
-    ctaNavHref: 'https://languageticket.app/ar/placement',
-    crumbRoot: 'المركز العربي',
-    crumbRootHref: '/ar/',
-    ctaTitle: 'تدرّب مباشرة لمدة 60 دقيقة كاملة',
-    ctaBody: 'ابدأ بتقييم CEFR مجاني فردي لمدة 30 دقيقة. اختر الحصة الفردية (350 ج.م / $7)، الثنائية (300 ج.م / $6)، الثلاثية (250 ج.م / $5)، أو الرباعية (200 ج.م / $4).',
-    ctaPrimary: 'احجز تقييم CEFR المجاني ←',
-    ctaPrimaryHref: 'https://languageticket.app/ar/register/student',
-    ctaSecondary: 'حمّل البطاقات البصرية المجانية',
-    ctaSecondaryHref: 'https://www.languageticket.com/free-visuals/',
-    footerBrand: '© 2026 مركز تعلّم وبحوث LanguageTicket',
-    mainSite: 'الموقع الرئيسي',
-    studentApp: 'تطبيق الطلاب',
-    supportLabel: 'الدعم:',
-    faqHeading: 'الأسئلة الشائعة',
-    altLangLabel: 'Read in English',
-  },
-};
-
 export function discoverHreflangs(learnPubDir, slug, pairSlug = null) {
   const tags = [];
   if (!learnPubDir || !slug) return tags;
@@ -105,7 +67,7 @@ export function discoverHreflangs(learnPubDir, slug, pairSlug = null) {
   if (enExists) {
     tags.push({ hreflang: 'en', href: `${LEARN_ORIGIN}/articles/${enSlug}/`, code: 'en' });
   }
-  for (const loc of SUPPORTED_LOCALES) {
+  for (const loc of NON_EN_LANGS) {
     const locSlug = loc.code === 'ar' ? slug : enSlug;
     const p1 = path.join(learnPubDir, loc.code, 'articles', locSlug, 'index.html');
     const p2 = path.join(learnPubDir, loc.code, 'articles', enSlug, 'index.html');
@@ -121,6 +83,220 @@ export function discoverHreflangs(learnPubDir, slug, pairSlug = null) {
   return tags;
 }
 
+export function renderSharedHeader({ lang = 'en', activePersona = '', subPath = '/', hreflangs = [] }) {
+  const langObj = ALL_LANGS.find((l) => l.code === lang) || ALL_LANGS[0];
+  const lp = langObj.prefix;
+  const ui = getUiCopy(lang);
+  const availableMap = new Map(hreflangs.map((h) => [h.code, h.href]));
+
+  const langOptions = ALL_LANGS.map((l) => {
+    const fallbackHref = l.prefix + (subPath.startsWith('/') ? subPath : '/' + subPath);
+    const target = availableMap.get(l.code) || (subPath.includes('/articles/') ? `${l.prefix}/` : fallbackHref);
+    return `<option value="${esc(target)}"${l.code === lang ? ' selected' : ''}>${esc(l.name)}</option>`;
+  }).join('');
+
+  const navItems = [
+    ['students', ui.navStudents],
+    ['parents', ui.navParents],
+    ['teachers', ui.navTeachers],
+    ['organizations', ui.navOrganizations],
+    ['affiliates', ui.navAffiliates],
+    ['compare', ui.navCompare],
+  ];
+
+  const navLinks = navItems
+    .map(([k, lbl]) => `<a href="${lp}/for/${k}/"${activePersona === k ? ' aria-current="page"' : ''}>${esc(lbl)}</a>`)
+    .join('\n      ')
+    .replace(`/for/compare/`, `/compare/`);
+
+  const drawerLinks = navItems
+    .map(([k, lbl]) => `<a href="${k === 'compare' ? `${lp}/compare/` : `${lp}/for/${k}/`}">${esc(lbl)}</a>`)
+    .join('\n    ');
+
+  return `<a class="lt-skip" href="#lt-main">Skip to content</a>
+<div class="lt-progress" aria-hidden="true"><span></span></div>
+<header class="lt-header">
+  <div class="lt-header-inner">
+    <a class="lt-brand" href="${lp}/">
+      <img src="/logo.png" alt="LanguageTicket" width="32" height="32" decoding="async">
+      <span>LanguageTicket</span>
+      <span class="lt-brand-badge">${esc(ui.badge)}</span>
+    </a>
+    <nav class="lt-nav" aria-label="Primary">
+      ${navLinks}
+    </nav>
+    <div class="lt-header-actions">
+      <button type="button" class="lt-icon-btn" data-lt-search-open aria-label="${esc(ui.searchBtn)}" title="${esc(ui.searchBtn)} (⌘K)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+      </button>
+      <button type="button" class="lt-icon-btn" data-lt-theme-toggle aria-label="${esc(ui.darkLabel)}" title="${esc(ui.darkLabel)}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <select class="lt-lang-select" data-lt-lang-select aria-label="Language">${langOptions}</select>
+      <a class="lt-btn sm lt-header-cta" href="${APP_ORIGIN}${lp}/placement">${esc(ui.navCta)}</a>
+      <button type="button" class="lt-icon-btn lt-menu-btn" data-lt-menu-btn aria-expanded="false" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="lt-mobile-drawer" data-lt-drawer aria-label="Mobile navigation">
+    ${drawerLinks}
+    <a href="${lp}/articles/">${esc(ui.allArticles)}</a>
+    <a href="${APP_ORIGIN}${lp}/placement" style="color:var(--accent-ink)">${esc(ui.navCta)} →</a>
+    <select class="lt-lang-select" data-lt-lang-select aria-label="Language">${langOptions}</select>
+  </nav>
+</header>`;
+}
+
+export function renderSharedOverlays({ lang = 'en' }) {
+  const ui = getUiCopy(lang);
+  const gIcon = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>';
+
+  return `
+<div class="lt-modal-backdrop" id="lt-search-modal" role="dialog" aria-modal="true" aria-label="${esc(ui.searchBtn)}" data-no-results="${esc(ui.noResults)}">
+  <div class="lt-modal">
+    <button type="button" class="lt-modal-close" data-lt-modal-close aria-label="Close">×</button>
+    <h2 style="font-size:1.25rem;margin-bottom:12px">${esc(ui.searchBtn)}</h2>
+    <input type="search" id="lt-search-input" class="lt-search-input" placeholder="${esc(ui.searchPh)}" autocomplete="off">
+    <div id="lt-search-results" class="lt-search-results"></div>
+  </div>
+</div>
+
+<button type="button" class="lt-offer-pill" id="lt-offer-pill" aria-label="${esc(ui.popupPill)}">
+  <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>
+  <span>${esc(ui.popupPill)}</span>
+</button>
+
+<div class="lt-modal-backdrop" id="lt-discount-modal" role="dialog" aria-modal="true" aria-labelledby="lt-disc-title"
+  data-tpl-title="${esc(ui.popupTitle)}" data-tpl-sub="${esc(ui.popupSub)}"
+  data-tpl-kit-title="${esc(ui.popupKitTitle)}" data-tpl-kit-sub="${esc(ui.popupKitSub)}"
+  data-done-title="${esc(ui.popupDoneTitle)}" data-done-body="${esc(ui.popupDoneBody)}"
+  data-existing-title="${esc(ui.popupExistingTitle)}" data-existing-body="${esc(ui.popupExistingBody)}">
+  <div class="lt-modal">
+    <button type="button" class="lt-modal-close" data-lt-modal-close aria-label="Close">×</button>
+    <div id="lt-disc-form-state">
+      <span class="lt-eyebrow">LanguageTicket · Live &amp; Online</span>
+      <h2 id="lt-disc-title" style="font-size:1.5rem;margin:10px 0 8px">${esc(ui.popupTitle.replace('{pct}', '10'))}</h2>
+      <p id="lt-disc-sub" style="color:var(--muted);font-size:.92rem;margin:0 0 14px">${esc(ui.popupSub)}</p>
+      <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:6px" for="lt-disc-role">${esc(ui.quizStep1.replace(/^[^·]*·\s*/, ''))}</label>
+      <select id="lt-disc-role" style="width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);padding:0 12px;margin-bottom:14px">
+        <option value="student">${esc(ui.personas.students.label)}</option>
+        <option value="parent">${esc(ui.personas.parents.label)}</option>
+        <option value="organization">${esc(ui.personas.organizations.label)}</option>
+        <option value="teacher">${esc(ui.personas.teachers.label)}</option>
+        <option value="affiliate">${esc(ui.personas.affiliates.label)}</option>
+      </select>
+      <button type="button" class="lt-google-btn" id="lt-disc-google-btn">${gIcon}<span>${esc(ui.popupGoogleBtn)}</span></button>
+      <label class="lt-optin-row"><input type="checkbox" id="lt-disc-optin"><span>${esc(ui.popupOptIn)}</span></label>
+      <p style="font-size:.76rem;color:var(--muted);margin:0 0 10px">${esc(ui.popupNoSpam)}</p>
+      <button type="button" class="lt-btn secondary sm" style="width:100%" data-lt-disc-dismiss>${esc(ui.popupDismiss)}</button>
+    </div>
+    <div id="lt-disc-done-state" hidden style="text-align:center;padding:12px 0">
+      <span class="lt-eyebrow">LanguageTicket</span>
+      <h2 id="lt-disc-done-title" style="font-size:1.55rem;margin:12px 0 8px">${esc(ui.popupDoneTitle)}</h2>
+      <p id="lt-disc-done-body" style="color:var(--muted);margin:0 0 18px"></p>
+      <a class="lt-btn" href="${APP_ORIGIN}/#/wallet" target="_blank" rel="noopener">${esc(ui.appLabel)} →</a>
+    </div>
+  </div>
+</div>`;
+}
+
+export function renderSharedFooter({ lang = 'en' }) {
+  const langObj = ALL_LANGS.find((l) => l.code === lang) || ALL_LANGS[0];
+  const lp = langObj.prefix;
+  const ui = getUiCopy(lang);
+  const langLinks = ALL_LANGS.map((l) => `<a href="${l.prefix}/"${l.code === lang ? ' style="border-color:var(--accent);font-weight:800"' : ''}>${esc(l.name)}</a>`).join('');
+
+  return `<footer class="lt-footer">
+  <div class="lt-footer-inner">
+    <div>
+      <strong style="font-family:var(--heading);font-size:1.05rem">${esc(ui.siteName)}</strong>
+      <p style="font-size:.84rem;color:var(--muted);margin:8px 0 0">${esc(ui.footerHours)}</p>
+    </div>
+    <div>
+      <h4>${esc(ui.allHubsHeading)}</h4>
+      <ul>
+        <li><a href="${lp}/for/students/">${esc(ui.personas.students.label)}</a></li>
+        <li><a href="${lp}/for/parents/">${esc(ui.personas.parents.label)}</a></li>
+        <li><a href="${lp}/for/teachers/">${esc(ui.personas.teachers.label)}</a></li>
+        <li><a href="${lp}/for/organizations/">${esc(ui.personas.organizations.label)}</a></li>
+        <li><a href="${lp}/for/affiliates/">${esc(ui.personas.affiliates.label)}</a></li>
+        <li><a href="${lp}/compare/">${esc(ui.personas.compare.label)}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>LanguageTicket</h4>
+      <ul>
+        <li><a href="${MKT_ORIGIN}/">${esc(ui.mainSite)}</a></li>
+        <li><a href="${APP_ORIGIN}${lp}/">${esc(ui.appLabel)}</a></li>
+        <li><a href="${TCH_ORIGIN}${lp}/">${esc(ui.teachLabel)}</a></li>
+        <li><a href="${MKT_ORIGIN}/free-visuals/">${esc(ui.ctaSecondary)}</a></li>
+        <li><a href="${MKT_ORIGIN}/tools/">Free Tools</a></li>
+        <li><a href="${lp}/articles/">${esc(ui.allArticles)}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>13 Languages</h4>
+      <div class="lt-footer-lang">${langLinks}</div>
+    </div>
+  </div>
+  <div class="lt-footer-bottom">
+    <span>${esc(ui.footerBrand)} · <a href="${LEARN_ORIGIN}/rss.xml">RSS</a> · <a href="${LEARN_ORIGIN}/sitemap.xml">Sitemap</a> · <a href="${LEARN_ORIGIN}/llms.txt">llms.txt</a></span>
+    <span>${esc(ui.supportLabel)}: <a href="mailto:support@languageticket.com" style="text-decoration:underline">support@languageticket.com</a></span>
+  </div>
+</footer>
+<script src="/learn-app.js" defer></script>`;
+}
+
+export function renderQuizSection({ lang = 'en' }) {
+  const ui = getUiCopy(lang);
+  const quizPayload = JSON.stringify({
+    questions: QUIZ_QUESTIONS,
+    labels: { readMin: ui.readMin, getOffer: ui.quizGetOffer, getKit: ui.quizGetKit },
+  }).replace(/</g, '\\u003c');
+
+  const roleCards = ['students', 'parents', 'teachers', 'organizations', 'affiliates'].map((k) => (
+    `<button type="button" class="lt-persona-card" data-persona="${k}" data-quiz-role="${k}">
+      <span class="lt-p-icon">${PERSONA_SVG_ICONS[k]}</span>
+      <h3>${esc(ui.personas[k].label)}</h3>
+      <p>${esc(ui.personas[k].desc)}</p>
+    </button>`
+  )).join('\n');
+
+  return `<section class="lt-section" id="personalize">
+  <div class="lt-container">
+    <div class="lt-quiz" id="lt-quiz-root">
+      <div class="lt-quiz-head">
+        <div>
+          <h2 style="font-size:clamp(1.35rem,2.6vw,1.85rem)">${esc(ui.quizTitle)}</h2>
+          <p style="margin:6px 0 0;color:var(--muted);font-size:.94rem">${esc(ui.quizSub)}</p>
+        </div>
+        <button type="button" class="lt-btn secondary sm" id="lt-quiz-reset">${esc(ui.quizReset)}</button>
+      </div>
+      <div data-quiz-step="1">
+        <div class="lt-quiz-step">${esc(ui.quizStep1)}</div>
+        <div class="lt-persona-grid">${roleCards}</div>
+      </div>
+      <div data-quiz-step="2" hidden>
+        <div class="lt-quiz-step">${esc(ui.quizStep2)}</div>
+        <div id="lt-quiz-questions" class="lt-quiz-qgrid"></div>
+      </div>
+      <div data-quiz-step="3" hidden>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px">
+          <div class="lt-quiz-step">${esc(ui.quizResultTitle)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a id="lt-quiz-hub-link" class="lt-btn secondary sm" href="/for/students/">${esc(ui.quizOpenHub)}</a>
+            <button type="button" id="lt-quiz-offer-btn" class="lt-btn sm">${esc(ui.quizGetOffer)}</button>
+          </div>
+        </div>
+        <div id="lt-quiz-results" class="lt-card-grid"></div>
+      </div>
+    </div>
+    <script type="application/json" id="lt-quiz-config">${quizPayload}</script>
+  </div>
+</section>`;
+}
+
 export function renderStandaloneArticle({
   slug,
   title,
@@ -128,6 +304,8 @@ export function renderStandaloneArticle({
   deck,
   categoryFile,
   categoryName,
+  persona = null,
+  track = null,
   innerHtml,
   datePublished = '2026-12-21',
   dateModified = '2026-12-21',
@@ -136,35 +314,46 @@ export function renderStandaloneArticle({
   faqEntities = null,
   hreflangs = [],
   canonicalOverride = null,
-  rssUrl = `${LEARN_ORIGIN}/rss.xml`,
+  rssUrl = null,
   switchLink = null,
+  relatedItems = [],
   robotsMeta = 'index,follow,max-image-preview:large,max-snippet:-1',
 }) {
-  const ui = UI_COPY[lang] || UI_COPY.en;
-  const isRtl = ui.dir === 'rtl';
-  const langPrefix = lang === 'en' ? '' : `/${lang}`;
-  const canonical = canonicalOverride || `${LEARN_ORIGIN}${langPrefix}/articles/${slug}/`;
-  const cleanTitle = title.replace(/\s*\|\s*LanguageTicket Learn\s*$/i, '').trim();
+  const langObj = ALL_LANGS.find((l) => l.code === lang) || ALL_LANGS[0];
+  const lp = langObj.prefix;
+  const ui = getUiCopy(lang);
+  const autoCls = classifyArticle(slug, categoryFile || '', title || '');
+  const pKey = persona && PERSONA_DEFS[persona] ? persona : autoCls.persona;
+  const tKey = track || autoCls.track;
+  const pDef = PERSONA_DEFS[pKey] || PERSONA_DEFS.students;
+  const pLabel = ui.personas[pKey]?.label || pKey;
+  const tLabel = ui.tracks[tKey] || categoryName || tKey;
+  const hubHref = pKey === 'compare' ? `${lp}/compare/` : `${lp}/for/${pKey}/`;
+  const canonical = canonicalOverride || `${LEARN_ORIGIN}${lp}/articles/${slug}/`;
+  const feedHref = rssUrl || (lang === 'en' ? `${LEARN_ORIGIN}/rss.xml` : `${LEARN_ORIGIN}${lp}/rss.xml`);
+  const heroImagePath = pDef.image || '/logo.png';
+  const heroImageUrl = `${LEARN_ORIGIN}${heroImagePath}`;
+  const cleanTitle = title.replace(/\s*\|\s*(?:LanguageTicket Learn|مركز تعلّم LanguageTicket)\s*$/i, '').trim();
   const cleanDesc = esc((deck || stripTags(innerHtml)).slice(0, 158));
-  const categoryHref = categoryFile
-    ? (categoryFile.startsWith('/') ? categoryFile : `/${categoryFile}`)
-    : ui.homeHref;
+  const readMin = estimateReadMin(innerHtml);
 
   const articleObj = {
     '@type': 'Article',
     headline: cleanTitle,
     description: (deck || cleanTitle).slice(0, 200),
+    image: heroImageUrl,
     url: canonical,
     datePublished,
     dateModified,
     inLanguage: lang,
+    audience: { '@type': 'EducationalAudience', educationalRole: pDef.roleValue },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-    author: { '@type': 'Organization', name: 'LanguageTicket Editorial Team', url: 'https://www.languageticket.com' },
+    author: { '@type': 'Organization', name: 'LanguageTicket Editorial Team', url: MKT_ORIGIN },
     publisher: {
       '@type': 'EducationalOrganization',
       name: 'LanguageTicket',
-      url: 'https://www.languageticket.com',
-      logo: { '@type': 'ImageObject', url: 'https://www.languageticket.com/logo.png' },
+      url: MKT_ORIGIN,
+      logo: { '@type': 'ImageObject', url: `${MKT_ORIGIN}/logo.png` },
     },
     ...ldExtra,
   };
@@ -172,9 +361,9 @@ export function renderStandaloneArticle({
   const breadcrumbObj = {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: ui.crumbRoot, item: `${LEARN_ORIGIN}${ui.crumbRootHref}` },
-      ...(categoryName ? [{ '@type': 'ListItem', position: 2, name: categoryName, item: `${LEARN_ORIGIN}${categoryHref}` }] : []),
-      { '@type': 'ListItem', position: categoryName ? 3 : 2, name: cleanTitle, item: canonical },
+      { '@type': 'ListItem', position: 1, name: ui.crumbRoot, item: `${LEARN_ORIGIN}${lp}/` },
+      { '@type': 'ListItem', position: 2, name: pLabel, item: `${LEARN_ORIGIN}${hubHref}` },
+      { '@type': 'ListItem', position: 3, name: cleanTitle, item: canonical },
     ],
   };
 
@@ -190,120 +379,92 @@ export function renderStandaloneArticle({
     });
   }
   const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
-
   const hreflangHtml = Array.isArray(hreflangs) && hreflangs.length
     ? hreflangs.map((h) => `<link rel="alternate" hreflang="${esc(h.hreflang)}" href="${esc(h.href)}">`).join('\n')
     : '';
 
-  const navMargin = isRtl ? 'margin-right:auto' : 'margin-left:auto';
-  const h3Border = isRtl ? 'border-right:5px solid var(--acid)' : 'border-left:5px solid var(--acid)';
-  const calloutBorder = isRtl ? 'border-right:5px solid var(--ink)' : 'border-left:5px solid var(--ink)';
-  const thAlign = isRtl ? 'right' : 'left';
-  const docTitle = `${esc(cleanTitle)} | ${esc(ui.siteName)}`;
+  const relatedHtml = Array.isArray(relatedItems) && relatedItems.length
+    ? `<section class="lt-related-section"><h2 style="font-size:1.35rem;margin-bottom:4px">${esc(ui.relatedHeading)}</h2><div class="lt-card-grid">${
+      relatedItems.slice(0, 3).map((r) => (
+        `<article class="lt-card"><div class="lt-card-meta"><span class="lt-card-track">${esc(ui.tracks[r.track] || r.track)}</span></div><h3><a href="${esc(r.url)}">${esc(r.title)}</a></h3><p>${esc((r.deck || '').slice(0, 110))}</p></article>`
+      )).join('')
+    }</div></section>`
+    : '';
 
   return `<!doctype html>
-<html lang="${esc(lang)}" dir="${ui.dir}">
+<html lang="${esc(lang)}" dir="${langObj.dir}" data-lt-lang="${esc(lang)}" data-persona="${esc(pKey)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="${esc(robotsMeta)}">
-<title>${docTitle}</title>
+<title>${esc(cleanTitle)} | ${esc(ui.siteName)}</title>
 <meta name="description" content="${cleanDesc}">
 <link rel="canonical" href="${esc(canonical)}">
 ${hreflangHtml}
-<link rel="alternate" type="application/rss+xml" title="${esc(ui.siteName)} RSS" href="${esc(rssUrl)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(ui.siteName)} RSS" href="${esc(feedHref)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(ui.siteName)}">
 <meta property="og:title" content="${esc(cleanTitle)}">
 <meta property="og:description" content="${cleanDesc}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${LEARN_ORIGIN}/logo.png">
+<meta property="og:image" content="${esc(heroImageUrl)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(cleanTitle)}">
 <meta name="twitter:description" content="${cleanDesc}">
-<meta name="twitter:image" content="${LEARN_ORIGIN}/logo.png">
+<meta name="twitter:image" content="${esc(heroImageUrl)}">
 <meta name="theme-color" content="#ffffff">
 ${FAVICON_TAGS}
+<link rel="stylesheet" href="/learn-shared.css">
 <script type="application/ld+json">${ldJson}</script>
-<style>
-  :root{--ink:#050505;--paper:#fff;--cream:#f3f3f0;--acid:#ffc400;--line:#d9d9d4;--muted:#52524c;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  *{box-sizing:border-box}
-  html,body{max-width:100%;overflow-x:hidden}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72}
-  .masthead{min-height:70px;border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:14px;padding:12px max(4vw,18px);position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(12px);z-index:20;flex-wrap:wrap}
-  .masthead a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-  .masthead nav{display:flex;gap:14px;flex-wrap:wrap;${navMargin};align-items:center}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--acid);color:#050505;font-weight:800;text-decoration:none;border:1px solid var(--ink)}
-  main{max-width:840px;margin:0 auto;padding:34px 18px 70px}
-  .crumbs{font-size:13px;color:var(--muted);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .crumbs a{color:var(--ink);text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
-  .eyebrow{display:inline-block;background:var(--acid);color:#050505;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-  h1,h2{letter-spacing:-.025em;line-height:1.2}
-  h1{font-size:clamp(28px,4.5vw,44px);margin:8px 0 12px}
-  .article-deck{font-size:19px;color:#272724;margin:0 0 10px;line-height:1.5}
-  small.meta{display:block;color:var(--muted);font-size:13px;margin-bottom:24px}
-  .visual{background:#101010;border-radius:16px;overflow:hidden;margin:18px 0 28px;border:1px solid var(--ink)}
-  .visual img{display:block;width:100%;height:auto}
-  .visual__brand{display:none}
-  .prose h2{font-size:26px;margin:34px 0 12px}
-  .prose h3{background:#050505;color:var(--acid);padding:10px 14px;${h3Border};font-size:17px;margin:24px 0 12px}
-  .prose p,.prose li{font-size:16.5px;color:#1f1f1c}
-  .prose ul,.prose ol{padding-inline-start:22px}
-  .prose a{color:#050505;text-decoration:underline;text-underline-offset:2px}
-  .table-wrap{overflow-x:auto;border:1px solid var(--ink);border-radius:10px;margin:20px 0}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px}
-  th{background:#050505;color:#fff;text-align:${thAlign};padding:11px 12px}
-  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  .article-callout{background:var(--cream);${calloutBorder};padding:16px 18px;border-radius:8px;margin:24px 0}
-  .sources{background:#101010;color:#f7f7f2;padding:18px 20px 18px 34px;border-radius:12px;margin:24px 0}
-  .sources li,.sources a{color:#f7f7f2}
-  .faq-list details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:#fafaf7}
-  .faq-list summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
-  .faq-list p{margin:10px 0 2px;font-size:15.5px}
-  .cta-box{background:#0b0f17;color:#f3f4f6;border-radius:16px;padding:24px;margin-top:34px;border:1px solid var(--ink)}
-  .cta-box h2{color:var(--acid);margin:0 0 8px}
-  .article-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-  .article-links a{text-decoration:underline;font-weight:700;font-size:14px}
-  footer{border-top:1px solid var(--ink);padding:28px max(4vw,18px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-  footer a{color:var(--ink);font-weight:700;text-decoration:none}
-</style>
 </head>
 <body>
-<header class="masthead">
-  <a href="${esc(ui.homeHref)}">${esc(ui.siteName)}</a>
-  <nav>
-    <a href="${esc(ui.homeHref)}">${esc(ui.allHubs)}</a>
-    ${categoryName ? `<a href="${esc(categoryHref)}">${esc(categoryName)}</a>` : ''}
-    ${switchLink ? `<a href="${esc(switchLink.href)}">${esc(switchLink.label)}</a>` : ''}
-    <a href="https://www.languageticket.com/free-visuals/">${esc(ui.visuals)}</a>
-    <a href="https://www.languageticket.com/tools/">${esc(ui.tools)}</a>
-    <a href="https://www.teacher.languageticket.com/">${esc(ui.teach)}</a>
-    <a class="btn" href="${esc(ui.ctaNavHref)}">${esc(ui.ctaNav)}</a>
-  </nav>
-</header>
-<main>
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="${esc(ui.crumbRootHref)}">${esc(ui.crumbRoot)}</a><span>/</span>
-    ${categoryName ? `<a href="${esc(categoryHref)}">${esc(categoryName)}</a><span>/</span>` : ''}
-    <span>${esc(cleanTitle)}</span>
-  </nav>
-  <article class="article-entry">
-    ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}
-    ${innerHtml}
-    <div class="cta-box">
-      <h2>${esc(ui.ctaTitle)}</h2>
-      <p style="margin:0 0 14px;color:#cbd5e1">${esc(ui.ctaBody)}</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn" href="${esc(ui.ctaPrimaryHref)}">${esc(ui.ctaPrimary)}</a>
-        <a class="btn" style="background:#fff" href="${esc(ui.ctaSecondaryHref)}">${esc(ui.ctaSecondary)}</a>
+${renderSharedHeader({ lang, activePersona: pKey, subPath: `/articles/${slug}/`, hreflangs })}
+<main id="lt-main" class="lt-article-shell">
+  <aside class="lt-sidebar" aria-label="Article navigation">
+    <div class="lt-side-card lt-side-card--toc">
+      <div class="lt-side-title">${esc(ui.tocHeading)}</div>
+      <ul id="lt-toc-list" class="lt-toc"></ul>
+    </div>
+    <div class="lt-side-card">
+      <div class="lt-side-title">${esc(pLabel)}</div>
+      <p style="margin:0 0 12px;font-size:.86rem;color:var(--muted)">${esc(ui.personas[pKey]?.desc || '')}</p>
+      <a class="lt-btn sm" style="width:100%" href="${esc(pDef.ctaHref(lp))}">${esc(ui.ctaPrimary)}</a>
+      <a class="lt-btn secondary sm" style="width:100%;margin-top:8px" href="${esc(hubHref)}">${esc(ui.quizOpenHub)}</a>
+    </div>
+  </aside>
+  <article class="article-entry" data-slug="${esc(slug)}" data-persona="${esc(pKey)}">
+    <nav class="lt-crumbs" aria-label="Breadcrumb">
+      <a href="${lp}/">${esc(ui.crumbRoot)}</a><span>/</span>
+      <a href="${esc(hubHref)}">${esc(pLabel)}</a><span>/</span>
+      <span>${esc(tLabel)}</span>
+    </nav>
+    <div class="lt-article-head">
+      <span class="lt-eyebrow">${esc(eyebrow || tLabel)}</span>
+      <div class="lt-meta-row" style="margin-top:10px">
+        <span>${readMin} ${esc(ui.readMin)}</span>
+        <span>·</span>
+        <span>${esc(dateModified)}</span>
+        ${switchLink ? `<a href="${esc(switchLink.href)}" style="text-decoration:underline;font-weight:700">${esc(switchLink.label)}</a>` : ''}
+        <div class="lt-meta-actions">
+          <button type="button" class="lt-btn secondary sm" data-lt-save data-save-label="${esc(ui.saveLabel)}" data-saved-label="${esc(ui.savedLabel)}">${esc(ui.saveLabel)}</button>
+          <button type="button" class="lt-btn secondary sm" data-lt-copy data-copied-label="${esc(ui.copiedLabel)}">${esc(ui.copyLabel)}</button>
+        </div>
       </div>
     </div>
+    ${innerHtml.replace(/<\/header>/i, `<div class="lt-best-for"><strong>${esc(ui.bestFor)}:</strong> ${esc(pLabel)} — ${esc(tLabel)}</div><div class="lt-mobile-toc"><select id="lt-mobile-toc-select" aria-label="${esc(ui.tocHeading)}"><option value="">${esc(ui.tocHeading)}…</option></select></div></header>${pDef.image && !innerHtml.includes('lt-article-hero') ? `<figure class="lt-article-hero"><img src="${esc(heroImagePath)}" alt="${esc(cleanTitle)}" width="800" height="500" loading="eager" decoding="async" fetchpriority="high"></figure>` : ''}`)}
+    <div class="lt-cta-box">
+      <h2>${esc(ui.ctaTitle)}</h2>
+      <p>${esc(ui.ctaBody)}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="lt-btn" href="${esc(pDef.ctaHref(lp))}">${esc(ui.ctaPrimary)}</a>
+        <a class="lt-btn secondary" style="background:#1a2233;color:#f8fafc;border-color:#334155" href="${esc(pDef.secondaryHref(lp))}">${esc(ui.ctaSecondary)}</a>
+      </div>
+    </div>
+    ${relatedHtml}
   </article>
 </main>
-<footer>
-  <span>${ui.footerBrand} · <a href="https://www.languageticket.com/">${esc(ui.mainSite)}</a> · <a href="https://languageticket.app/">${esc(ui.studentApp)}</a></span>
-  <span>${esc(ui.supportLabel)} <a href="mailto:support@languageticket.com">support@languageticket.com</a></span>
-</footer>
+${renderSharedFooter({ lang })}
+${renderSharedOverlays({ lang })}
 </body>
 </html>
 `;
@@ -312,9 +473,76 @@ ${FAVICON_TAGS}
 export function renderFaqBlockHtml(faqEntities, heading = 'Frequently Asked Questions') {
   if (!Array.isArray(faqEntities) || !faqEntities.length) return '';
   return `<section class="faq-list"><h2>${esc(heading)}</h2>${faqEntities
-    .map(
-      (q) =>
-        `<details open><summary>${esc(q.name)}</summary><p>${esc(q.answer)}</p></details>`
-    )
+    .map((q, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q.name)}</summary><p>${esc(q.answer)}</p></details>`)
     .join('\n')}</section>`;
+}
+
+export function renderStandalone404({ knownSlugs = [], lang = 'en' } = {}) {
+  const ui = getUiCopy(lang);
+  const heroImg = `${LEARN_ORIGIN}/images/spoken-english.webp`;
+  const knownPayload = JSON.stringify([...new Set(knownSlugs)]).replace(/</g, '\\u003c');
+  return `<!doctype html>
+<html lang="en" dir="ltr" data-lt-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Page Moved or Not Found | ${esc(ui.siteName)}</title>
+<meta name="description" content="Browse LanguageTicket Learn guides across 13 languages for students, parents, teachers, organizations, and affiliates.">
+<meta property="og:image" content="${esc(heroImg)}">
+<meta name="theme-color" content="#ffffff">
+${FAVICON_TAGS}
+<link rel="stylesheet" href="/learn-shared.css">
+</head>
+<body>
+${renderSharedHeader({ lang: 'en', activePersona: null, subPath: '/', hreflangs: [] })}
+<main id="lt-main" class="lt-404-wrap">
+  <div class="lt-404-card">
+    <span class="lt-eyebrow">LanguageTicket Learn · 404</span>
+    <h1 style="margin:12px 0 10px">We couldn’t find that exact guide URL</h1>
+    <p style="margin:0 0 18px;color:var(--muted)">We reorganized our library into role-based hubs so every guide is faster to browse. Try instant search or pick your role below.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="lt-btn" data-lt-open-search>Search All Guides (Ctrl+K)</button>
+      <a class="lt-btn secondary" href="/">Back to Learn Home</a>
+      <a class="lt-btn secondary" href="/articles/">Browse Full Index</a>
+    </div>
+    <div class="lt-404-grid" aria-label="Role hubs">
+      <a href="/for/students/"><span>Students &amp; Adults</span><span>→</span></a>
+      <a href="/for/parents/"><span>Parents &amp; Kids</span><span>→</span></a>
+      <a href="/for/teachers/"><span>Teachers</span><span>→</span></a>
+      <a href="/for/organizations/"><span>Organizations &amp; HR</span><span>→</span></a>
+      <a href="/for/affiliates/"><span>Affiliates</span><span>→</span></a>
+      <a href="/compare/"><span>Comparisons</span><span>→</span></a>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  try {
+    var known = new Set(${knownPayload});
+    var path = window.location.pathname.replace(/\\/+$/, '');
+    var raw = path.split('/').filter(Boolean).pop() || '';
+    var research = {
+      'cefr-english-levels-explained': 'https://www.languageticket.com/research/cefr-english-levels-explained/',
+      'raising-bilingual-children-guide': 'https://www.languageticket.com/research/raising-bilingual-children-guide/',
+      'why-1-on-1-native-lessons-beat-apps': 'https://www.languageticket.com/research/why-1-on-1-native-lessons-beat-apps/'
+    };
+    if (research[raw]) { window.location.replace(research[raw]); return; }
+    if (raw && known.has(raw) && path.indexOf('/articles/') === -1) {
+      window.location.replace('/articles/' + raw + '/');
+      return;
+    }
+    var btn = document.querySelector('[data-lt-open-search]');
+    if (btn) btn.addEventListener('click', function(){
+      var trigger = document.getElementById('lt-search-btn') || document.querySelector('[data-lt-search-trigger]');
+      if (trigger) trigger.click();
+    });
+  } catch (_) {}
+})();
+</script>
+${renderSharedFooter({ lang: 'en' })}
+${renderSharedOverlays({ lang: 'en' })}
+</body>
+</html>
+`;
 }
