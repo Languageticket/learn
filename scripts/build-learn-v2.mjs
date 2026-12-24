@@ -536,7 +536,8 @@ function buildCleanRedirects({ byLang }) {
     .map((s) => {
       const cls = classifyArticle(s, '', '');
       const dest = cls.persona === 'compare' ? '/compare/' : `/for/${cls.persona}/`;
-      return `/articles/${s}/* ${dest} 301`;
+      // Static (no splat) rules: Cloudflare Pages allows 2,000 static but only 100 dynamic redirects
+      return `/articles/${s}/ ${dest} 301`;
     });
 
   const retiredLocaleLines = [...new Set(retiredRegistry.historicalNonEnSlugs || [])]
