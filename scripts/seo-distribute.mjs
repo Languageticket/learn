@@ -19,7 +19,7 @@ const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const DEFAULT_OMNI_ORIGIN = 'https://languageticket.app';
 
 const MAX_PER_CHANNEL_PER_DAY = 2;
-const LEARN_ORIGIN = 'https://learn.languageticket.com';
+const LEARN_ORIGIN = 'https://www.languageticket.org';
 const PERSONA_OG_IMAGES = {
   students: `${LEARN_ORIGIN}/images/spoken-english.webp`,
   parents: `${LEARN_ORIGIN}/images/kids-picture-cards.webp`,
@@ -61,7 +61,7 @@ export function buildDevtoPayload(entry) {
       canonical_url: entry.url,
       description: entry.metaDescription,
       tags: ['english', 'learning', 'career', 'education'],
-      body_markdown: `${entry.metaDescription}\n\n${entry.socialBlurb}\n\nRead the full guide (with comparison matrix, examples, and FAQ) on LanguageTicket Learn:\n\n[${entry.title}](${utmUrl})\n\n---\n*Originally published on [LanguageTicket Learn](https://learn.languageticket.com/).*`,
+      body_markdown: `${entry.metaDescription}\n\n${entry.socialBlurb}\n\nRead the full interactive guide (with 3-Ring playable challenges, verified primary sources, and FAQ) on LanguageTicket Open Learning:\n\n[${entry.title}](${utmUrl})\n\n---\n*Originally published on [LanguageTicket Open Learning](https://www.languageticket.org/).*`,
     },
   };
 }
@@ -110,10 +110,10 @@ export function buildXPayload(entry) {
   return { text: `${prefix}\n\n${link}` };
 }
 
-async function postX(entry, env) {
+async function postX(entry, env, fetchFn = globalThis.fetch) {
   const payload = buildXPayload(entry);
   if (env.X_POST_WEBHOOK_URL) {
-    const r = await fetch(env.X_POST_WEBHOOK_URL, {
+    const r = await fetchFn(env.X_POST_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...payload, slug: entry.slug, url: entry.url }),
@@ -121,7 +121,7 @@ async function postX(entry, env) {
     if (!r.ok) throw new Error(`x_webhook_${r.status}`);
     return { remoteId: 'x_webhook_ok' };
   }
-  const res = await fetch('https://api.x.com/2/tweets', {
+  const res = await fetchFn('https://api.x.com/2/tweets', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -157,8 +157,8 @@ export function buildLinkedInPayload(entry, orgUrn) {
   };
 }
 
-async function postPinterest(entry, env) {
-  const res = await fetch('https://api.pinterest.com/v5/pins', {
+async function postPinterest(entry, env, fetchFn = globalThis.fetch) {
+  const res = await fetchFn('https://api.pinterest.com/v5/pins', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -171,8 +171,8 @@ async function postPinterest(entry, env) {
   return { remoteId: String(data.id || '') };
 }
 
-async function postLinkedIn(entry, env) {
-  const res = await fetch('https://api.linkedin.com/rest/posts', {
+async function postLinkedIn(entry, env, fetchFn = globalThis.fetch) {
+  const res = await fetchFn('https://api.linkedin.com/rest/posts', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -190,10 +190,10 @@ async function postLinkedIn(entry, env) {
   return { remoteId };
 }
 
-async function postTelegramChannel(entry, env) {
+async function postTelegramChannel(entry, env, fetchFn = globalThis.fetch) {
   const link = withUtm(entry.url, 'telegram', entry.slug, 'social');
   const text = `${entry.title}\n\n${entry.socialBlurb}\n\n${link}`;
-  const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  const res = await fetchFn(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -207,9 +207,9 @@ async function postTelegramChannel(entry, env) {
   return { remoteId: String(data?.result?.message_id || '') };
 }
 
-async function postDiscordAnnounce(entry, env) {
+async function postDiscordAnnounce(entry, env, fetchFn = globalThis.fetch) {
   const link = withUtm(entry.url, 'discord', entry.slug, 'social');
-  const res = await fetch(env.DISCORD_ANNOUNCEMENTS_WEBHOOK, {
+  const res = await fetchFn(env.DISCORD_ANNOUNCEMENTS_WEBHOOK, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -232,10 +232,10 @@ function loadEnvFromDevVars() {
   }
 }
 
-async function postFacebook(entry, env) {
+async function postFacebook(entry, env, fetchFn = globalThis.fetch) {
   const link = withUtm(entry.url, 'facebook', entry.slug, 'social');
   const message = `${entry.socialBlurb}\n\n${link}`;
-  const res = await fetch(`https://graph.facebook.com/v21.0/${env.META_PAGE_ID}/feed`, {
+  const res = await fetchFn(`https://graph.facebook.com/v21.0/${env.META_PAGE_ID}/feed`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, link, access_token: env.META_PAGE_ACCESS_TOKEN }),
@@ -245,8 +245,8 @@ async function postFacebook(entry, env) {
   return { remoteId: data.id };
 }
 
-async function postBluesky(entry, env) {
-  const authRes = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
+async function postBluesky(entry, env, fetchFn = globalThis.fetch) {
+  const authRes = await fetchFn('https://bsky.social/xrpc/com.atproto.server.createSession', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ identifier: env.BLUESKY_HANDLE, password: env.BLUESKY_APP_PASSWORD }),
@@ -260,7 +260,7 @@ async function postBluesky(entry, env) {
   const byteStart = Buffer.byteLength(`${prefix}\n\n`, 'utf8');
   const byteEnd = byteStart + Buffer.byteLength(link, 'utf8');
 
-  const postRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
+  const postRes = await fetchFn('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -285,9 +285,9 @@ async function postBluesky(entry, env) {
   return { remoteId: data.uri };
 }
 
-async function postDevto(entry, env) {
+async function postDevto(entry, env, fetchFn = globalThis.fetch) {
   if (entry.lang !== 'en') return { skipped: 'english_only_channel' };
-  const res = await fetch('https://dev.to/api/articles', {
+  const res = await fetchFn('https://dev.to/api/articles', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -300,9 +300,9 @@ async function postDevto(entry, env) {
   return { remoteId: String(data.id || ''), remoteUrl: data.url };
 }
 
-async function postHashnode(entry, env) {
+async function postHashnode(entry, env, fetchFn = globalThis.fetch) {
   if (entry.lang !== 'en') return { skipped: 'english_only_channel' };
-  const res = await fetch('https://gql.hashnode.com/', {
+  const res = await fetchFn('https://gql-beta.hashnode.com', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -310,10 +310,14 @@ async function postHashnode(entry, env) {
     },
     body: JSON.stringify(buildHashnodePayload(entry, env.HASHNODE_PUBLICATION_ID)),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.errors?.length) throw new Error(`hashnode_${res.status}`);
+  const data = await res.json().catch(() => null);
+  const errMsg = data?.errors?.[0]?.message || '';
+  if (/active Pro plan/i.test(errMsg)) return { skipped: 'pro_plan_required' };
   const post = data?.data?.publishPost?.post;
-  return { remoteId: post?.id, remoteUrl: post?.url };
+  if (!res.ok || data?.errors?.length || !post?.id) {
+    throw new Error(`hashnode_${res.status}:${errMsg || 'error'}`);
+  }
+  return { remoteId: post.id, remoteUrl: post.url };
 }
 
 export function resolveSocialImageUrl(entry) {
@@ -462,12 +466,12 @@ export async function distributeEntries(options = {}) {
     {
       name: 'facebook',
       enabled: Boolean((env.META_PAGE_ID && env.META_PAGE_ACCESS_TOKEN) || vaultChannels?.facebookReady),
-      fn: (entry, e) => (e.META_PAGE_ID && e.META_PAGE_ACCESS_TOKEN) ? postFacebook(entry, e) : publishViaVaultBridge(entry, 'facebook', e, { fetchFn }),
+      fn: (entry, e, f) => (e.META_PAGE_ID && e.META_PAGE_ACCESS_TOKEN) ? postFacebook(entry, e, f) : publishViaVaultBridge(entry, 'facebook', e, { fetchFn: f }),
     },
     {
       name: 'instagram',
       enabled: Boolean(vaultChannels?.instagramReady),
-      fn: (entry, e) => publishViaVaultBridge(entry, 'instagram', e, { fetchFn }),
+      fn: (entry, e, f) => publishViaVaultBridge(entry, 'instagram', e, { fetchFn: f }),
     },
     { name: 'bluesky', enabled: Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD), fn: postBluesky },
     { name: 'devto', enabled: Boolean(env.DEVTO_API_KEY), fn: postDevto },
@@ -477,12 +481,12 @@ export async function distributeEntries(options = {}) {
     {
       name: 'telegram_channel',
       enabled: Boolean((env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_PUBLIC_CHANNEL_ID) || (typeof vaultChannels?.telegramBroadcastConfigured === 'boolean' ? vaultChannels.telegramBroadcastConfigured : vaultChannels?.telegramReady)),
-      fn: (entry, e) => (e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_PUBLIC_CHANNEL_ID) ? postTelegramChannel(entry, e) : publishViaVaultBridge(entry, 'telegram_channel', e, { fetchFn, publicBroadcastOnly: true }),
+      fn: (entry, e, f) => (e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_PUBLIC_CHANNEL_ID) ? postTelegramChannel(entry, e, f) : publishViaVaultBridge(entry, 'telegram_channel', e, { fetchFn: f, publicBroadcastOnly: true }),
     },
     {
       name: 'discord_announce',
       enabled: Boolean(env.DISCORD_ANNOUNCEMENTS_WEBHOOK || vaultChannels?.discordReady),
-      fn: (entry, e) => e.DISCORD_ANNOUNCEMENTS_WEBHOOK ? postDiscordAnnounce(entry, e) : publishViaVaultBridge(entry, 'discord_announce', e, { fetchFn }),
+      fn: (entry, e, f) => e.DISCORD_ANNOUNCEMENTS_WEBHOOK ? postDiscordAnnounce(entry, e, f) : publishViaVaultBridge(entry, 'discord_announce', e, { fetchFn: f }),
     },
     { name: 'x', enabled: Boolean(env.X_BEARER_TOKEN || env.X_POST_WEBHOOK_URL), fn: postX },
   ];
@@ -512,7 +516,7 @@ export async function distributeEntries(options = {}) {
         continue;
       }
       try {
-        const res = await ch.fn(entry, env);
+        const res = await ch.fn(entry, env, fetchFn);
         if (res.skipped) {
           results.push({ slug: entry.slug, channel: ch.name, status: `skipped_${res.skipped}` });
           continue;

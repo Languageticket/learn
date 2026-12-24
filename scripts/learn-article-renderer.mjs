@@ -16,6 +16,7 @@ import {
   PERSONA_SVG_ICONS,
   QUIZ_QUESTIONS,
   getUiCopy,
+  getRingLabels,
   classifyArticle,
 } from './learn-taxonomy.mjs';
 
@@ -228,6 +229,7 @@ export function renderSharedFooter({ lang = 'en' }) {
       <h4>LanguageTicket</h4>
       <ul>
         <li><a href="${MKT_ORIGIN}/">${esc(ui.mainSite)}</a></li>
+        <li><a href="${MKT_ORIGIN}/customersupport/">Customer Support</a></li>
         <li><a href="${APP_ORIGIN}${lp}/">${esc(ui.appLabel)}</a></li>
         <li><a href="${TCH_ORIGIN}${lp}/">${esc(ui.teachLabel)}</a></li>
         <li><a href="${MKT_ORIGIN}/free-visuals/">${esc(ui.ctaSecondary)}</a></li>
@@ -297,6 +299,166 @@ export function renderQuizSection({ lang = 'en' }) {
 </section>`;
 }
 
+export function renderInformationGainHtml(informationGain, lang = 'en') {
+  if (!informationGain || typeof informationGain !== 'object' || !informationGain.title) return '';
+  const rl = getRingLabels(lang);
+  const badge = informationGain.badge || rl.infoGainBadge;
+  const summaryHtml = informationGain.summaryHtml || `<p>${esc(informationGain.summary || '')}</p>`;
+  return `<aside class="lt-info-gain-box" aria-label="${esc(badge)}">
+    <div class="lt-info-gain-kicker">✦ ${esc(badge)}</div>
+    <h2 class="lt-info-gain-title">${esc(informationGain.title)}</h2>
+    <div class="lt-info-gain-body">${summaryHtml}</div>
+  </aside>`;
+}
+
+export function renderSingleRingHtml(ring, idx, lang = 'en') {
+  const rl = getRingLabels(lang);
+  const ringNo = idx + 1;
+  const payload = JSON.stringify({ ...ring, index: idx, labels: rl }).replace(/</g, '\\u003c');
+  const typeBadgeMap = {
+    spot_the_trap: 'Diagnostic Hoop',
+    sequence_builder: 'Syntax Builder',
+    bucket_sort: 'Rapid Sorter',
+    audio_ipa_hoop: 'Sound & IPA Lab',
+    timed_speed_round: '20s Speed Arena',
+    branching_dialogue: 'Boss Scenario',
+  };
+  const mechanicLabel = ring.badge || typeBadgeMap[ring.type] || 'Interactive Hoop';
+  return `<section class="lt-ring-card" id="lt-ring-${ringNo}" data-lt-ring-card="${idx}" data-ring-type="${esc(ring.type)}">
+    <div class="lt-ring-head">
+      <div class="lt-ring-title-wrap">
+        <span class="lt-ring-pill">${esc(rl.ringPrefix)} ${ringNo} / 3 · ${esc(mechanicLabel)}</span>
+        <h3 class="lt-ring-title">${esc(ring.title)}</h3>
+      </div>
+      <span class="lt-ring-state-dot" data-lt-ring-status="${idx}" aria-hidden="true">○</span>
+    </div>
+    <p class="lt-ring-prompt">${esc(ring.prompt)}</p>
+    <div class="lt-ring-stage" data-lt-ring-stage="${idx}"></div>
+    <div class="lt-ring-feedback" data-lt-ring-feedback="${idx}" hidden></div>
+    <script type="application/json" class="lt-ring-data">${payload}</script>
+  </section>`;
+}
+
+export function renderCheatSheetVaultHtml(cheatSheet, lang = 'en', pDef = null, lp = '') {
+  if (!cheatSheet || !Array.isArray(cheatSheet.bullets) || !cheatSheet.bullets.length) return '';
+  const rl = getRingLabels(lang);
+  const copyPlain = `${cheatSheet.title}\n` + cheatSheet.bullets.map((b) => `• ${stripTags(b)}`).join('\n');
+  const evalHref = pDef ? pDef.secondaryHref(lp) : `${APP_ORIGIN}${lp}/placement`;
+  return `<section class="lt-cheatsheet-vault" id="lt-cheatsheet-vault" data-lt-cheatsheet>
+    <div class="lt-cheatsheet-lock" data-lt-cs-locked>
+      <div class="lt-ring-hud-inline">
+        <span class="lt-ring-dot" data-lt-hud-dot="0">1</span>
+        <span class="lt-ring-dot" data-lt-hud-dot="1">2</span>
+        <span class="lt-ring-dot" data-lt-hud-dot="2">3</span>
+      </div>
+      <strong>${esc(rl.hudLabel)}</strong>
+      <p>${esc(rl.cheatSheetLocked)}</p>
+    </div>
+    <div class="lt-cheatsheet-content" data-lt-cs-unlocked hidden>
+      <div class="lt-cheatsheet-top">
+        <div>
+          <span class="lt-eyebrow">◉ ◉ ◉ ${esc(rl.cheatSheetTitle)}</span>
+          <h3 style="margin:8px 0 0;font-size:1.28rem">${esc(cheatSheet.title)}</h3>
+        </div>
+        <button type="button" class="lt-btn sm" data-lt-copy-cheatsheet data-copy-text="${esc(copyPlain)}">${esc(rl.copyCheatSheet)}</button>
+      </div>
+      <ul class="lt-cheatsheet-list">
+        ${cheatSheet.bullets.map((b) => `<li>${esc(stripTags(b))}</li>`).join('')}
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="lt-btn secondary sm" href="${esc(evalHref)}">Test This Live in 30-Min Evaluation →</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+export function renderSourcesAndFactChecksHtml(sources = [], factChecks = [], lang = 'en') {
+  if (!Array.isArray(sources) || !sources.length) return '';
+  const rl = getRingLabels(lang);
+  const srcMap = new Map(sources.map((s, i) => [s.id, { ...s, num: i + 1 }]));
+  const listHtml = sources.map((s, i) => (
+    `<li id="ref-${esc(s.id || String(i + 1))}">
+      <span class="lt-ref-num">[${i + 1}]</span>
+      <div>
+        <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+        <span class="lt-ref-pub"> — ${esc(s.publisher)}${s.year ? ` (${esc(String(s.year))})` : ''}</span>
+      </div>
+    </li>`
+  )).join('\n');
+
+  const ledgerHtml = Array.isArray(factChecks) && factChecks.length
+    ? `<details class="lt-fact-ledger">
+        <summary>${esc(rl.factLedgerHeading)} (${factChecks.length})</summary>
+        <ul>
+          ${factChecks.map((fc) => {
+            const ref = srcMap.get(fc.sourceId);
+            return `<li><strong>Verified (${esc(fc.verifiedAt || '2026')}):</strong> ${esc(fc.claim)}${ref ? ` <a href="#ref-${esc(ref.id)}">[${ref.num}]</a>` : ''}</li>`;
+          }).join('')}
+        </ul>
+      </details>`
+    : '';
+
+  return `<section class="lt-sources-box" id="lt-verified-sources">
+    <h2>${esc(rl.sourcesHeading)}</h2>
+    <ol class="lt-sources-list">${listHtml}</ol>
+    ${ledgerHtml}
+  </section>`;
+}
+
+export function injectInteractiveFeaturesIntoInnerHtml({
+  innerHtml,
+  informationGain = null,
+  interactiveRings = [],
+  cheatSheet = null,
+  sources = [],
+  factChecks = [],
+  lang = 'en',
+  pDef = null,
+  lp = '',
+}) {
+  let out = String(innerHtml || '');
+  const igHtml = renderInformationGainHtml(informationGain, lang);
+  const rings = Array.isArray(interactiveRings) ? interactiveRings.slice(0, 3) : [];
+  const csHtml = renderCheatSheetVaultHtml(cheatSheet, lang, pDef, lp);
+  const srcHtml = renderSourcesAndFactChecksHtml(sources, factChecks, lang);
+
+  if (!rings.length && !igHtml && !srcHtml) return out;
+
+  // Weave rings between H2 sections inside <div class="prose">...</div> so prose stays 100% visible & crawlable
+  const proseOpenRe = /<div class="prose">/i;
+  if (proseOpenRe.test(out)) {
+    if (rings.length) {
+      const h2Matches = [...out.matchAll(/<h2\b[^>]*>/gi)];
+      const ringHtmls = rings.map((r, i) => renderSingleRingHtml(r, i, lang));
+      if (h2Matches.length >= 4) {
+        const pos2 = h2Matches[1].index;
+        const pos4 = h2Matches[Math.min(3, h2Matches.length - 1)].index;
+        out = out.slice(0, pos4) + ringHtmls[1] + '\n' + out.slice(pos4);
+        out = out.slice(0, pos2) + ringHtmls[0] + '\n' + out.slice(pos2);
+        const rem = ringHtmls.slice(2).join('\n') + '\n' + csHtml + '\n' + srcHtml;
+        if (/<section class="faq-list">/i.test(out)) {
+          out = out.replace(/<section class="faq-list">/i, `${rem}\n<section class="faq-list">`);
+        } else {
+          out = out.replace(/<\/div>\s*$/, `\n${rem}\n</div>`);
+        }
+      } else {
+        const bundle = ringHtmls.join('\n') + '\n' + csHtml + '\n' + srcHtml;
+        if (/<section class="faq-list">/i.test(out)) {
+          out = out.replace(/<section class="faq-list">/i, `${bundle}\n<section class="faq-list">`);
+        } else {
+          out += `\n${bundle}`;
+        }
+      }
+    }
+    if (igHtml) {
+      out = out.replace(proseOpenRe, `<div class="prose">\n${igHtml}\n`);
+    }
+    return out;
+  }
+
+  return `${igHtml}\n${out}\n${rings.map((r, i) => renderSingleRingHtml(r, i, lang)).join('\n')}\n${csHtml}\n${srcHtml}`;
+}
+
 export function renderStandaloneArticle({
   slug,
   title,
@@ -317,6 +479,11 @@ export function renderStandaloneArticle({
   rssUrl = null,
   switchLink = null,
   relatedItems = [],
+  informationGain = null,
+  sources = null,
+  factChecks = null,
+  interactiveRings = null,
+  cheatSheet = null,
   robotsMeta = 'index,follow,max-image-preview:large,max-snippet:-1',
 }) {
   const langObj = ALL_LANGS.find((l) => l.code === lang) || ALL_LANGS[0];
@@ -337,6 +504,32 @@ export function renderStandaloneArticle({
   const cleanDesc = esc((deck || stripTags(innerHtml)).slice(0, 158));
   const readMin = estimateReadMin(innerHtml);
 
+  const rl = getRingLabels(lang);
+  const validSources = Array.isArray(sources) ? sources : [];
+  const validRings = Array.isArray(interactiveRings) ? interactiveRings.slice(0, 3) : [];
+  const enrichedInnerHtml = injectInteractiveFeaturesIntoInnerHtml({
+    innerHtml,
+    informationGain,
+    interactiveRings: validRings,
+    cheatSheet,
+    sources: validSources,
+    factChecks: Array.isArray(factChecks) ? factChecks : [],
+    lang,
+    pDef,
+    lp,
+  });
+
+  const citationLd = validSources.length
+    ? {
+        citation: validSources.map((s) => ({
+          '@type': 'CreativeWork',
+          name: s.title,
+          publisher: { '@type': 'Organization', name: s.publisher || 'Reference' },
+          url: s.url,
+        })),
+      }
+    : {};
+
   const articleObj = {
     '@type': 'Article',
     headline: cleanTitle,
@@ -348,13 +541,14 @@ export function renderStandaloneArticle({
     inLanguage: lang,
     audience: { '@type': 'EducationalAudience', educationalRole: pDef.roleValue },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-    author: { '@type': 'Organization', name: 'LanguageTicket Editorial Team', url: MKT_ORIGIN },
+    author: { '@type': 'Organization', name: 'LanguageTicket Editorial & Academic Team', url: LEARN_ORIGIN },
     publisher: {
       '@type': 'EducationalOrganization',
       name: 'LanguageTicket',
       url: MKT_ORIGIN,
       logo: { '@type': 'ImageObject', url: `${MKT_ORIGIN}/logo.png` },
     },
+    ...citationLd,
     ...ldExtra,
   };
 
@@ -421,6 +615,13 @@ ${FAVICON_TAGS}
 ${renderSharedHeader({ lang, activePersona: pKey, subPath: `/articles/${slug}/`, hreflangs })}
 <main id="lt-main" class="lt-article-shell">
   <aside class="lt-sidebar" aria-label="Article navigation">
+    ${validRings.length ? `<div class="lt-side-card lt-ring-hud-card" data-lt-ring-hud>
+      <div class="lt-side-title">${esc(rl.hudLabel)}</div>
+      <div class="lt-ring-hud-dots">
+        ${validRings.map((_, i) => `<a href="#lt-ring-${i + 1}" class="lt-ring-dot" data-lt-hud-dot="${i}" aria-label="${esc(rl.ringPrefix)} ${i + 1}">${i + 1}</a>`).join('')}
+      </div>
+      <div class="lt-ring-hud-score"><span data-lt-ring-count>0</span> / ${validRings.length} ${esc(rl.cleared)}</div>
+    </div>` : ''}
     <div class="lt-side-card lt-side-card--toc">
       <div class="lt-side-title">${esc(ui.tocHeading)}</div>
       <ul id="lt-toc-list" class="lt-toc"></ul>
@@ -444,14 +645,22 @@ ${renderSharedHeader({ lang, activePersona: pKey, subPath: `/articles/${slug}/`,
         <span>${readMin} ${esc(ui.readMin)}</span>
         <span>·</span>
         <span>${esc(dateModified)}</span>
+        ${validSources.length ? `<a href="#lt-verified-sources" class="lt-fact-badge">✓ ${esc(rl.factCheckedBadge.replace('{n}', String(validSources.length)))}</a>` : ''}
         ${switchLink ? `<a href="${esc(switchLink.href)}" style="text-decoration:underline;font-weight:700">${esc(switchLink.label)}</a>` : ''}
         <div class="lt-meta-actions">
           <button type="button" class="lt-btn secondary sm" data-lt-save data-save-label="${esc(ui.saveLabel)}" data-saved-label="${esc(ui.savedLabel)}">${esc(ui.saveLabel)}</button>
           <button type="button" class="lt-btn secondary sm" data-lt-copy data-copied-label="${esc(ui.copiedLabel)}">${esc(ui.copyLabel)}</button>
         </div>
       </div>
+      ${validRings.length ? `<div class="lt-mobile-ring-bar" data-lt-ring-hud>
+        <strong>${esc(rl.hudLabel)}:</strong>
+        <div class="lt-ring-hud-dots">
+          ${validRings.map((_, i) => `<a href="#lt-ring-${i + 1}" class="lt-ring-dot" data-lt-hud-dot="${i}">${i + 1}</a>`).join('')}
+        </div>
+        <span class="lt-ring-hud-score"><span data-lt-ring-count>0</span>/${validRings.length}</span>
+      </div>` : ''}
     </div>
-    ${innerHtml.replace(/<\/header>/i, `<div class="lt-best-for"><strong>${esc(ui.bestFor)}:</strong> ${esc(pLabel)} — ${esc(tLabel)}</div><div class="lt-mobile-toc"><select id="lt-mobile-toc-select" aria-label="${esc(ui.tocHeading)}"><option value="">${esc(ui.tocHeading)}…</option></select></div></header>${pDef.image && !innerHtml.includes('lt-article-hero') ? `<figure class="lt-article-hero"><img src="${esc(heroImagePath)}" alt="${esc(cleanTitle)}" width="800" height="500" loading="eager" decoding="async" fetchpriority="high"></figure>` : ''}`)}
+    ${enrichedInnerHtml.replace(/<\/header>/i, `<div class="lt-best-for"><strong>${esc(ui.bestFor)}:</strong> ${esc(pLabel)} — ${esc(tLabel)}</div><div class="lt-mobile-toc"><select id="lt-mobile-toc-select" aria-label="${esc(ui.tocHeading)}"><option value="">${esc(ui.tocHeading)}…</option></select></div></header>${pDef.image && !enrichedInnerHtml.includes('lt-article-hero') ? `<figure class="lt-article-hero"><img src="${esc(heroImagePath)}" alt="${esc(cleanTitle)}" width="800" height="500" loading="eager" decoding="async" fetchpriority="high"></figure>` : ''}`)}
     <div class="lt-cta-box">
       <h2>${esc(ui.ctaTitle)}</h2>
       <p>${esc(ui.ctaBody)}</p>

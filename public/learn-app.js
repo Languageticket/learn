@@ -513,9 +513,285 @@
     }
   }
 
+  /* 8. Playable 3-Ring Interactive Engine (All 6 Hoop Primitives) */
+  function initInteractiveRings() {
+    const cards = qsa('[data-lt-ring-card]');
+    if (!cards.length) return;
+
+    const article = qs('article.article-entry');
+    const slugKey = (article?.dataset.slug || location.pathname).replace(/[^a-z0-9_-]/gi, '_');
+    const LS_RINGS = 'lt_rings_v1_' + slugKey;
+    const savedState = readJsonLs(LS_RINGS, {});
+
+    function syncHud() {
+      const total = cards.length;
+      let clearedCount = 0;
+      cards.forEach((c, idx) => {
+        const done = Boolean(savedState[idx]);
+        if (done) clearedCount++;
+        c.classList.toggle('is-cleared', done);
+        const stDot = qs('[data-lt-ring-status]', c);
+        if (stDot) stDot.textContent = done ? '◉' : '○';
+        qsa(`[data-lt-hud-dot="${idx}"]`).forEach((d) => d.classList.toggle('is-cleared', done));
+      });
+      qsa('[data-lt-ring-count]').forEach((el) => { el.textContent = String(clearedCount); });
+      const vault = qs('[data-lt-cheatsheet]');
+      if (vault && clearedCount >= total) {
+        vault.classList.add('is-unlocked');
+        const locked = qs('[data-lt-cs-locked]', vault);
+        const unlocked = qs('[data-lt-cs-unlocked]', vault);
+        if (locked) locked.hidden = true;
+        if (unlocked) unlocked.hidden = false;
+      }
+    }
+
+    function markRingCleared(idx, card, fbEl, msg) {
+      savedState[idx] = true;
+      writeLs(LS_RINGS, savedState);
+      if (fbEl) {
+        fbEl.hidden = false;
+        fbEl.className = 'lt-ring-feedback is-ok';
+        fbEl.innerHTML = msg;
+      }
+      syncHud();
+    }
+
+    function showRetry(fbEl, msg) {
+      if (!fbEl) return;
+      fbEl.hidden = false;
+      fbEl.className = 'lt-ring-feedback is-retry';
+      fbEl.innerHTML = msg;
+    }
+
+    cards.forEach((card, idx) => {
+      let cfg;
+      try { cfg = JSON.parse(qs('.lt-ring-data', card)?.textContent || '{}'); } catch { return; }
+      const stage = qs('[data-lt-ring-stage]', card);
+      const fb = qs('[data-lt-ring-feedback]', card);
+      const L = cfg.labels || {};
+      if (!stage) return;
+
+      if (cfg.type === 'spot_the_trap') {
+        const opts = Array.isArray(cfg.options) ? cfg.options : [];
+        stage.innerHTML = opts.map((o, oi) => (
+          `<button type="button" class="lt-ring-opt" data-opt-idx="${oi}"><span>${esc(typeof o === 'string' ? o : o.text)}</span><span aria-hidden="true">→</span></button>`
+        )).join('');
+        qsa('[data-opt-idx]', stage).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const picked = Number(btn.dataset.optIdx);
+            qsa('[data-opt-idx]', stage).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (picked === cfg.correctIndex) {
+              btn.classList.add('is-correct');
+              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+            } else {
+              btn.classList.add('is-wrong');
+              const hint = (typeof opts[picked] === 'object' && opts[picked].hint) ? opts[picked].hint : (cfg.hint || L.tryAgain || 'Try another option.');
+              showRetry(fb, esc(hint));
+            }
+          });
+        });
+      } else if (cfg.type === 'sequence_builder') {
+        const correctTokens = Array.isArray(cfg.tokens) ? cfg.tokens : [];
+        // Deterministic shuffle so initial order differs from target
+        const bankOrder = correctTokens.map((t, i) => ({ t, i })).reverse();
+        if (bankOrder.every((x, k) => x.t === correctTokens[k]) && bankOrder.length > 1) {
+          const first = bankOrder.shift();
+          bankOrder.push(first);
+        }
+        let chosen = [];
+        const renderSeq = () => {
+          stage.innerHTML = `
+            <div class="lt-seq-tray" data-seq-tray>${chosen.length ? chosen.map((c, ci) => `<button type="button" class="lt-seq-tok" data-remove-idx="${ci}">${esc(c.t)} ×</button>`).join('') : `<span style="color:var(--muted);font-size:.86rem">Tap chunks below in order…</span>`}</div>
+            <div class="lt-seq-bank">${bankOrder.map((b, bi) => `<button type="button" class="lt-seq-tok${chosen.some((c) => c.i === b.i) ? ' is-used' : ''}" data-add-idx="${bi}">${esc(b.t)}</button>`).join('')}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="lt-btn sm" data-seq-check>${esc(L.checkAnswer || 'Check Ring')}</button>
+              <button type="button" class="lt-btn secondary sm" data-seq-reset>${esc(L.resetRing || 'Reset')}</button>
+            </div>`;
+          qsa('[data-add-idx]', stage).forEach((b) => b.addEventListener('click', () => {
+            const item = bankOrder[Number(b.dataset.addIdx)];
+            if (item && !chosen.some((c) => c.i === item.i)) { chosen.push(item); renderSeq(); }
+          }));
+          qsa('[data-remove-idx]', stage).forEach((b) => b.addEventListener('click', () => {
+            chosen.splice(Number(b.dataset.removeIdx), 1);
+            renderSeq();
+          }));
+          qs('[data-seq-reset]', stage)?.addEventListener('click', () => { chosen = []; if (fb) fb.hidden = true; renderSeq(); });
+          qs('[data-seq-check]', stage)?.addEventListener('click', () => {
+            const attempt = chosen.map((c) => c.t).join(' ').trim();
+            const target = (cfg.targetSentence || correctTokens.join(' ')).trim();
+            if (chosen.length === correctTokens.length && attempt === target) {
+              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+            } else {
+              showRetry(fb, esc(cfg.hint || L.tryAgain || 'Check word order and try again.'));
+            }
+          });
+        };
+        renderSeq();
+      } else if (cfg.type === 'bucket_sort') {
+        const buckets = Array.isArray(cfg.buckets) ? cfg.buckets : [];
+        const items = Array.isArray(cfg.items) ? cfg.items : [];
+        const picks = {};
+        const renderBuckets = () => {
+          stage.innerHTML = items.map((it, ii) => `
+            <div class="lt-bucket-item">
+              <div style="font-weight:700;font-size:.92rem">${esc(it.text)}</div>
+              <div class="lt-bucket-btns">
+                ${buckets.map((bk) => `<button type="button" class="lt-bucket-btn${picks[ii] === bk ? ' is-picked' : ''}" data-b-item="${ii}" data-b-val="${esc(bk)}">${esc(bk)}</button>`).join('')}
+              </div>
+            </div>`).join('') + `<div><button type="button" class="lt-btn sm" data-bucket-check>${esc(L.checkAnswer || 'Check Ring')}</button></div>`;
+          qsa('[data-b-item]', stage).forEach((b) => b.addEventListener('click', () => {
+            picks[Number(b.dataset.bItem)] = b.dataset.bVal;
+            renderBuckets();
+          }));
+          qs('[data-bucket-check]', stage)?.addEventListener('click', () => {
+            const allRight = items.every((it, ii) => picks[ii] === it.bucket);
+            if (allRight) {
+              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+            } else {
+              const rightCnt = items.filter((it, ii) => picks[ii] === it.bucket).length;
+              showRetry(fb, `${rightCnt}/${items.length} — ${esc(L.tryAgain || 'Adjust mismatched items and check again.')}`);
+            }
+          });
+        };
+        renderBuckets();
+      } else if (cfg.type === 'audio_ipa_hoop') {
+        const opts = Array.isArray(cfg.options) ? cfg.options : [];
+        stage.innerHTML = `
+          <div class="lt-audio-bar">
+            <button type="button" class="lt-btn sm" data-ring-speak>🔊 ${esc(L.playAudio || 'Listen')}</button>
+            <span class="lt-ipa-pill">${esc(L.ipaHint || 'IPA')}: ${esc(cfg.ipa || '')}</span>
+            ${cfg.mouthCue ? `<span style="font-size:.84rem;color:var(--muted)">${esc(cfg.mouthCue)}</span>` : ''}
+          </div>
+          ${opts.map((o, oi) => `<button type="button" class="lt-ring-opt" data-aud-opt="${oi}"><span>${esc(typeof o === 'string' ? o : o.text)}</span><span aria-hidden="true">→</span></button>`).join('')}`;
+        qs('[data-ring-speak]', stage)?.addEventListener('click', () => {
+          try {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(String(cfg.utterance || ''));
+              u.lang = cfg.voiceLang || 'en-US';
+              u.rate = 0.9;
+              window.speechSynthesis.speak(u);
+            }
+          } catch {}
+        });
+        qsa('[data-aud-opt]', stage).forEach((btn) => btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.audOpt);
+          qsa('[data-aud-opt]', stage).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+          if (picked === cfg.correctIndex) {
+            btn.classList.add('is-correct');
+            markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+          } else {
+            btn.classList.add('is-wrong');
+            showRetry(fb, esc(cfg.hint || L.tryAgain || 'Listen closely to the contrast cue and retry.'));
+          }
+        }));
+      } else if (cfg.type === 'timed_speed_round') {
+        const rounds = Array.isArray(cfg.rounds) ? cfg.rounds : [];
+        const limitSec = Number(cfg.timeLimitSec) || 20;
+        let curRound = 0, streak = 0, secLeft = limitSec, untimed = false, started = false, timerId = null;
+        const stopTimer = () => { if (timerId) { clearInterval(timerId); timerId = null; } };
+        const renderSpeed = () => {
+          if (!started) {
+            stage.innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="lt-btn sm" data-speed-start="timed">⚡ ${esc(L.startSpeed || 'Start 20s Speed Round')}</button>
+              <button type="button" class="lt-btn secondary sm" data-speed-start="untimed">${esc(L.untimedMode || 'Untimed Mode')}</button>
+            </div>`;
+            qsa('[data-speed-start]', stage).forEach((b) => b.addEventListener('click', () => {
+              untimed = b.dataset.speedStart === 'untimed';
+              started = true; curRound = 0; streak = 0; secLeft = limitSec;
+              if (!untimed) {
+                stopTimer();
+                timerId = setInterval(() => {
+                  secLeft--;
+                  const tEl = qs('[data-speed-sec]', stage);
+                  if (tEl) tEl.textContent = secLeft + 's';
+                  if (secLeft <= 0) {
+                    stopTimer();
+                    started = false;
+                    showRetry(fb, `Time up (${streak}/${rounds.length}) — retry or use Untimed Mode!`);
+                    renderSpeed();
+                  }
+                }, 1000);
+              }
+              renderSpeed();
+            }));
+            return;
+          }
+          const r = rounds[curRound];
+          stage.innerHTML = `
+            <div class="lt-speed-top">
+              <span>Q ${curRound + 1}/${rounds.length}</span>
+              <span>🔥 ${esc(L.streakLabel || 'Streak')}: ${streak}</span>
+              <span data-speed-sec>${untimed ? '∞' : secLeft + 's'}</span>
+            </div>
+            <div style="font-weight:700;font-size:.95rem">${esc(r.q)}</div>
+            ${r.choices.map((c, ci) => `<button type="button" class="lt-ring-opt" data-speed-ans="${ci}"><span>${esc(c)}</span><span aria-hidden="true">→</span></button>`).join('')}`;
+          qsa('[data-speed-ans]', stage).forEach((b) => b.addEventListener('click', () => {
+            if (Number(b.dataset.speedAns) === r.answerIdx) {
+              streak++;
+              curRound++;
+              if (curRound >= rounds.length) {
+                stopTimer();
+                markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')} (${streak}/${rounds.length})</strong> ${esc(cfg.explanation || '')}`);
+              } else {
+                renderSpeed();
+              }
+            } else {
+              b.classList.add('is-wrong');
+              showRetry(fb, esc(r.hint || L.tryAgain || 'Watch the distractor — pick the accurate match!'));
+            }
+          }));
+        };
+        renderSpeed();
+      } else if (cfg.type === 'branching_dialogue') {
+        const turns = Array.isArray(cfg.turns) ? cfg.turns : [];
+        let turnIdx = 0;
+        const renderTurn = () => {
+          const t = turns[turnIdx];
+          stage.innerHTML = `
+            <div class="lt-dialogue-bubble"><strong>${esc(t.speaker || 'Partner')}:</strong> “${esc(t.line)}”</div>
+            ${t.choices.map((c, ci) => `<button type="button" class="lt-ring-opt" data-dlg-choice="${ci}"><span>${esc(c.text)}</span><span aria-hidden="true">→</span></button>`).join('')}`;
+          qsa('[data-dlg-choice]', stage).forEach((b) => b.addEventListener('click', () => {
+            const c = t.choices[Number(b.dataset.dlgChoice)];
+            if (c?.best) {
+              b.classList.add('is-correct');
+              if (turnIdx + 1 < turns.length) {
+                showRetry(fb, `✓ ${esc(c.feedback || 'Great move! Next turn…')}`);
+                fb.className = 'lt-ring-feedback is-ok';
+                turnIdx++;
+                setTimeout(renderTurn, 380);
+              } else {
+                markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(c.feedback || cfg.explanation || '')}`);
+              }
+            } else {
+              b.classList.add('is-wrong');
+              showRetry(fb, esc(c?.feedback || L.tryAgain || 'Consider tone and precision—try the stronger response.'));
+            }
+          }));
+        };
+        renderTurn();
+      }
+    });
+
+    const csCopyBtn = qs('[data-lt-copy-cheatsheet]');
+    if (csCopyBtn) {
+      csCopyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(csCopyBtn.dataset.copyText || '');
+          const orig = csCopyBtn.textContent;
+          csCopyBtn.textContent = '✓ Copied!';
+          setTimeout(() => { csCopyBtn.textContent = orig; }, 1600);
+        } catch {}
+      });
+    }
+
+    syncHud();
+  }
+
   initTheme();
   initNav();
   initArticleUx();
+  initInteractiveRings();
   initTrackFilters();
   initSearch();
   initQuiz();

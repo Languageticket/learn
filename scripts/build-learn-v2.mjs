@@ -1,18 +1,20 @@
 #!/usr/bin/env node
 /**
- * Master Static Site Generator for LanguageTicket Learn v2.
+ * Master Static Site Generator for LanguageTicket Open Learning v3 (https://www.languageticket.org).
  *
- * Compiles:
- *   1. All EN articles (kept clean legacy + 5 new role pillars + 61 queued EN + all en-batches/*.json)
- *   2. All 12 non-EN localized flagship libraries (content-data/flagships-{lang}.json) + 28 AR queued guides
- *   3. All 13 locale roots (/, /ar/, ..., /hi/) with Role Picker + 3-Question Quiz + Featured Grid (< 45 KB HTML!)
- *   4. All 6 x 13 = 78 Persona Hubs (/for/{students,parents,teachers,organizations,affiliates}/ & /compare/)
- *   5. All 13 /articles/ directories grouped by persona
- *   6. Compact per-locale search/quiz indexes (/data/articles-index-{lang}.json)
- *   7. Sharded Sitemaps: sitemap.xml index -> sitemap-hubs.xml + sitemap-{lang}.xml (13 shards)
- *   8. Per-locale RSS 2.0 feeds (WebSub enabled) + llms.txt + llms-full.txt
- *   9. Removes deprecated 2.2 MB duplicate dumps, 13 monolithic category-*.html dumps, 6 root dup dirs & 567 clone dirs
- *      (writing exact 301 redirect rules into _redirects so zero 404s happen while staying < 2,000 redirect limit!)
+ * Anti-Scaled-Content-Abuse & Playable 3-Ring Interactive Edition:
+ *   1. Compiles ONLY primary-sourced, fact-checked, 3-Ring interactive guides from
+ *      `apps/learn/content-data/seed-core-v3.json` (+ verified `content-queue/published/*.json`),
+ *      excluding pending `content-queue/*.json` drip items and quarantined `content-archive/` batches.
+ *   2. Renders all 13 locale roots (/, /ar/, ..., /hi/) with Role Picker + 3-Question Quiz + Featured Grid
+ *   3. Renders all 6 x 13 = 78 Persona Hubs (/for/{students,parents,teachers,organizations,affiliates}/ & /compare/)
+ *   4. Renders all 13 /articles/ directories grouped by persona
+ *   5. Writes compact per-locale search/quiz indexes (/data/articles-index-{lang}.json)
+ *   6. Writes sharded sitemaps: sitemap.xml index -> sitemap-hubs.xml + sitemap-{lang}.xml (13 shards)
+ *   7. Writes per-locale RSS 2.0 feeds (WebSub enabled) + llms.txt + llms-full.txt
+ *   8. On --cleanup, prunes all retired unindexed/unsourced HTML directories across all 13 locales and
+ *      writes single-hop 301 rules into `_redirects` mapping retired slugs to their matching Persona Hub
+ *      (staying well below Cloudflare Pages' 2,000 redirect rule limit).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,11 +24,11 @@ import {
   APP_ORIGIN,
   MKT_ORIGIN,
   ALL_LANGS,
-  NON_EN_LANGS,
   PERSONA_KEYS,
   PERSONA_DEFS,
   PERSONA_SVG_ICONS,
   getUiCopy,
+  getRingLabels,
   classifyArticle,
 } from './learn-taxonomy.mjs';
 import {
@@ -54,27 +56,6 @@ const PUBLISH_LOG_PATH = path.join(ROOT, 'reports', 'seo-publish-log.json');
 const DATA_OUT = path.join(LRN_PUB, 'data');
 const TODAY = new Date().toISOString().slice(0, 10);
 
-function loadQueueExclusionAndDates() {
-  const pendingSlugs = new Set();
-  if (fs.existsSync(QUEUE_DIR)) {
-    for (const f of fs.readdirSync(QUEUE_DIR)) {
-      if (!f.endsWith('.json')) continue;
-      const q = readJsonSafe(path.join(QUEUE_DIR, f));
-      if (q?.slug) pendingSlugs.add(q.slug);
-    }
-  }
-  const publishedDates = new Map();
-  const log = readJsonSafe(PUBLISH_LOG_PATH, { entries: [] });
-  for (const e of (log?.entries || [])) {
-    if (e?.slug && e?.publishedAt) publishedDates.set(e.slug, String(e.publishedAt).slice(0, 10));
-    if (e?.url) {
-      const m = String(e.url).match(/\/articles\/([^/]+)\//);
-      if (m && e?.publishedAt) publishedDates.set(m[1], String(e.publishedAt).slice(0, 10));
-    }
-  }
-  return { pendingSlugs, publishedDates };
-}
-
 function escXml(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -89,44 +70,29 @@ function writeFileClean(p, content) {
   fs.writeFileSync(p, content, 'utf8');
 }
 
-function extractExistingArticleRecord(htmlPath, slug, lang = 'en') {
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  if (/noindex/i.test(html)) return null;
-  const titleM = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title>([\s\S]*?)<\/title>/i);
-  const title = stripTags(titleM ? titleM[1] : slug).replace(/\s*\|\s*(?:LanguageTicket Learn|مركز تعلّم LanguageTicket)\s*$/i, '').trim();
-  const deckM = html.match(/<p class="(?:article-deck|lt-article-deck)">([\s\S]*?)<\/p>/i) || html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i);
-  const deck = stripTags(deckM ? deckM[1] : '').trim();
-  const eyebrowM = html.match(/<span class="(?:eyebrow|lt-eyebrow)">([\s\S]*?)<\/span>/i);
-  const eyebrow = stripTags(eyebrowM ? eyebrowM[1] : '').trim();
-  const proseM = html.match(/<div class="prose">([\s\S]*?)<\/div>\s*<div class="(?:cta-box|lt-cta-box)">/i)
-    || html.match(/<div class="prose">([\s\S]*?)<\/div>\s*(?:<section class="lt-related|<\/article>)/i);
-  let bodyHtml = proseM ? proseM[1].trim() : '';
-  const faqBlockM = bodyHtml.match(/<section class="faq-list">([\s\S]*?)<\/section>/i);
-  let faqEntities = [];
-  if (faqBlockM) {
-    faqEntities = [...faqBlockM[1].matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi)].map((x) => ({
-      name: stripTags(x[1]),
-      answer: stripTags(x[2]),
-    }));
-    bodyHtml = bodyHtml.replace(/<section class="faq-list">[\s\S]*?<\/section>/gi, '').trim();
+function loadQueueExclusionAndDates() {
+  const pendingByLang = new Map();
+  for (const l of ALL_LANGS) pendingByLang.set(l.code, new Set());
+  if (fs.existsSync(QUEUE_DIR)) {
+    for (const f of fs.readdirSync(QUEUE_DIR)) {
+      if (!f.endsWith('.json')) continue;
+      const fp = path.join(QUEUE_DIR, f);
+      if (!fs.statSync(fp).isFile()) continue;
+      const q = readJsonSafe(fp);
+      if (q?.slug) {
+        const lc = pendingByLang.has(q.lang) ? q.lang : 'en';
+        pendingByLang.get(lc).add(q.slug);
+      }
+    }
   }
-  if (!bodyHtml) return null;
-  const cls = classifyArticle(slug, '', title);
-  return {
-    slug,
-    lang,
-    title,
-    deck: deck || title,
-    eyebrow: eyebrow || cls.track,
-    persona: cls.persona,
-    track: cls.track,
-    tags: cls.tags,
-    bodyHtml,
-    faqEntities,
-    datePublished: '2026-12-18',
-    dateModified: TODAY,
-    featured: false,
-  };
+  const publishedDates = new Map();
+  const log = readJsonSafe(PUBLISH_LOG_PATH, { entries: [] });
+  for (const e of (log?.entries || [])) {
+    const lc = e?.lang || 'en';
+    if (e?.slug && e?.publishedAt) publishedDates.set(`${lc}:${e.slug}`, String(e.publishedAt).slice(0, 10));
+    if (e?.slug && e?.date) publishedDates.set(`${lc}:${e.slug}`, String(e.date).slice(0, 10));
+  }
+  return { pendingByLang, publishedDates };
 }
 
 function buildHreflangLinksHtml(langsPresent, subPath) {
@@ -143,6 +109,7 @@ function renderLocaleHome({ langObj, articles, flagshipSlugs }) {
   const lang = langObj.code;
   const lp = langObj.prefix;
   const ui = getUiCopy(lang);
+  const rl = getRingLabels(lang);
   const canonical = `${LEARN_ORIGIN}${lp}/`;
   const feedHref = lang === 'en' ? `${LEARN_ORIGIN}/rss.xml` : `${LEARN_ORIGIN}${lp}/rss.xml`;
   const hreflangsAll = ALL_LANGS.map((l) => ({ code: l.code, hreflang: l.hreflang, href: `${LEARN_ORIGIN}${l.prefix}/` }));
@@ -168,14 +135,19 @@ function renderLocaleHome({ langObj, articles, flagshipSlugs }) {
     ...articles.filter((a) => !flagshipSlugs.has(a.slug)),
   ].slice(0, 12);
 
-  const featuredCards = featured.map((a) => (
-    `<article class="lt-card" data-persona="${esc(a.persona)}">
-      <div class="lt-card-meta"><span class="lt-card-track">${esc(ui.personas[a.persona]?.short || a.persona)}</span><span>${esc(ui.tracks[a.track] || a.track)}</span></div>
+  const featuredCards = featured.map((a) => {
+    const srcCnt = Array.isArray(a.sources) ? a.sources.length : 0;
+    const ringCnt = Array.isArray(a.interactiveRings) ? a.interactiveRings.length : 0;
+    return `<article class="lt-card" data-persona="${esc(a.persona)}">
+      <div class="lt-card-meta">
+        <span class="lt-card-track">${esc(ui.personas[a.persona]?.short || a.persona)}</span>
+        ${ringCnt ? `<span style="font-weight:700;color:var(--accent-ink)">◉ ${ringCnt} Rings</span>` : `<span>${esc(ui.tracks[a.track] || a.track)}</span>`}
+      </div>
       <h3><a href="${lp}/articles/${esc(a.slug)}/">${esc(a.title)}</a></h3>
       <p>${esc((a.deck || '').slice(0, 130))}</p>
-      <div class="lt-card-foot"><span>${esc(ui.tracks[a.track] || '')}</span><span>${a.readMin} ${esc(ui.readMin)}</span></div>
-    </article>`
-  )).join('\n');
+      <div class="lt-card-foot"><span>${srcCnt ? `✓ ${esc(rl.factChecked)} (${srcCnt})` : esc(ui.tracks[a.track] || '')}</span><span>${a.readMin} ${esc(ui.readMin)}</span></div>
+    </article>`;
+  }).join('\n');
 
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
@@ -212,7 +184,7 @@ ${renderSharedHeader({ lang, activePersona: '', subPath: '/', hreflangs: hreflan
 <main id="lt-main">
   <section class="lt-container lt-hero">
     <div>
-      <span class="lt-eyebrow">${esc(ui.heroEyebrow)}</span>
+      <span class="lt-eyebrow">${esc(ui.heroEyebrow)} · ✓ ${esc(rl.factChecked)}</span>
       <h1>${ui.heroTitle}</h1>
       <p class="lt-lead">${esc(ui.heroSub)}</p>
       <div class="lt-hero-actions">
@@ -254,6 +226,7 @@ function renderPersonaHub({ langObj, personaKey, articles }) {
   const lang = langObj.code;
   const lp = langObj.prefix;
   const ui = getUiCopy(lang);
+  const rl = getRingLabels(lang);
   const pDef = PERSONA_DEFS[personaKey];
   const subPath = personaKey === 'compare' ? '/compare/' : `/for/${personaKey}/`;
   const canonical = `${LEARN_ORIGIN}${lp}${subPath}`;
@@ -269,14 +242,15 @@ function renderPersonaHub({ langObj, personaKey, articles }) {
     }),
   ].join('\n');
 
-  const cards = list.map((a) => (
-    `<article class="lt-card" data-track="${esc(a.track)}">
-      <div class="lt-card-meta"><span class="lt-card-track">${esc(ui.tracks[a.track] || a.track)}</span></div>
+  const cards = list.map((a) => {
+    const srcCnt = Array.isArray(a.sources) ? a.sources.length : 0;
+    return `<article class="lt-card" data-track="${esc(a.track)}">
+      <div class="lt-card-meta"><span class="lt-card-track">${esc(ui.tracks[a.track] || a.track)}</span>${srcCnt ? `<span>✓ ${esc(rl.factChecked)}</span>` : ''}</div>
       <h3><a href="${lp}/articles/${esc(a.slug)}/">${esc(a.title)}</a></h3>
       <p>${esc((a.deck || '').slice(0, 140))}</p>
       <div class="lt-card-foot"><span>${esc(a.dateModified)}</span><span>${a.readMin} ${esc(ui.readMin)}</span></div>
-    </article>`
-  )).join('\n');
+    </article>`;
+  }).join('\n');
 
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
@@ -430,230 +404,187 @@ ${rows}
 </rss>\n`;
 }
 
-function loadAllEnArticles(pendingSlugs = new Set(), publishedDates = new Map()) {
-  const map = new Map();
-  const flagshipSet = new Set();
-
-  // 1. Flagships EN source (28 existing + 5 new role pillars)
-  const flagships = readJsonSafe(path.join(CONTENT_DATA, 'flagships-en-source.json'), []);
-  for (const f of flagships) {
-    if (!f?.slug || !f?.bodyHtml) continue;
-    flagshipSet.add(f.slug);
-    const cls = classifyArticle(f.slug, '', f.title);
-    map.set(f.slug, {
-      slug: f.slug,
-      lang: 'en',
-      title: f.title,
-      deck: f.deck || f.title,
-      eyebrow: f.eyebrow || cls.track,
-      persona: f.persona || cls.persona,
-      track: f.track || cls.track,
-      tags: f.tags || cls.tags,
-      bodyHtml: f.bodyHtml,
-      faqEntities: Array.isArray(f.faqEntities) ? f.faqEntities : [],
-      datePublished: '2026-12-18',
-      dateModified: TODAY,
-      featured: true,
-    });
-  }
-
-  // 2. Existing clean non-noindex EN articles (skipping retired clones)
-  const artDir = path.join(LRN_PUB, 'articles');
-  const retiredCloneSlugs = [];
-  if (fs.existsSync(artDir)) {
-    for (const d of fs.readdirSync(artDir, { withFileTypes: true })) {
-      if (!d.isDirectory()) continue;
-      const slug = d.name;
-      if (map.has(slug)) continue;
-      const idxPath = path.join(artDir, slug, 'index.html');
-      if (!fs.existsSync(idxPath)) continue;
-      if (pendingSlugs.has(slug)) continue;
-      const rec = extractExistingArticleRecord(idxPath, slug, 'en');
-      if (!rec) {
-        retiredCloneSlugs.push(slug);
-      } else {
-        if (publishedDates.has(slug)) {
-          rec.datePublished = publishedDates.get(slug);
-          rec.dateModified = publishedDates.get(slug);
-        }
-        map.set(slug, rec);
-      }
-    }
-  }
-
-  // 3. Already-published EN content-queue items (001+ promoted into content-queue/published/*.json)
-  if (fs.existsSync(PUBLISHED_QUEUE_DIR)) {
-    for (const f of fs.readdirSync(PUBLISHED_QUEUE_DIR).filter((n) => n.endsWith('.json')).sort()) {
-      const q = readJsonSafe(path.join(PUBLISHED_QUEUE_DIR, f));
-      if (!q || q.lang !== 'en' || !q.slug || !q.bodyHtml) continue;
-      const cls = classifyArticle(q.slug, q.categoryFile || '', q.title || '');
-      const pDate = publishedDates.get(q.slug) || TODAY;
-      map.set(q.slug, {
-        slug: q.slug,
-        lang: 'en',
-        title: q.title,
-        deck: q.deck || q.metaDescription || q.title,
-        eyebrow: q.eyebrow || cls.track,
-        persona: q.persona || cls.persona,
-        track: q.track || cls.track,
-        tags: q.tags || cls.tags,
-        bodyHtml: q.bodyHtml,
-        faqEntities: Array.isArray(q.faqEntities) ? q.faqEntities : [],
-        datePublished: pDate,
-        dateModified: pDate,
-        featured: false,
-      });
-    }
-  }
-
-  // 4. All new user-based EN batches (apps/learn/content-data/en-batches/*.json)
-  const batchesDir = path.join(CONTENT_DATA, 'en-batches');
-  if (fs.existsSync(batchesDir)) {
-    for (const f of fs.readdirSync(batchesDir).filter((n) => n.endsWith('.json')).sort()) {
-      const arr = readJsonSafe(path.join(batchesDir, f), []);
-      for (const a of (Array.isArray(arr) ? arr : [])) {
-        if (!a?.slug || !a?.bodyHtml) continue;
-        const cls = classifyArticle(a.slug, '', a.title || '');
-        map.set(a.slug, {
-          slug: a.slug,
-          lang: 'en',
-          title: a.title,
-          deck: a.deck || a.metaDescription || a.title,
-          eyebrow: a.eyebrow || cls.track,
-          persona: a.persona && PERSONA_DEFS[a.persona] ? a.persona : cls.persona,
-          track: a.track || cls.track,
-          tags: Array.isArray(a.tags) ? a.tags : cls.tags,
-          bodyHtml: a.bodyHtml,
-          faqEntities: Array.isArray(a.faqEntities) ? a.faqEntities : [],
-          datePublished: TODAY,
-          dateModified: TODAY,
-          featured: Boolean(a.featured),
-        });
-      }
-    }
-  }
-
+function normalizeRecord(raw, publishedDates, defaultFeatured = false) {
+  const lang = ALL_LANGS.some((l) => l.code === raw.lang) ? raw.lang : 'en';
+  const cls = classifyArticle(raw.pairSlug || raw.slug, raw.categoryFile || '', raw.title || '');
   const decodeEnt = (v) => String(v ?? '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-  const articles = [...map.values()].map((a) => ({
-    ...a,
-    title: decodeEnt(a.title),
-    deck: decodeEnt(a.deck),
-    eyebrow: decodeEnt(a.eyebrow),
-    readMin: estimateReadMin(a.bodyHtml),
-  }));
-  return { articles, flagshipSet, retiredCloneSlugs };
+  const pDate = publishedDates.get(`${lang}:${raw.slug}`) || raw.datePublished || TODAY;
+  return {
+    slug: raw.slug,
+    lang,
+    pairSlug: raw.pairSlug || (lang === 'en' ? raw.slug : null),
+    title: decodeEnt(raw.title),
+    deck: decodeEnt(raw.deck || raw.metaDescription || raw.title),
+    metaDescription: decodeEnt(raw.metaDescription || raw.deck || raw.title),
+    eyebrow: decodeEnt(raw.eyebrow || cls.track),
+    persona: raw.persona && PERSONA_DEFS[raw.persona] ? raw.persona : cls.persona,
+    track: raw.track || cls.track,
+    tags: Array.isArray(raw.tags) ? raw.tags : cls.tags,
+    bodyHtml: raw.bodyHtml,
+    faqEntities: Array.isArray(raw.faqEntities) ? raw.faqEntities : [],
+    informationGain: raw.informationGain || null,
+    sources: Array.isArray(raw.sources) ? raw.sources : [],
+    factChecks: Array.isArray(raw.factChecks) ? raw.factChecks : [],
+    interactiveRings: Array.isArray(raw.interactiveRings) ? raw.interactiveRings : [],
+    cheatSheet: raw.cheatSheet || null,
+    datePublished: pDate,
+    dateModified: raw.dateModified || TODAY,
+    featured: raw.featured !== undefined ? Boolean(raw.featured) : defaultFeatured,
+    readMin: estimateReadMin(raw.bodyHtml),
+  };
 }
 
-function loadLocaleArticles(langCode, flagshipSet, publishedDates = new Map()) {
-  const map = new Map();
-  // 1. Fully native translated flagships JSON
-  const flagFile = path.join(CONTENT_DATA, `flagships-${langCode}.json`);
-  const arr = readJsonSafe(flagFile, []);
-  if (Array.isArray(arr)) {
-    for (const f of arr) {
-      if (!f?.slug || !f?.bodyHtml) continue;
-      const cls = classifyArticle(f.slug, '', f.title || '');
-      map.set(f.slug, {
-        slug: f.slug,
-        lang: langCode,
-        pairSlug: f.pairSlug || f.slug,
-        title: f.title,
-        deck: f.deck || f.title,
-        eyebrow: f.eyebrow || cls.track,
-        persona: f.persona && PERSONA_DEFS[f.persona] ? f.persona : cls.persona,
-        track: f.track || cls.track,
-        tags: f.tags || cls.tags,
-        bodyHtml: f.bodyHtml,
-        faqEntities: Array.isArray(f.faqEntities) ? f.faqEntities : [],
-        datePublished: '2026-12-18',
-        dateModified: TODAY,
-        featured: flagshipSet.has(f.slug),
-      });
-    }
+function loadVerifiedCorpus(pendingByLang, publishedDates) {
+  const byLangMaps = new Map();
+  for (const l of ALL_LANGS) byLangMaps.set(l.code, new Map());
+  const flagshipSet = new Set();
+
+  // 1. Authoritative Day-1 Fact-Checked & 3-Ring Interactive Seed Core
+  const seedCore = readJsonSafe(path.join(CONTENT_DATA, 'seed-core-v3.json'), []);
+  for (const item of (Array.isArray(seedCore) ? seedCore : [])) {
+    if (!item?.slug || !item?.bodyHtml) continue;
+    const rec = normalizeRecord(item, publishedDates, true);
+    if (pendingByLang.get(rec.lang)?.has(rec.slug)) continue;
+    byLangMaps.get(rec.lang).set(rec.slug, rec);
+    if (rec.featured) flagshipSet.add(rec.slug);
   }
 
-  // 2. Include already-published localized queue guides from content-queue/published/*.json
+  // 2. Verified dripped guides in content-queue/published/*.json
   if (fs.existsSync(PUBLISHED_QUEUE_DIR)) {
     for (const f of fs.readdirSync(PUBLISHED_QUEUE_DIR).filter((n) => n.endsWith('.json')).sort()) {
       const q = readJsonSafe(path.join(PUBLISHED_QUEUE_DIR, f));
-      if (!q || q.lang !== langCode || !q.slug || !q.bodyHtml) continue;
-      const cls = classifyArticle(q.pairSlug || q.slug, '', q.title || '');
-      const pDate = publishedDates.get(q.slug) || TODAY;
-      map.set(q.slug, {
-        slug: q.slug,
-        lang: langCode,
-        pairSlug: q.pairSlug || null,
-        title: q.title,
-        deck: q.deck || q.metaDescription || q.title,
-        eyebrow: q.eyebrow || cls.track,
-        persona: q.persona && PERSONA_DEFS[q.persona] ? q.persona : cls.persona,
-        track: q.track || cls.track,
-        tags: q.tags || cls.tags,
-        bodyHtml: q.bodyHtml,
-        faqEntities: Array.isArray(q.faqEntities) ? q.faqEntities : [],
-        datePublished: pDate,
-        dateModified: pDate,
-        featured: false,
-      });
+      if (!q?.slug || !q?.bodyHtml || !Array.isArray(q.sources) || q.sources.length < 2) continue;
+      const rec = normalizeRecord(q, publishedDates, false);
+      byLangMaps.get(rec.lang).set(rec.slug, rec);
     }
   }
 
-  // 3. Any extra locale batches under content-data/{lang}-batches/*.json
-  const locBatchDir = path.join(CONTENT_DATA, `${langCode}-batches`);
-  if (fs.existsSync(locBatchDir)) {
-    for (const f of fs.readdirSync(locBatchDir).filter((n) => n.endsWith('.json')).sort()) {
-      const barr = readJsonSafe(path.join(locBatchDir, f), []);
-      for (const a of (Array.isArray(barr) ? barr : [])) {
-        if (!a?.slug || !a?.bodyHtml) continue;
-        const cls = classifyArticle(a.pairSlug || a.slug, '', a.title || '');
-        map.set(a.slug, {
-          slug: a.slug,
-          lang: langCode,
-          pairSlug: a.pairSlug || null,
-          title: a.title,
-          deck: a.deck || a.title,
-          eyebrow: a.eyebrow || cls.track,
-          persona: a.persona && PERSONA_DEFS[a.persona] ? a.persona : cls.persona,
-          track: a.track || cls.track,
-          tags: a.tags || cls.tags,
-          bodyHtml: a.bodyHtml,
-          faqEntities: Array.isArray(a.faqEntities) ? a.faqEntities : [],
-          datePublished: TODAY,
-          dateModified: TODAY,
-          featured: Boolean(a.featured),
-        });
-      }
-    }
+  const byLang = new Map();
+  for (const l of ALL_LANGS) {
+    byLang.set(l.code, [...byLangMaps.get(l.code).values()]);
+  }
+  return { byLang, flagshipSet };
+}
+
+function buildCleanRedirects({ byLang }) {
+  const retiredRegistry = readJsonSafe(path.join(CONTENT_DATA, 'retired-legacy-slugs.json'), {
+    historicalEnSlugs: [],
+    historicalNonEnSlugs: [],
+  });
+  const activeEnSlugs = new Set((byLang.get('en') || []).map((a) => a.slug));
+  const activeAnyLocaleSlugs = new Set();
+  for (const l of ALL_LANGS) {
+    if (l.code === 'en') continue;
+    for (const a of (byLang.get(l.code) || [])) activeAnyLocaleSlugs.add(a.slug);
   }
 
-  const decodeEnt = (v) => String(v ?? '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-  return [...map.values()].map((a) => ({
-    ...a,
-    title: decodeEnt(a.title),
-    deck: decodeEnt(a.deck),
-    eyebrow: decodeEnt(a.eyebrow),
-    readMin: estimateReadMin(a.bodyHtml),
-  }));
+  const researchSlugs = new Set([
+    'cefr-english-levels-explained',
+    'raising-bilingual-children-guide',
+    'why-1-on-1-native-lessons-beat-apps',
+  ]);
+
+  const headerLines = [
+    '# Canonical LanguageTicket Open Learning (www.languageticket.org) Redirects',
+    'https://languageticket.org/* https://www.languageticket.org/:splat 301',
+    'http://languageticket.org/* https://www.languageticket.org/:splat 301',
+    'https://learn.languageticket.com/* https://www.languageticket.org/:splat 301',
+    'http://learn.languageticket.com/* https://www.languageticket.org/:splat 301',
+    '/brand/language-ticket-logo-v2.png /logo.png 301',
+    '',
+    '# Malformed trailing source-typo URLs seen in Search Console',
+    '/articles/:slug/t /articles/:slug/ 301',
+    '/articles/:slug/u /articles/:slug/ 301',
+    '',
+    '# Legacy landing & root-level paths -> canonical destinations (single-hop)',
+    '/language-ticket-learning-landing%20page.html / 301',
+    '/learn-languageticket-com.html / 301',
+    '/teaching-phonics-and-sound-awareness-in-english/* /articles/teaching-phonics-and-sound-awareness-in-english/ 301',
+    '/business-english-for-job-interviews/* /for/students/ 301',
+    '/cefr-can-do-statements/* /for/students/ 301',
+    '/leading-meetings-in-english/* /for/students/ 301',
+    '/retrieval-practice-language-learning/* /for/students/ 301',
+    '/writing-clear-business-emails-in-english/* /for/students/ 301',
+    '',
+    '# Legacy monolithic category-*.html -> user-based persona hubs',
+    '/category-business-english.html /for/students/ 301',
+    '/category-speaking-pronunciation.html /for/students/ 301',
+    '/category-assessment-cefr.html /for/students/ 301',
+    '/category-student-success.html /for/students/ 301',
+    '/category-learning-tips.html /for/students/ 301',
+    '/category-language-learning-science.html /for/students/ 301',
+    '/business-english.html /for/students/ 301',
+    '/category-young-learners.html /for/parents/ 301',
+    '/category-teacher-development.html /for/teachers/ 301',
+    '/category-teaching-methodologies.html /for/teachers/ 301',
+    '/category-english-teaching.html /for/teachers/ 301',
+    '/category-online-teaching.html /for/teachers/ 301',
+    '/category-edtech-ai.html /for/teachers/ 301',
+    '/category-edtech.html /compare/ 301',
+    '',
+    '# Canonical marketing research reports preserved on www.languageticket.com',
+    ...[...researchSlugs].flatMap((rs) => [
+      `/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
+      `/articles/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
+    ]),
+  ];
+
+  const retiredEnLines = [...new Set(retiredRegistry.historicalEnSlugs || [])]
+    .filter((s) => s && !activeEnSlugs.has(s) && !researchSlugs.has(s))
+    .sort()
+    .slice(0, 1750)
+    .map((s) => {
+      const cls = classifyArticle(s, '', '');
+      const dest = cls.persona === 'compare' ? '/compare/' : `/for/${cls.persona}/`;
+      return `/articles/${s}/* ${dest} 301`;
+    });
+
+  const retiredLocaleLines = [...new Set(retiredRegistry.historicalNonEnSlugs || [])]
+    .filter((s) => s && !activeAnyLocaleSlugs.has(s) && !researchSlugs.has(s))
+    .sort()
+    .slice(0, 150)
+    .map((s) => {
+      const cls = classifyArticle(s, '', '');
+      const dest = cls.persona === 'compare' ? '/:lang/compare/' : `/:lang/for/${cls.persona}/`;
+      return `/:lang/articles/${s}/* ${dest} 301`;
+    });
+
+  const totalRules = headerLines.filter((l) => l && !l.startsWith('#')).length + retiredEnLines.length + retiredLocaleLines.length;
+  const out = [
+    ...headerLines,
+    '',
+    '# RETIRED_LOCALIZED_BATCHES_START',
+    ...retiredLocaleLines,
+    '# RETIRED_LOCALIZED_BATCHES_END',
+    '',
+    '# RETIRED_CLONES_START',
+    ...retiredEnLines,
+    '# RETIRED_CLONES_END',
+    '',
+  ].join('\n');
+  return { content: out, totalRules, retiredEnCount: retiredEnLines.length, retiredLocaleCount: retiredLocaleLines.length };
 }
 
 function main() {
   const args = process.argv.slice(2);
   const cleanupLegacy = args.includes('--cleanup');
 
-  const { pendingSlugs, publishedDates } = loadQueueExclusionAndDates();
-  const { articles: enArticles, flagshipSet, retiredCloneSlugs } = loadAllEnArticles(pendingSlugs, publishedDates);
-  const byLang = new Map([['en', enArticles]]);
-  for (const loc of NON_EN_LANGS) {
-    byLang.set(loc.code, loadLocaleArticles(loc.code, flagshipSet, publishedDates));
-  }
+  const { pendingByLang, publishedDates } = loadQueueExclusionAndDates();
+  const { byLang, flagshipSet } = loadVerifiedCorpus(pendingByLang, publishedDates);
+  const enArticles = byLang.get('en') || [];
 
-  // Build slug->locales map for strict reciprocal hreflang (ONLY genuinely published native equivalents!)
+  // Reciprocal hreflang map across genuinely published native equivalents
   const pairPresence = new Map();
   for (const lObj of ALL_LANGS) {
     for (const a of (byLang.get(lObj.code) || [])) {
       const key = a.pairSlug || a.slug;
       if (!pairPresence.has(key)) pairPresence.set(key, []);
-      pairPresence.get(key).push({ code: lObj.code, hreflang: lObj.hreflang, slug: a.slug, href: `${LEARN_ORIGIN}${lObj.prefix}/articles/${a.slug}/` });
+      pairPresence.get(key).push({
+        code: lObj.code,
+        hreflang: lObj.hreflang,
+        slug: a.slug,
+        href: `${LEARN_ORIGIN}${lObj.prefix}/articles/${a.slug}/`,
+      });
     }
   }
 
@@ -667,11 +598,9 @@ function main() {
     const ui = getUiCopy(lang);
     const list = byLang.get(lang) || [];
 
-    // 1. Clean output dir if rebuilding localized flagship articles cleanly
     const artRoot = lang === 'en' ? path.join(LRN_PUB, 'articles') : path.join(LRN_PUB, lang, 'articles');
     fs.mkdirSync(artRoot, { recursive: true });
 
-    // Remove unindexed / retired / pending-leaked article dirs for EVERY locale when --cleanup is passed
     if (cleanupLegacy) {
       const keepSet = new Set(list.map((a) => a.slug));
       let swept = 0;
@@ -682,10 +611,9 @@ function main() {
           swept++;
         }
       }
-      if (swept) console.log(`[cleanup] ${lang}: removed ${swept} unindexed/clone/pending-queue dirs.`);
+      if (swept) console.log(`[cleanup] ${lang}: pruned ${swept} retired unsourced article dirs.`);
     }
 
-    // 2. Render every standalone article
     const byPersona = new Map();
     for (const a of list) {
       if (!byPersona.has(a.persona)) byPersona.set(a.persona, []);
@@ -695,14 +623,20 @@ function main() {
     const localeUrls = [];
     for (const a of list) {
       const key = a.pairSlug || a.slug;
-      const peers = (pairPresence.get(key) || []);
+      const peers = pairPresence.get(key) || [];
       const hreflangs = peers.length > 1
-        ? [...peers.map((p) => ({ code: p.code, hreflang: p.hreflang, href: p.href })), ...(peers.some((p) => p.code === 'en') ? [{ code: 'x-default', hreflang: 'x-default', href: peers.find((p) => p.code === 'en').href }] : [])]
+        ? [
+            ...peers.map((p) => ({ code: p.code, hreflang: p.hreflang, href: p.href })),
+            ...(peers.some((p) => p.code === 'en')
+              ? [{ code: 'x-default', hreflang: 'x-default', href: peers.find((p) => p.code === 'en').href }]
+              : []),
+          ]
         : [];
       const samePersona = (byPersona.get(a.persona) || []).filter((x) => x.slug !== a.slug);
       const relatedItems = [
         ...samePersona.filter((x) => x.track === a.track),
         ...samePersona.filter((x) => x.track !== a.track),
+        ...list.filter((x) => x.slug !== a.slug && x.persona !== a.persona),
       ].slice(0, 3).map((r) => ({ title: r.title, deck: r.deck, track: r.track, url: `${lp}/articles/${r.slug}/` }));
 
       const faqHtml = renderFaqBlockHtml(a.faqEntities, ui.faqHeading);
@@ -713,6 +647,7 @@ function main() {
         title: a.title,
         eyebrow: a.eyebrow,
         deck: a.deck,
+        metaDescription: a.metaDescription,
         persona: a.persona,
         track: a.track,
         innerHtml,
@@ -720,6 +655,11 @@ function main() {
         dateModified: a.dateModified,
         lang,
         faqEntities: a.faqEntities,
+        informationGain: a.informationGain,
+        sources: a.sources,
+        factChecks: a.factChecks,
+        interactiveRings: a.interactiveRings,
+        cheatSheet: a.cheatSheet,
         hreflangs,
         relatedItems,
         robotsMeta: 'index,follow,max-image-preview:large,max-snippet:-1',
@@ -728,7 +668,6 @@ function main() {
       localeUrls.push(`${LEARN_ORIGIN}${lp}/articles/${a.slug}/`);
     }
 
-    // 3. Render locale root, 6 persona hubs & /articles/ directory
     const langOutRoot = lang === 'en' ? LRN_PUB : path.join(LRN_PUB, lang);
     writeFileClean(path.join(langOutRoot, 'index.html'), renderLocaleHome({ langObj: lObj, articles: list, flagshipSlugs: flagshipSet }));
     hubUrls.push(`${LEARN_ORIGIN}${lp}/`);
@@ -742,7 +681,6 @@ function main() {
     writeFileClean(path.join(langOutRoot, 'articles', 'index.html'), renderArticlesDirectory({ langObj: lObj, articles: list }));
     hubUrls.push(`${LEARN_ORIGIN}${lp}/articles/`);
 
-    // 4. Write compact per-locale catalog JSON for search & 3-question quiz
     const idxPayload = list.map((a) => ({
       slug: a.slug,
       title: a.title,
@@ -753,12 +691,13 @@ function main() {
       trackLabel: ui.tracks[a.track] || a.track,
       tags: a.tags || [],
       readMin: a.readMin,
+      ringCount: Array.isArray(a.interactiveRings) ? a.interactiveRings.length : 0,
+      sourceCount: Array.isArray(a.sources) ? a.sources.length : 0,
       featured: Boolean(a.featured),
       url: `${lp}/articles/${a.slug}/`,
     }));
     writeFileClean(path.join(DATA_OUT, `articles-index-${lang}.json`), JSON.stringify(idxPayload));
 
-    // 5. Write per-locale RSS & sitemap shard
     writeFileClean(path.join(langOutRoot, 'rss.xml'), buildRssForLocale(lObj, list));
     const smName = `sitemap-${lang}.xml`;
     const smXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
@@ -766,127 +705,58 @@ function main() {
     }\n</urlset>\n`;
     writeFileClean(path.join(LRN_PUB, smName), smXml);
     sitemapShards.push({ name: smName, count: localeUrls.length });
-    console.log(`[build-learn-v2] ${lang}: ${list.length} articles indexed -> ${smName}`);
+    console.log(`[build-learn-v3] ${lang}: ${list.length} verified interactive articles -> ${smName}`);
   }
 
-  // 6. Write sitemap-hubs.xml & master sitemap.xml index
   const hubsXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     hubUrls.map((u) => `  <url><loc>${escXml(u)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')
   }\n</urlset>\n`;
   writeFileClean(path.join(LRN_PUB, 'sitemap-hubs.xml'), hubsXml);
 
-  const indexEntries = [
-    { name: 'sitemap-hubs.xml', count: hubUrls.length },
-    ...sitemapShards,
-  ];
+  const indexEntries = [{ name: 'sitemap-hubs.xml', count: hubUrls.length }, ...sitemapShards];
   const smIndexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     indexEntries.map((s) => `  <sitemap><loc>${LEARN_ORIGIN}/${s.name}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join('\n')
   }\n</sitemapindex>\n`;
   writeFileClean(path.join(LRN_PUB, 'sitemap.xml'), smIndexXml);
 
-  // 7. Write updated llms.txt & llms-full.txt
   const totalArticles = [...byLang.values()].reduce((s, a) => s + a.length, 0);
   const llms = [
-    '# LanguageTicket Learn Hub (learn.languageticket.com) — User-Based 13-Language Research Library',
+    `# LanguageTicket Open Learning (${LEARN_ORIGIN}) — Fact-Checked 3-Ring Interactive Research Library`,
     '',
-    `> ${totalArticles} fully indexed articles across 13 languages (${enArticles.length} English guides + native localized libraries) organized around LanguageTicket’s real user roles.`,
+    `> ${totalArticles} primary-sourced, fact-checked, playable 3-Ring interactive guides across 13 languages (${enArticles.length} English flagships + staggered native localized editions) organized around LanguageTicket’s 6 user roles.`,
     '',
     '## User-Based Hubs',
-    '- Students & Adults: https://learn.languageticket.com/for/students/',
-    '- Parents & Kids (Ages 6–15): https://learn.languageticket.com/for/parents/',
-    '- Teachers & Educators: https://learn.languageticket.com/for/teachers/',
-    '- Organizations & HR Teams: https://learn.languageticket.com/for/organizations/',
-    '- Affiliates & Partners: https://learn.languageticket.com/for/affiliates/',
-    '- Platform Comparisons & Regional Guides: https://learn.languageticket.com/compare/',
+    `- Students & Adults: ${LEARN_ORIGIN}/for/students/`,
+    `- Parents & Kids (Ages 6–15): ${LEARN_ORIGIN}/for/parents/`,
+    `- Teachers & Educators: ${LEARN_ORIGIN}/for/teachers/`,
+    `- Organizations & HR Teams: ${LEARN_ORIGIN}/for/organizations/`,
+    `- Affiliates & Partners: ${LEARN_ORIGIN}/for/affiliates/`,
+    `- Platform Comparisons & Format Guides: ${LEARN_ORIGIN}/compare/`,
     '',
     '## 13 Languages (Localized Roots & Sitemaps)',
     ...ALL_LANGS.map((l) => `- ${l.name} (${l.code}): ${LEARN_ORIGIN}${l.prefix}/ (${byLang.get(l.code)?.length || 0} guides)`),
     '',
     '## Canonical 60-Minute Rates',
     '- 1-on-1 Private: 350 EGP / $7 USD | Duo: 300 EGP / $6 USD | Trio: 250 EGP / $5 USD | Quad: 200 EGP / $4 USD',
-    '- Free 30-Minute Live CEFR Evaluation: https://languageticket.app/placement',
+    `- Free 30-Minute Live CEFR Evaluation: ${APP_ORIGIN}/placement`,
     '- Support Hours (Cairo Time): 8:00 AM–12:00 PM & 3:00 PM–9:00 PM daily (support@languageticket.com)',
     '',
     '## Sitemap Index',
-    '- https://learn.languageticket.com/sitemap.xml',
+    `- ${LEARN_ORIGIN}/sitemap.xml`,
     '',
   ].join('\n');
   writeFileClean(path.join(LRN_PUB, 'llms.txt'), llms);
   writeFileClean(path.join(LRN_PUB, 'llms-full.txt'), `${llms}\n${buildWhyLlmsSection()}\n`);
 
-  // 8. Optional cleanup of legacy monolithic dumps & duplicate root dirs
-  if (cleanupLegacy) {
-    const legacyFiles = [
-      'language-ticket-learning-landing page.html',
-      'learn-languageticket-com.html',
-      'business-english.html',
-      ...fs.readdirSync(LRN_PUB).filter((f) => f.startsWith('category-') && f.endsWith('.html')),
-    ];
-    for (const lf of legacyFiles) {
-      const fp = path.join(LRN_PUB, lf);
-      if (fs.existsSync(fp)) fs.unlinkSync(fp);
-    }
-    const dupDirs = [
-      'business-english-for-job-interviews',
-      'cefr-can-do-statements',
-      'leading-meetings-in-english',
-      'retrieval-practice-language-learning',
-      'teaching-phonics-and-sound-awareness-in-english',
-      'writing-clear-business-emails-in-english',
-    ];
-    for (const dd of dupDirs) {
-      const dp = path.join(LRN_PUB, dd);
-      if (fs.existsSync(dp)) fs.rmSync(dp, { recursive: true, force: true });
-    }
-    // Write clean Learn v2 404 recovery page (zero v1 category-*.html refs)
-    writeFileClean(path.join(LRN_PUB, '404.html'), renderStandalone404({ knownSlugs: enArticles.map((a) => a.slug) }));
+  writeFileClean(path.join(LRN_PUB, '404.html'), renderStandalone404({ knownSlugs: enArticles.map((a) => a.slug) }));
 
-    // Append exact 301 rules for retired clone slugs + research canonicals into _redirects (under Cloudflare Pages 2,000 limit)
-    const redirPath = path.join(LRN_PUB, '_redirects');
-    const rawRedir = fs.readFileSync(redirPath, 'utf8');
-    const prevClonesM = rawRedir.match(/# RETIRED_CLONES_START\n([\s\S]*?)\n# RETIRED_CLONES_END/);
-    const enSlugSet = new Set(enArticles.map((a) => a.slug));
-    const mergedCloneSlugs = new Set(retiredCloneSlugs);
-    if (prevClonesM) {
-      for (const line of prevClonesM[1].split(/\r?\n/)) {
-        const sm = line.trim().match(/^\/articles\/([^/\s]+)\/\*/);
-        if (sm) mergedCloneSlugs.add(sm[1]);
-      }
-    }
-    let redir = rawRedir
-      .replace(/\n# RETIRED_CLONES_START[\s\S]*?# RETIRED_CLONES_END\n?/g, '\n')
-      .replace(/\n# RESEARCH_CANONICAL_START[\s\S]*?# RESEARCH_CANONICAL_END\n?/g, '\n');
-    const researchSlugs = [
-      'cefr-english-levels-explained',
-      'raising-bilingual-children-guide',
-      'why-1-on-1-native-lessons-beat-apps',
-    ];
-    const researchLines = [
-      '/articles/:slug/t /articles/:slug/ 301',
-      '/articles/:slug/u /articles/:slug/ 301',
-      ...researchSlugs.flatMap((rs) => [
-        `/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
-        `/articles/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
-      ]),
-    ];
-    const keptCloneLines = [...mergedCloneSlugs]
-      .filter((s) => !enSlugSet.has(s))
-      .sort()
-      .slice(0, 1800)
-      .map((s) => {
-        const cls = classifyArticle(s, '', '');
-        const dest = cls.persona === 'compare' ? '/compare/' : `/for/${cls.persona}/`;
-        return `/articles/${s}/* ${dest} 301`;
-      });
-    redir = `${redir.trimEnd()}\n\n# RESEARCH_CANONICAL_START\n${researchLines.join('\n')}\n# RESEARCH_CANONICAL_END\n`;
-    if (keptCloneLines.length) {
-      redir = `${redir.trimEnd()}\n\n# RETIRED_CLONES_START\n${keptCloneLines.join('\n')}\n# RETIRED_CLONES_END\n`;
-    }
-    writeFileClean(redirPath, redir);
-    console.log(`[cleanup] Deleted legacy monolith HTML dumps + 6 root dup dirs + wrote Learn v2 404.html + added ${keptCloneLines.length} clone 301s.`);
+  if (cleanupLegacy) {
+    const redirBuild = buildCleanRedirects({ byLang });
+    writeFileClean(path.join(LRN_PUB, '_redirects'), redirBuild.content);
+    console.log(`[cleanup] Wrote _redirects with ${redirBuild.totalRules} rules (<2000 limit: ${redirBuild.retiredEnCount} retired EN + ${redirBuild.retiredLocaleCount} retired locale wildcard 301s).`);
   }
 
-  console.log(`[build-learn-v2] COMPLETE: ${totalArticles} indexed articles + ${hubUrls.length} hubs = ${totalArticles + hubUrls.length} indexed URLs across 13 languages.`);
+  console.log(`[build-learn-v3] COMPLETE: ${totalArticles} verified interactive articles + ${hubUrls.length} hubs = ${totalArticles + hubUrls.length} indexed URLs on ${LEARN_ORIGIN}.`);
 }
 
 main();

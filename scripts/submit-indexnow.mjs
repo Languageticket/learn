@@ -129,13 +129,13 @@ async function collectHostBatches() {
     ...LANGS.filter((l) => l !== 'en').map((l) => `https://www.teacher.languageticket.com/${l}/`),
   ]);
 
-  // 4. Learn hub
+  // 4. Open Learning hub (www.languageticket.org)
   const lrnSet = new Set([
-    ...readSitemapLocs(path.join(lrnRoot, 'sitemap.xml'), 'https://learn.languageticket.com'),
-    'https://learn.languageticket.com/',
-    'https://learn.languageticket.com/rss.xml',
-    'https://learn.languageticket.com/goggles/languageticket-english-v2.goggle',
-    'https://learn.languageticket.com/goggles/esl-teaching-v2.goggle',
+    ...readSitemapLocs(path.join(lrnRoot, 'sitemap.xml'), 'https://www.languageticket.org'),
+    'https://www.languageticket.org/',
+    'https://www.languageticket.org/rss.xml',
+    'https://www.languageticket.org/goggles/languageticket-english-v2.goggle',
+    'https://www.languageticket.org/goggles/esl-teaching-v2.goggle',
   ]);
 
   // 5. Parent space
@@ -148,7 +148,7 @@ async function collectHostBatches() {
     { host: 'www.languageticket.com', urls: [...mktSet] },
     { host: 'languageticket.app', urls: [...appSet] },
     { host: 'www.teacher.languageticket.com', urls: [...tchSet] },
-    { host: 'learn.languageticket.com', urls: [...lrnSet] },
+    { host: 'www.languageticket.org', urls: [...lrnSet] },
     { host: 'parent.languageticket.com', urls: [...parSet] },
   ];
 }

@@ -272,9 +272,8 @@ function updateLlmsTxt(publicDir, item) {
   const llmsPath = path.join(publicDir, 'llms.txt');
   if (!fs.existsSync(llmsPath)) return;
   let txt = fs.readFileSync(llmsPath, 'utf8');
-  const url = item.lang === 'ar'
-    ? `${LEARN_ORIGIN}/ar/articles/${item.slug}/`
-    : `${LEARN_ORIGIN}/articles/${item.slug}/`;
+  const lp = !item.lang || item.lang === 'en' ? '' : `/${item.lang}`;
+  const url = `${LEARN_ORIGIN}${lp}/articles/${item.slug}/`;
   if (txt.includes(url)) return;
   const line = `- ${item.title}: ${url}`;
   const header = '## Latest Published Guides';
@@ -293,26 +292,31 @@ function updateLlmsTxt(publicDir, item) {
 }
 
 function syncPartnerHreflang(publicDir, publishedItem) {
-  // If Arabic article pairs with an existing English article (or vice versa), update both files reciprocally
-  const pairSlug = publishedItem.pairSlug;
+  const pairSlug = publishedItem.pairSlug || (publishedItem.lang === 'en' ? publishedItem.slug : null);
   if (!pairSlug) return;
-  const partnerPath = publishedItem.lang === 'ar'
-    ? path.join(publicDir, 'articles', pairSlug, 'index.html')
-    : path.join(publicDir, 'ar', 'articles', pairSlug, 'index.html');
-  if (!fs.existsSync(partnerPath)) return;
-  let html = fs.readFileSync(partnerPath, 'utf8');
-  const altLang = publishedItem.lang;
-  const altUrl = publishedItem.lang === 'ar'
-    ? `${LEARN_ORIGIN}/ar/articles/${publishedItem.slug}/`
-    : `${LEARN_ORIGIN}/articles/${publishedItem.slug}/`;
-  if (html.includes(`hreflang="${altLang}"`)) return;
-  const tag = `<link rel="alternate" hreflang="${altLang}" href="${altUrl}">`;
-  html = html.replace(/<link rel="canonical"[^>]+>/i, (m) => `${m}\n${tag}`);
-  if (!html.includes('hreflang="x-default"') && publishedItem.lang === 'ar') {
-    const enUrl = `${LEARN_ORIGIN}/articles/${pairSlug}/`;
-    html = html.replace(tag, `${tag}\n<link rel="alternate" hreflang="x-default" href="${enUrl}">`);
+  const langObj = ALL_LANGS.find((l) => l.code === publishedItem.lang) || ALL_LANGS[0];
+  const newUrl = `${LEARN_ORIGIN}${langObj.prefix}/articles/${publishedItem.slug}/`;
+  const newTag = `<link rel="alternate" hreflang="${langObj.hreflang}" href="${newUrl}">`;
+
+  for (const peerLang of ALL_LANGS) {
+    if (peerLang.code === langObj.code) continue;
+    const candidateSlugs = new Set([pairSlug, publishedItem.slug]);
+    for (const cs of candidateSlugs) {
+      const peerPath = peerLang.code === 'en'
+        ? path.join(publicDir, 'articles', cs, 'index.html')
+        : path.join(publicDir, peerLang.code, 'articles', cs, 'index.html');
+      if (!fs.existsSync(peerPath)) continue;
+      let html = fs.readFileSync(peerPath, 'utf8');
+      if (!html.includes(`hreflang="${langObj.hreflang}"`)) {
+        html = html.replace(/<link rel="canonical"[^>]+>/i, (m) => `${m}\n${newTag}`);
+      }
+      if (peerLang.code === 'en' && !html.includes('hreflang="en"')) {
+        const enUrl = `${LEARN_ORIGIN}/articles/${cs}/`;
+        html = html.replace(newTag, `<link rel="alternate" hreflang="en" href="${enUrl}">\n<link rel="alternate" hreflang="x-default" href="${enUrl}">\n${newTag}`);
+      }
+      fs.writeFileSync(peerPath, html, 'utf8');
+    }
   }
-  fs.writeFileSync(partnerPath, html, 'utf8');
 }
 
 function postJson(hostname, reqPath, payload) {
@@ -373,7 +377,7 @@ function pingWebSub(hubHost, feedUrl) {
 
 async function pingSearchEngines(urls, langs = ['en']) {
   const payload = {
-    host: 'learn.languageticket.com',
+    host: 'www.languageticket.org',
     key: INDEXNOW_KEY,
     keyLocation: `${LEARN_ORIGIN}/${INDEXNOW_KEY}.txt`,
     urlList: [...new Set([...urls, `${LEARN_ORIGIN}/rss.xml`, `${LEARN_ORIGIN}/sitemap.xml`])],
@@ -425,7 +429,7 @@ export async function runDripPublish(options = {}) {
     return { skipped: true, reason: 'kill_switch', published: [], failures: [] };
   }
 
-  const count = Math.min(2, Math.max(1, Number(options.count || 1)));
+  const count = Math.min(3, Math.max(1, Number(options.count || 2)));
   const dryRun = Boolean(options.dryRun);
   const onlySlug = options.slug || null;
   const doPing = Boolean(options.ping);
@@ -490,42 +494,27 @@ export async function runDripPublish(options = {}) {
     const readMin = estimateReadMin(item.bodyHtml);
     const innerHtml = `<header class="lt-article-head"><h1>${esc(item.title)}</h1><p class="lt-article-deck">${esc(item.deck || item.metaDescription)}</p></header><div class="prose">${item.bodyHtml}\n${renderFaqBlockHtml(item.faqEntities, faqHeading)}</div>`;
 
-    const hreflangs = [];
-    if (item.pairSlug) {
-      const partnerExists = lang === 'ar'
-        ? fs.existsSync(path.join(publicDir, 'articles', item.pairSlug, 'index.html'))
-        : fs.existsSync(path.join(publicDir, 'ar', 'articles', item.pairSlug, 'index.html'));
-      if (partnerExists) {
-        if (lang === 'ar') {
-          hreflangs.push(
-            { hreflang: 'en', href: `${LEARN_ORIGIN}/articles/${item.pairSlug}/` },
-            { hreflang: 'ar', href: url },
-            { hreflang: 'x-default', href: `${LEARN_ORIGIN}/articles/${item.pairSlug}/` }
-          );
-        } else {
-          hreflangs.push(
-            { hreflang: 'en', href: url },
-            { hreflang: 'ar', href: `${LEARN_ORIGIN}/ar/articles/${item.pairSlug}/` },
-            { hreflang: 'x-default', href: url }
-          );
-        }
-      }
-    }
-    if (!hreflangs.length) {
-      hreflangs.push(...discoverHreflangs(publicDir, item.slug, item.pairSlug || null));
+    const hreflangs = discoverHreflangs(publicDir, item.slug, item.pairSlug || null);
+    const curLangObj = ALL_LANGS.find((l) => l.code === lang) || ALL_LANGS[0];
+    if (hreflangs.length > 0 && !hreflangs.some((h) => h.hreflang === curLangObj.hreflang)) {
+      const xDefIdx = hreflangs.findIndex((h) => h.hreflang === 'x-default');
+      const entry = { code: lang, hreflang: curLangObj.hreflang, href: url };
+      if (xDefIdx >= 0) hreflangs.splice(xDefIdx, 0, entry);
+      else hreflangs.push(entry);
     }
 
-    const switchLink = item.pairSlug && hreflangs.some((h) => h.hreflang !== lang && h.hreflang !== 'x-default')
-      ? (lang === 'ar'
+    const switchLink = item.pairSlug && hreflangs.some((h) => h.hreflang !== curLangObj.hreflang && h.hreflang !== 'x-default')
+      ? (lang !== 'en' && hreflangs.some((h) => h.hreflang === 'en')
           ? { href: `/articles/${item.pairSlug}/`, label: 'English' }
-          : { href: `/ar/articles/${item.pairSlug}/`, label: 'العربية' })
+          : null)
       : null;
 
     const html = renderStandaloneArticle({
       slug: item.slug,
       title: item.title,
       eyebrow: item.eyebrow,
-      deck: item.metaDescription,
+      deck: item.deck || item.metaDescription,
+      metaDescription: item.metaDescription,
       categoryFile: lang === 'ar' ? '/ar/' : item.categoryFile,
       categoryName: item.categoryName,
       persona: pKey,
@@ -535,6 +524,11 @@ export async function runDripPublish(options = {}) {
       dateModified: today,
       lang,
       faqEntities: item.faqEntities,
+      informationGain: item.informationGain,
+      sources: item.sources,
+      factChecks: item.factChecks,
+      interactiveRings: item.interactiveRings,
+      cheatSheet: item.cheatSheet,
       hreflangs,
       switchLink,
     });
@@ -551,15 +545,9 @@ export async function runDripPublish(options = {}) {
       updateLlmsTxt(publicDir, item);
       fs.mkdirSync(publishedQueueDir, { recursive: true });
       fs.renameSync(fp, path.join(publishedQueueDir, file));
-      if (lang === 'ar') {
-        corpus.slugsAr.add(item.slug);
-        corpus.titlesAr.add(item.title.toLowerCase());
-        corpus.descsAr.add(item.metaDescription.toLowerCase());
-      } else {
-        corpus.slugsEn.add(item.slug);
-        corpus.titlesEn.add(item.title.toLowerCase());
-        corpus.descsEn.add(item.metaDescription.toLowerCase());
-      }
+      corpus.slugsByLang.get(lang)?.add(item.slug);
+      corpus.titlesByLang.get(lang)?.add(item.title.toLowerCase());
+      corpus.descsByLang.get(lang)?.add(item.metaDescription.toLowerCase());
     }
 
     published.push({

@@ -26,4 +26,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://learn.languageticket.com/sitemap.xml
+Sitemap: https://www.languageticket.org/sitemap.xml
