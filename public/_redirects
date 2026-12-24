@@ -34,6 +34,8 @@ https://languageticket.org/* https://www.languageticket.com/:splat 301
 /category-edtech.html /compare/ 301
 
 # RESEARCH_CANONICAL_START
+/articles/:slug/t /articles/:slug/ 301
+/articles/:slug/u /articles/:slug/ 301
 /cefr-english-levels-explained/* https://www.languageticket.com/research/cefr-english-levels-explained/ 301
 /articles/cefr-english-levels-explained/* https://www.languageticket.com/research/cefr-english-levels-explained/ 301
 /raising-bilingual-children-guide/* https://www.languageticket.com/research/raising-bilingual-children-guide/ 301

@@ -12,8 +12,11 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { hasPriceInSocial, resolveLearnPaths } from './seo-quality-gate.mjs';
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULT_OMNI_ORIGIN = 'https://languageticket.app';
 
 const MAX_PER_CHANNEL_PER_DAY = 2;
 const LEARN_ORIGIN = 'https://learn.languageticket.com';
@@ -313,9 +316,137 @@ async function postHashnode(entry, env) {
   return { remoteId: post?.id, remoteUrl: post?.url };
 }
 
+export function resolveSocialImageUrl(entry) {
+  const personaKey = String(entry?.persona || 'students').toLowerCase();
+  const isAr = String(entry?.lang || '').toLowerCase() === 'ar';
+  return entry?.pinImageUrl || (isAr
+    ? 'https://www.languageticket.com/pinterest-assets/v2/pin-v2-16-ar-free-cefr.webp'
+    : (PERSONA_OG_IMAGES[personaKey] || 'https://www.languageticket.com/pinterest-assets/v2/pin-v2-01-readiness-check.webp'));
+}
+
+export async function fetchVaultSocialStatus(env, fetchFn = globalThis.fetch) {
+  const token = String(env?.OMNI_BRIDGE_TOKEN || '').trim();
+  if (!token) return null;
+  const baseUrl = String(env?.LT_PUBLIC_ORIGIN || env?.OMNI_API_BASE || DEFAULT_OMNI_ORIGIN).replace(/\/+$/, '');
+  try {
+    const res = await fetchFn(`${baseUrl}/api/ops/omni/social/status`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res?.ok) return null;
+    const data = await res.json().catch(() => null);
+    return data?.ok ? (data.channels || {}) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function transcodeRemoteImageToJpeg(imageUrl) {
+  const imgRes = await fetch(imageUrl);
+  if (!imgRes.ok) throw new Error(`img_fetch_${imgRes.status}`);
+  const arrBuf = await imgRes.arrayBuffer();
+  const ct = String(imgRes.headers.get('content-type') || 'image/webp').split(';')[0];
+  if (ct.includes('jpeg') || ct.includes('jpg')) return Buffer.from(arrBuf);
+  const pwPath = path.join(ROOT_DIR, 'apps', 'languageticket-platform', 'node_modules', 'playwright', 'index.mjs');
+  if (!fs.existsSync(pwPath)) throw new Error('playwright_missing_for_jpeg_transcode');
+  const { chromium } = await import(pathToFileURL(pwPath).href);
+  const exe = [
+    process.env.BROWSER_PATH,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  ].find((p) => p && fs.existsSync(p));
+  const browser = await chromium.launch({ headless: true, ...(exe ? { executablePath: exe } : {}) });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+    const dataUri = `data:${ct};base64,${Buffer.from(arrBuf).toString('base64')}`;
+    const jpgB64 = await page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || 1200;
+      canvas.height = img.naturalHeight || 630;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0b0f17';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      return canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+    }, dataUri);
+    return Buffer.from(jpgB64, 'base64');
+  } finally {
+    await browser.close();
+  }
+}
+
+export async function publishViaVaultBridge(entry, channel, env, opts = {}) {
+  const fetchFn = opts.fetchFn || globalThis.fetch;
+  const dryRun = Boolean(opts.dryRun);
+  const targetType = opts.targetType || 'social';
+  const token = String(env?.OMNI_BRIDGE_TOKEN || '').trim();
+  if (!token) throw new Error('missing_omni_bridge_token');
+  const baseUrl = String(env?.LT_PUBLIC_ORIGIN || env?.OMNI_API_BASE || DEFAULT_OMNI_ORIGIN).replace(/\/+$/, '');
+  const vaultChannel = channel === 'telegram_channel' ? 'telegram' : (channel === 'discord_announce' ? 'discord' : channel);
+  const link = targetType === 'digest' ? '' : withUtm(entry.url, vaultChannel, entry.slug, 'social');
+  const rawBlurb = String(entry.socialBlurb || entry.metaDescription || entry.title || '').trim();
+  const caption = targetType === 'digest'
+    ? rawBlurb
+    : (vaultChannel === 'telegram' ? `${entry.title}\n\n${rawBlurb}\n\n${link}` : `${rawBlurb}\n\n${link}`);
+
+  let imageUrl = '';
+  if (targetType !== 'digest') {
+    const srcImage = resolveSocialImageUrl(entry);
+    if (vaultChannel === 'instagram') {
+      if (/\.jpe?g$/i.test(srcImage)) {
+        imageUrl = srcImage;
+      } else if (dryRun) {
+        imageUrl = `${baseUrl}/assets/social/${encodeURIComponent(entry.slug)}.jpg`;
+      } else {
+        const jpgBuf = await transcodeRemoteImageToJpeg(srcImage);
+        const stRes = await fetchFn(`${baseUrl}/api/ops/omni/social/stage-asset?slug=${encodeURIComponent(`${entry.slug}.jpg`)}`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/jpeg' },
+          body: jpgBuf,
+        });
+        const stData = await stRes.json().catch(() => ({}));
+        if (!stRes.ok || !stData?.publicUrl) throw new Error(`stage_asset_${stRes.status}`);
+        imageUrl = stData.publicUrl;
+      }
+    } else if (/\.(?:png|jpe?g)$/i.test(srcImage)) {
+      imageUrl = srcImage;
+    }
+  }
+
+  const res = await fetchFn(`${baseUrl}/api/ops/omni/social/publish`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      slug: entry.slug,
+      lang: entry.lang || 'en',
+      title: entry.title || '',
+      link,
+      caption,
+      imageUrl,
+      channels: [vaultChannel],
+      targetType,
+      ...(opts.publicBroadcastOnly ? { publicBroadcastOnly: true } : {}),
+      dryRun,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.ok) throw new Error(`vault_publish_${res.status}:${data?.message || data?.error || 'err'}`);
+  const first = (data.results || [])[0] || {};
+  if (first.status === 'failed') throw new Error(first.error || 'vault_channel_failed');
+  if (first.status === 'skipped_duplicate') return { skipped: 'already_posted_vault', remoteId: first.externalPostId || '' };
+  return { remoteId: first.externalPostId || (dryRun ? 'dry_run_vault' : 'vault_ok'), via: 'integrations_vault' };
+}
+
 export async function distributeEntries(options = {}) {
   loadEnvFromDevVars();
   const env = options.env || process.env;
+  const fetchFn = options.fetchFn || globalThis.fetch;
   const dryRun = Boolean(options.dryRun);
   const today = options.today || new Date().toISOString().slice(0, 10);
   const paths = resolveLearnPaths();
@@ -325,16 +456,34 @@ export async function distributeEntries(options = {}) {
   const pubLog = readJsonSafe(pubLogPath, { entries: [], failures: [] });
   const distLog = readJsonSafe(distLogPath, { posts: [] });
   const candidates = options.entries || (pubLog.entries || []).filter((e) => e.date === today);
+  const vaultChannels = await fetchVaultSocialStatus(env, fetchFn);
 
   const channels = [
-    { name: 'facebook', enabled: Boolean(env.META_PAGE_ID && env.META_PAGE_ACCESS_TOKEN), fn: postFacebook },
+    {
+      name: 'facebook',
+      enabled: Boolean((env.META_PAGE_ID && env.META_PAGE_ACCESS_TOKEN) || vaultChannels?.facebookReady),
+      fn: (entry, e) => (e.META_PAGE_ID && e.META_PAGE_ACCESS_TOKEN) ? postFacebook(entry, e) : publishViaVaultBridge(entry, 'facebook', e, { fetchFn }),
+    },
+    {
+      name: 'instagram',
+      enabled: Boolean(vaultChannels?.instagramReady),
+      fn: (entry, e) => publishViaVaultBridge(entry, 'instagram', e, { fetchFn }),
+    },
     { name: 'bluesky', enabled: Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD), fn: postBluesky },
     { name: 'devto', enabled: Boolean(env.DEVTO_API_KEY), fn: postDevto },
     { name: 'hashnode', enabled: Boolean(env.HASHNODE_API_KEY && env.HASHNODE_PUBLICATION_ID), fn: postHashnode },
     { name: 'pinterest', enabled: Boolean(env.PINTEREST_ACCESS_TOKEN && env.PINTEREST_BOARD_ID), fn: postPinterest },
     { name: 'linkedin', enabled: Boolean(env.LINKEDIN_ACCESS_TOKEN && env.LINKEDIN_ORG_URN), fn: postLinkedIn },
-    { name: 'telegram_channel', enabled: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_PUBLIC_CHANNEL_ID), fn: postTelegramChannel },
-    { name: 'discord_announce', enabled: Boolean(env.DISCORD_ANNOUNCEMENTS_WEBHOOK), fn: postDiscordAnnounce },
+    {
+      name: 'telegram_channel',
+      enabled: Boolean((env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_PUBLIC_CHANNEL_ID) || (typeof vaultChannels?.telegramBroadcastConfigured === 'boolean' ? vaultChannels.telegramBroadcastConfigured : vaultChannels?.telegramReady)),
+      fn: (entry, e) => (e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_PUBLIC_CHANNEL_ID) ? postTelegramChannel(entry, e) : publishViaVaultBridge(entry, 'telegram_channel', e, { fetchFn, publicBroadcastOnly: true }),
+    },
+    {
+      name: 'discord_announce',
+      enabled: Boolean(env.DISCORD_ANNOUNCEMENTS_WEBHOOK || vaultChannels?.discordReady),
+      fn: (entry, e) => e.DISCORD_ANNOUNCEMENTS_WEBHOOK ? postDiscordAnnounce(entry, e) : publishViaVaultBridge(entry, 'discord_announce', e, { fetchFn }),
+    },
     { name: 'x', enabled: Boolean(env.X_BEARER_TOKEN || env.X_POST_WEBHOOK_URL), fn: postX },
   ];
 
@@ -430,6 +579,13 @@ async function runWeeklyDigest() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: process.env.TELEGRAM_FOUNDER_CHAT_ID, text: digest }),
     }).catch(() => {});
+  } else if (process.env.OMNI_BRIDGE_TOKEN) {
+    await publishViaVaultBridge(
+      { slug: `seo-weekly-digest-${new Date().toISOString().slice(0, 10)}`, lang: 'en', title: 'LanguageTicket SEO Drip Digest', socialBlurb: digest, url: 'https://learn.languageticket.com/' },
+      'telegram',
+      process.env,
+      { targetType: 'digest' }
+    ).catch(() => {});
   }
   if (process.env.DISCORD_ESCALATION_WEBHOOK) {
     await fetch(process.env.DISCORD_ESCALATION_WEBHOOK, {
@@ -437,6 +593,13 @@ async function runWeeklyDigest() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: digest }),
     }).catch(() => {});
+  } else if (process.env.OMNI_BRIDGE_TOKEN) {
+    await publishViaVaultBridge(
+      { slug: `seo-weekly-digest-${new Date().toISOString().slice(0, 10)}`, lang: 'en', title: 'LanguageTicket SEO Drip Digest', socialBlurb: digest, url: 'https://learn.languageticket.com/' },
+      'discord',
+      process.env,
+      { targetType: 'digest' }
+    ).catch(() => {});
   }
 }
 

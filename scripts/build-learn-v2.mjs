@@ -395,15 +395,27 @@ function buildRssForLocale(langObj, articles) {
   const ui = getUiCopy(langObj.code);
   const feedUrl = langObj.code === 'en' ? `${LEARN_ORIGIN}/rss.xml` : `${LEARN_ORIGIN}${lp}/rss.xml`;
   const nowRfc = new Date().toUTCString();
-  const rows = articles.slice(0, 150).map((a) => `    <item>
+  const ordered = [...articles].sort((a, b) => {
+    const da = String(a.datePublished || '');
+    const db = String(b.datePublished || '');
+    if (da !== db) return db.localeCompare(da);
+    return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+  });
+  const rows = ordered.slice(0, 150).map((a) => {
+    const heroRel = (PERSONA_DEFS[a.persona] || PERSONA_DEFS.students).image;
+    const heroUrl = `${LEARN_ORIGIN}${heroRel}`;
+    return `    <item>
       <title>${escXml(a.title)}</title>
       <link>${escXml(`${LEARN_ORIGIN}${lp}/articles/${a.slug}/`)}</link>
       <guid isPermaLink="true">${escXml(`${LEARN_ORIGIN}${lp}/articles/${a.slug}/`)}</guid>
-      <pubDate>${nowRfc}</pubDate>
+      <pubDate>${a.datePublished ? new Date(`${a.datePublished}T07:00:00Z`).toUTCString() : nowRfc}</pubDate>
       <description>${escXml(a.deck)}</description>
-    </item>`).join('\n');
+      <enclosure url="${escXml(heroUrl)}" length="45000" type="image/webp"/>
+      <media:content url="${escXml(heroUrl)}" medium="image" type="image/webp"/>
+    </item>`;
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>${escXml(ui.siteName)}</title>
     <link>${LEARN_ORIGIN}${lp}/</link>
@@ -849,10 +861,14 @@ function main() {
       'raising-bilingual-children-guide',
       'why-1-on-1-native-lessons-beat-apps',
     ];
-    const researchLines = researchSlugs.flatMap((rs) => [
-      `/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
-      `/articles/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
-    ]);
+    const researchLines = [
+      '/articles/:slug/t /articles/:slug/ 301',
+      '/articles/:slug/u /articles/:slug/ 301',
+      ...researchSlugs.flatMap((rs) => [
+        `/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
+        `/articles/${rs}/* https://www.languageticket.com/research/${rs}/ 301`,
+      ]),
+    ];
     const keptCloneLines = [...mergedCloneSlugs]
       .filter((s) => !enSlugSet.has(s))
       .sort()
