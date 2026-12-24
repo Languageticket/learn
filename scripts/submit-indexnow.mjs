@@ -102,7 +102,6 @@ async function collectHostBatches() {
     'https://www.languageticket.com/research/',
     'https://www.languageticket.com/organizations/',
     'https://www.languageticket.com/for-parents/',
-    'https://www.languageticket.com/parent/',
     'https://www.languageticket.com/rss.xml',
     ...LANGS.filter((l) => l !== 'en').map((l) => `https://www.languageticket.com/${l}/`),
   ]);
@@ -139,11 +138,18 @@ async function collectHostBatches() {
     'https://learn.languageticket.com/goggles/esl-teaching-v2.goggle',
   ]);
 
+  // 5. Parent space
+  const parSet = new Set([
+    ...readSitemapLocs(path.join(mktRoot, 'parent', 'sitemap.xml'), 'https://parent.languageticket.com'),
+    'https://parent.languageticket.com/',
+  ]);
+
   return [
     { host: 'www.languageticket.com', urls: [...mktSet] },
     { host: 'languageticket.app', urls: [...appSet] },
     { host: 'www.teacher.languageticket.com', urls: [...tchSet] },
     { host: 'learn.languageticket.com', urls: [...lrnSet] },
+    { host: 'parent.languageticket.com', urls: [...parSet] },
   ];
 }
 

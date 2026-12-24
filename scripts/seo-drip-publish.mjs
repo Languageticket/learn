@@ -24,6 +24,7 @@ import {
 } from './learn-article-renderer.mjs';
 import {
   ALL_LANGS,
+  PERSONA_DEFS,
   classifyArticle,
   getUiCopy,
 } from './learn-taxonomy.mjs';
@@ -166,17 +167,23 @@ function updateLocaleHomeHtml(publicDir, { lang, lp, pKey }) {
 
 function updateRssXml(rssPath, newItems) {
   const nowRfc = new Date().toUTCString();
-  const freshEntries = newItems.map((it) => `    <item>
+  const freshEntries = newItems.map((it) => {
+    const heroRel = (PERSONA_DEFS[it.persona] || PERSONA_DEFS.students).image;
+    const heroUrl = `${LEARN_ORIGIN}${heroRel}`;
+    return `    <item>
       <title>${escXml(it.title)}</title>
       <link>${escXml(it.url)}</link>
       <guid isPermaLink="true">${escXml(it.url)}</guid>
       <pubDate>${escXml(it.pubDate || nowRfc)}</pubDate>
       <description>${escXml(it.metaDescription)}</description>
-    </item>`);
+      <enclosure url="${escXml(heroUrl)}" length="45000" type="image/webp"/>
+      <media:content url="${escXml(heroUrl)}" medium="image" type="image/webp"/>
+    </item>`;
+  });
 
   if (!fs.existsSync(rssPath)) {
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>LanguageTicket Learning &amp; Research</title>
     <link>${LEARN_ORIGIN}/</link>
@@ -195,6 +202,9 @@ ${freshEntries.join('\n')}
   }
 
   let xml = fs.readFileSync(rssPath, 'utf8');
+  if (!/xmlns:media=/i.test(xml)) {
+    xml = xml.replace('<rss version="2.0"', '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"');
+  }
   xml = xml.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/i, `<lastBuildDate>${nowRfc}</lastBuildDate>`);
   const existingItems = [...xml.matchAll(/<item>[\s\S]*?<\/item>/gi)].map((m) => m[0]);
   const newLinks = new Set(newItems.map((i) => i.url));
