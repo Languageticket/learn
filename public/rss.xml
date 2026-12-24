@@ -1,1811 +1,1361 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>LanguageTicket Learning &amp; Research</title>
+    <title>LanguageTicket Learn</title>
     <link>https://learn.languageticket.com/</link>
-    <description>Evidence-informed CEFR English learning guides, platform comparisons, phonics, and business coaching resources in 13 languages.</description>
+    <description>Pick your role below and answer 3 quick questions to unlock your tailored reading path—whether you are learning, parenting, teaching, training a team, or partnering with us.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 12:11:31 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:57:32 GMT</lastBuildDate>
     <atom:link href="https://learn.languageticket.com/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
     <item>
-      <title>LanguageTicket Learn — Guides built for who you are .</title>
-      <link>https://learn.languageticket.com/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Pick your role below and answer 3 quick questions to unlock your tailored reading path—whether you are learning, parenting, teaching, training a team, or part</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>مركز تعلّم LanguageTicket — أدلة مصممة لدورك أنت .</title>
-      <link>https://learn.languageticket.com/ar/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/ar/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>اختر دورك وأجب عن 3 أسئلة سريعة لنرتّب لك خطة القراءة الأنسب—سواء كنت طالباً، ولي أمر، معلماً، مسؤول تدريب، أو شريكاً.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Des guides conçus pour votre profil .</title>
-      <link>https://learn.languageticket.com/fr/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/fr/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Choisissez votre rôle et répondez à 3 questions pour obtenir votre parcours de lecture sur mesure.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Guides genau für Ihre Rolle .</title>
-      <link>https://learn.languageticket.com/de/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/de/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Wählen Sie Ihre Rolle und beantworten Sie 3 kurze Fragen für Ihren persönlichen Lesepfad.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Guías pensadas para tu perfil .</title>
-      <link>https://learn.languageticket.com/es/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/es/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Elige tu rol y responde 3 preguntas rápidas para ver tu ruta de lectura ideal.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Guide pensate per chi sei .</title>
-      <link>https://learn.languageticket.com/it/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/it/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Scegli il tuo ruolo e rispondi a 3 domande per sbloccare il tuo percorso.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Guias feitos para o seu perfil .</title>
-      <link>https://learn.languageticket.com/pt/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/pt/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Escolha seu papel e responda 3 perguntas para montar sua trilha.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Size göre hazırlanmış rehberler.</title>
-      <link>https://learn.languageticket.com/tr/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/tr/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Rolünüzü seçin, 3 kısa soruyu yanıtlayın ve okuma planınızı hemen görün.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — Гиды под вашу роль .</title>
-      <link>https://learn.languageticket.com/ru/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/ru/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Выберите роль и ответьте на 3 вопроса, чтобы получить персональный план чтения.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — 为 你的角色 定制指南。</title>
-      <link>https://learn.languageticket.com/zh-CN/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/zh-CN/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>选择你的身份并回答 3 个小问题，即刻生成专属阅读路线。</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — あなたの立場 に合うガイド。</title>
-      <link>https://learn.languageticket.com/ja/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/ja/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>役割を選んで3つの質問に答えるだけで、最適な記事ルートを提案します。</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — 나에게 꼭 맞는 가이드.</title>
-      <link>https://learn.languageticket.com/ko/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/ko/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>역할을 선택하고 3가지 질문에 답해 맞춤 읽기 경로를 받아보세요.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>LanguageTicket Learn — आपकी भूमिका के अनुसार गाइड।</title>
-      <link>https://learn.languageticket.com/hi/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/hi/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>अपनी भूमिका चुनें और 3 त्वरित प्रश्नों के उत्तर दें—हम आपके लिए सही गाइड क्रम चुनेंगे।</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>Students &amp; Adults | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/for/students/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/for/students/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Speaking, Business English, IELTS &amp; CEFR fluency from A0 to C2.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Parents &amp; Kids | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/for/parents/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/for/parents/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Early phonics, safe live classes (ages 6–15), and shared Family Wallets.</description>
-      <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Teachers &amp; Educators | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/for/teachers/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/for/teachers/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Ready lesson decks, live pacing craft, pedagogy &amp; zero unpaid prep.</description>
-      <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Organizations &amp; HR | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/for/organizations/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/for/organizations/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Team seat pools, CSV onboarding, CEFR audits &amp; workplace fluency.</description>
-      <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Affiliates &amp; Partners | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/for/affiliates/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/for/affiliates/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Tracked referrals, content playbooks, and 15%-discounted credit vouchers.</description>
-      <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Compare &amp; Guides | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/compare/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/compare/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>12 honest platform comparisons, switcher guides &amp; Egypt/GCC playbooks.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>All Guides (572) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Pick your role below and answer 3 quick questions to unlock your tailored reading path—whether you are learning, parenting, teaching, training a team, or partnering with us.</description>
-      <enclosure url="https://learn.languageticket.com/logo.png" length="45000" type="image/png"/>
-      <media:content url="https://learn.languageticket.com/logo.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>AmazingTalker vs. LanguageTicket (2026): Automated Tutor Matching vs. Unified Academy Quality | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/amazingtalker-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/amazingtalker-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Contrast AmazingTalker’s open-market teacher pricing and AI tutor matching with LanguageTicket’s structured materials and consistent 60-minute pricing.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Berlitz vs. LanguageTicket (2026): Heritage Immersion vs. Accessible Live Digital Coaching | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/berlitz-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/berlitz-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Respecting Berlitz’s century-old direct immersion method while comparing flexible pricing, digital convenience, and modern CEFR materials at LanguageTicket.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Best Online English Courses in Egypt (Cairo, Alexandria, Giza) &amp; MENA in 2026 | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/best-online-english-courses-in-egypt-cairo-alexandria-2026/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/best-online-english-courses-in-egypt-cairo-alexandria-2026/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Skip traffic congestion, crowded 30-seat classrooms, and inflated FX markups—how Egypt and Gulf learners get certified 60-min live coaching from 200 EGP.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>12 Top Online English Platforms Compared (2026): Honest Guide by Goal &amp; Budget | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/best-online-english-learning-platforms-compared-2026/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/best-online-english-learning-platforms-compared-2026/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>How LanguageTicket compares fairly against Preply, Cambly, italki, Duolingo, EF English Live, Berlitz, British Council, Engoo, Lingoda, AmazingTalker, Open En</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>British Council Online vs. LanguageTicket (2026): Exam Institution vs. Personalized Agility | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/british-council-online-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/british-council-online-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare British Council’s co-ownership of IELTS and institutional authority against LanguageTicket’s 60-minute 1-on-1 personalization, EGP flexibility, and tr</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Cambly vs. LanguageTicket (2026): Instant Casual Chat vs. Progressive 60-Minute Fluency | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/cambly-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/cambly-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>A fair side-by-side comparison of Cambly and LanguageTicket covering on-demand drop-in native conversation vs. structured 60-minute CEFR progress and transpar</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Duolingo vs. LanguageTicket (2026): Daily Habit Streaks vs. Real Human Speaking Coaching | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/duolingo-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/duolingo-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Why millions love Duolingo for 10-minute vocabulary streaks—and why adding live 60-minute human coaching at LanguageTicket unlocks real conversation and caree</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>EF English Live vs. LanguageTicket (2026): Enterprise School Scale vs. Transparent Pay-As-You-Learn | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/ef-english-live-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/ef-english-live-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare EF English Live’s large-school heritage with LanguageTicket’s agile 60-minute CEFR pods, zero annual lock-in, and Egypt/MENA-friendly EGP pricing.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Engoo vs. LanguageTicket (2026): 25-Minute Daily News Practice vs. 60-Min CEFR Depth | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/engoo-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/engoo-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>See how Engoo’s Daily News conversation sprint compares with LanguageTicket’s 60-minute comprehensive lessons, homework loop, and parent/corporate controls.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>How LanguageTicket Works: Free CEFR Check, Live Google Meet &amp; Integrated Materials | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/how-cefr-placement-and-structured-materials-work/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/how-cefr-placement-and-structured-materials-work/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>A plain step-by-step walkthrough from taking your free CEFR diagnostic to advancing smoothly from A0 to C2 with interactive homework.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>How to Switch to LanguageTicket From Marketplaces, Apps, or Traditional Institutes (2026) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/how-to-switch-to-languageticket-migration-guide/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/how-to-switch-to-languageticket-migration-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>A practical 3-step transition plan for students, parents, corporate HR teams, and teachers moving from Preply, Cambly, Duolingo, Berlitz, British Council, or</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>italki vs. LanguageTicket (2026): Global Language Community vs. All-in-One English Platform | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/italki-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/italki-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Understand how italki’s community-teacher breadth compares with LanguageTicket’s unified English classroom, structured homework, and local/global affordabilit</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Should You Use LanguageTicket? 14 Common Objections &amp; Honest Rebuttals (2026) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/languageticket-objections-rebuttals-honest-answers/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/languageticket-objections-rebuttals-honest-answers/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Every reason someone might hesitate before joining LanguageTicket—pricing vs. quality, native vs. certified teachers, Egypt vs. global reach, Google Meet, gro</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>LanguageTicket vs. Kids English Academies &amp; Legacy Corporate Training (2026) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/languageticket-vs-corporate-training-and-kids-centers/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/languageticket-vs-corporate-training-and-kids-centers/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>How LanguageTicket replaces fragmented kids tutors and expensive B2B English vendors with one shared Family Wallet (COPPA-safe) and CSV Corporate Seat Pools +</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>LanguageTicket vs. Private Marketplace Tutors (2026): Unified Curriculum vs. Tutor Roulette | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/languageticket-vs-private-tutors-and-marketplaces/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/languageticket-vs-private-tutors-and-marketplaces/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare hiring freelance marketplace tutors ($15–$40/hr, self-made PDFs, locked tutor balances) against LanguageTicket’s structured 60-minute CEFR platform fr</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>LanguageTicket vs. Pre-Recorded Video Courses &amp; YouTube (2026) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/languageticket-vs-recorded-video-courses-and-youtube/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/languageticket-vs-recorded-video-courses-and-youtube/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Video lectures teach grammar rules passively—yet listeners still hesitate when asked an unexpected question live. See how live 60-min coaching fixes passive w</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>LanguageTicket vs. Self-Study Apps &amp; AI Chatbots (2026): Why Streaks Aren’t Spoken Fluency | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/languageticket-vs-self-study-language-apps/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/languageticket-vs-self-study-language-apps/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Apps are unbeatable for 10-minute vocabulary habits—and LanguageTicket gives away 312 visuals &amp; Anki decks free. See why adding live 60-minute human coaching</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>LanguageTicket vs. Traditional Institutes &amp; Large Group Classes (2026) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/languageticket-vs-traditional-institutes-and-group-classes/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/languageticket-vs-traditional-institutes-and-group-classes/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Escape 20-seat classrooms, city traffic commutes, multi-month contracts, and $20–$45/hr fees. Compare heritage academies with LanguageTicket’s capped 1–4 lear</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Lingoda vs. LanguageTicket (2026): Fixed Cohort Sprints vs. 365-Day Flexible Credits | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/lingoda-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/lingoda-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare Lingoda’s structured Sprint accountability with LanguageTicket’s flexible 60-minute Private, Duo, Trio, and Quad pods and EGP/global payment support.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Open English vs. LanguageTicket (2026): Annual Contracts vs. Zero-Lock-In Credits | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/open-english-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/open-english-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Understand the trade-offs between Open English’s annual unlimited subscription campaigns and LanguageTicket’s transparent pay-as-you-learn 60-minute lessons.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Safe Live English &amp; Early Phonics for Kids (Ages 6–15): Parent Guide &amp; Shared Wallets | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/parent-guide-safe-live-english-classes-for-children/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/parent-guide-safe-live-english-classes-for-children/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>How parents manage linked children safely under COPPA protection, monitor CEFR milestones, and share lesson credits effortlessly across siblings.</description>
-      <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Preply vs. LanguageTicket (2026): Open Marketplace Variety vs. Structured CEFR Coaching | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/preply-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/preply-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare Preply and LanguageTicket honestly: discover Preply’s massive global tutor catalog strengths alongside LanguageTicket’s structured A0–C2 curriculum an</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>1-on-1 Private vs. Duo, Trio &amp; Quad on LanguageTicket: Which Format Fits You Best? | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/private-vs-duo-trio-quad-languageticket-formats/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/private-vs-duo-trio-quad-languageticket-formats/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare 1-on-1 Private (350 EGP / $7), Duo (300 EGP / $6), Trio (250 EGP / $5), and Quad (200 EGP / $4) across talk time, exam urgency, savings, and Wallet sw</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Teach English Online Without Unpaid Lesson Prep: Inside LanguageTicket’s Teacher Portal | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/teach-english-online-without-unpaid-prep-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/teach-english-online-without-unpaid-prep-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Why vetted TEFL, TESOL, and CELTA educators apply at www.teacher.languageticket.com instead of building decks unpaid or bidding on gig boards.</description>
-      <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Verbling vs. LanguageTicket (2026): Boutique Video Directory vs. Connected Learning Workspace | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/verbling-vs-languageticket/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/verbling-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Compare Verbling’s curated multi-language tutor directory against LanguageTicket’s dedicated English curriculum, integrated homework, and local/global payment</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Who LanguageTicket Teaches: Adults, Career Professionals, IELTS Candidates, Parents &amp; Teams | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/who-languageticket-teaches-adults-kids-ielts-teams/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/who-languageticket-teaches-adults-kids-ielts-teams/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>See every learner profile LanguageTicket serves natively inside one unified 13-language workspace with transparent 60-minute rates.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Why 60-Minute Live Human Classes Outperform 10-Minute Apps &amp; Rushed 25-Minute Calls | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/why-60-minute-live-english-lessons-beat-short-drills/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/why-60-minute-live-english-lessons-beat-short-drills/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Spoken fluency needs warm-up, comprehensible input, real-time error recycling, and unhurried role-play—and 60 minutes makes all four happen cleanly.</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Why Choose LanguageTicket (2026): Every Reason Across Pedagogy, Pricing, Tech &amp; All 6 Roles | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/why-choose-languageticket-complete-guide/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/why-choose-languageticket-complete-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>The complete, fact-checked case for moving to LanguageTicket—covering 60-minute live classes, $4–$7 transparent pricing, 365-day credits, 13-language UX, Pare</description>
-      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>The Complete Student Roadmap: Going From A0 to C2 in Live 60-Minute English Classes | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/student-roadmap-a0-to-c2-live-english/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/student-roadmap-a0-to-c2-live-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>How adult and university learners move step by step from hesitant phrases to fluent workplace, exam, and everyday English with zero annual lock-in.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Parent Complete Guide: Safe Live English, Phonics &amp; Shared Family Wallets (Ages 6–15) | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/parent-complete-guide-kids-english-family-wallet/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/parent-complete-guide-kids-english-family-wallet/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Everything families need to manage children safely, track CEFR growth, share lesson credits across siblings, and build calm weekly English habits.</description>
-      <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Educator Complete Guide: Teaching 60-Minute Live English Without Unpaid Prep | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/teacher-complete-guide-live-60-minute-english/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/teacher-complete-guide-live-60-minute-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>How vetted TEFL, TESOL, and CELTA educators deliver structured CEFR A0–C2 classes with ready interactive slides, clear pacing, and respectful policies.</description>
-      <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Organization &amp; HR Guide: Rolling Out Live Team English With Seat Pools &amp; CEFR Audits | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/organization-complete-guide-team-english-training/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/organization-complete-guide-team-english-training/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>A practical playbook for L&amp;D leaders, startups, schools, and multinational HR teams managing employee onboarding, CSV cohorts, and clear ROI.</description>
-      <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Affiliate Partner Guide: Ethical Promotion, Tracked Referrals &amp; 15%-Discounted Vouchers | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/affiliate-partner-complete-guide-commissions-vouchers/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/affiliate-partner-complete-guide-commissions-vouchers/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>How educators, creators, bloggers, and communities grow sustainable partner income sharing LanguageTicket honestly across 13 languages.</description>
-      <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>A1 Core Two Hundred Sentences for Daily Life: Build Fast Without Burnout | LanguageTicket Learn</title>
+      <title>A1 Core Two Hundred Sentences for Daily Life: Build Fast Without Burnout</title>
       <link>https://learn.languageticket.com/articles/a1-core-two-hundred-sentences-for-daily-life/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/a1-core-two-hundred-sentences-for-daily-life/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Master daily A1 communication through reusable sentence slots covering routines, shopping, timing, and requests rather than isolated word lists.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>A2 Past Events and Weekend Stories Practice: Move Past Flat Lists | LanguageTicket Learn</title>
+      <title>A2 Past Events and Weekend Stories Practice: Move Past Flat Lists</title>
       <link>https://learn.languageticket.com/articles/a2-past-events-and-weekend-stories-practice/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/a2-past-events-and-weekend-stories-practice/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Turn dry</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Turn dry 'I went, I ate, I slept' updates into warm A2 weekend stories using irregular verb anchors, time markers, and short reactions.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Accessible Captioning and Font Sizing on Live Video Calls | LanguageTicket Learn</title>
+      <title>Accessible Captioning and Font Sizing on Live Video Calls</title>
       <link>https://learn.languageticket.com/articles/accessible-captioning-and-font-sizing-on-video-calls/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/accessible-captioning-and-font-sizing-on-video-calls/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Make shared slides, chat recaps, and live captions readable across small phones and bright rooms without crowding your teaching canvas.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Active Listening Signals That Sound Natural in Live English | LanguageTicket Learn</title>
+      <title>Active Listening Signals That Sound Natural in Live English</title>
       <link>https://learn.languageticket.com/articles/active-listening-signals-that-sound-natural-live/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/active-listening-signals-that-sound-natural-live/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Use responsive backchannels, echo phrases, and crisp check-ins so speakers feel heard and live English calls flow without stiff silence.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Active Recall vs. Re-Reading Grammar Notes: A Practical Switch | LanguageTicket Learn</title>
+      <title>Active Recall vs. Re-Reading Grammar Notes: A Practical Switch</title>
       <link>https://learn.languageticket.com/articles/active-recall-vs-re-reading-grammar-notes/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/active-recall-vs-re-reading-grammar-notes/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Highlighting verb charts feels productive until you have to speak. Replace passive note reviews with blank-page retrieval drills that stick.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Adapting Live Role Plays to Real Student Jobs Without Heavy Prep | LanguageTicket Learn</title>
+      <title>Adapting Live Role Plays to Real Student Jobs Without Heavy Prep</title>
       <link>https://learn.languageticket.com/articles/adapting-live-role-plays-to-real-student-jobs/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/adapting-live-role-plays-to-real-student-jobs/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Swap tired textbook dialogues for practical workplace scenarios shaped around your learners</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Swap tired textbook dialogues for practical workplace scenarios shaped around your learners' actual industries, emails, clients, and daily pressure.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Adapting One Core Lesson Across A2, B1, and B2 Levels | LanguageTicket Learn</title>
+      <title>Adapting One Core Lesson Across A2, B1, and B2 Levels</title>
       <link>https://learn.languageticket.com/articles/adapting-one-core-lesson-across-a2-b1-and-b2/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/adapting-one-core-lesson-across-a2-b1-and-b2/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn one strong core unit into targeted A2, B1, and B2 classes by dialing input density, scaffolds, and speaking demands—not rebuilding.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Lowering the Affective Filter to Reduce Anxiety in Adult Classes | LanguageTicket Learn</title>
+      <title>Lowering the Affective Filter to Reduce Anxiety in Adult Classes</title>
       <link>https://learn.languageticket.com/articles/affective-filter-reducing-anxiety-in-adult-classes/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/affective-filter-reducing-anxiety-in-adult-classes/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spot status threat, cold-calling stress, and fear of errors in adult learners—and swap them for high-rigor psychological safety.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Using AI in online English learning without outsourcing the learning | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/ai-online-language-learning/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/ai-online-language-learning/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>AI can generate prompts and feedback-like suggestions. It cannot decide what a learner understands, values or needs next.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Answering System Design Questions Out Loud Clearly | LanguageTicket Learn</title>
+      <title>Answering System Design Questions Out Loud Clearly</title>
       <link>https://learn.languageticket.com/articles/answering-system-design-questions-out-loud-clearly/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/answering-system-design-questions-out-loud-clearly/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Narrate architecture trade-offs, scope constraints, and bottlenecks smoothly in English so interviewers hear your real engineering depth.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Answering Tell Me About a Weakness Authentically | LanguageTicket Learn</title>
+      <title>Answering Tell Me About a Weakness Authentically</title>
       <link>https://learn.languageticket.com/articles/answering-tell-me-about-a-weakness-authentically/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/answering-tell-me-about-a-weakness-authentically/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Drop clichés like &amp;quot;I am a perfectionist&amp;quot; and answer the weakness question honestly using grounded habits and calm spoken English.</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Drop clichés like &quot;I am a perfectionist&quot; and answer the weakness question honestly using grounded habits and calm spoken English.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Articles A, An, and The: Practical Visual Rules for Adult Learners | LanguageTicket Learn</title>
+      <title>Articles A, An, and The: Practical Visual Rules for Adult Learners</title>
       <link>https://learn.languageticket.com/articles/articles-a-an-the-visual-rules-for-adults/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/articles-a-an-the-visual-rules-for-adults/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Stop dropping</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Stop dropping 'a' or overusing 'the.' Use a simple three-question visual check for first mentions, shared context, and zero-article nouns.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Asking Effective Concept Checking Questions (CCQs) | LanguageTicket Learn</title>
+      <title>Asking Effective Concept Checking Questions (CCQs)</title>
       <link>https://learn.languageticket.com/articles/asking-effective-concept-checking-questions-ccqs/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/asking-effective-concept-checking-questions-ccqs/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Replace empty &amp;quot;Do you understand?&amp;quot; checks with crisp yes-no, either-or, and scenario questions that reveal real comprehension fast.</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Replace empty &quot;Do you understand?&quot; checks with crisp yes-no, either-or, and scenario questions that reveal real comprehension fast.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Asking for Deadline Extensions Without Losing Trust | LanguageTicket Learn</title>
+      <title>Asking for Deadline Extensions Without Losing Trust</title>
       <link>https://learn.languageticket.com/articles/asking-for-deadline-extensions-without-losing-trust/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/asking-for-deadline-extensions-without-losing-trust/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Request extra time early, offer smart scope options, and keep client or manager confidence intact using calm, accountable English.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Assessing Spontaneous Speaking With CEFR Can-Do Descriptors | LanguageTicket Learn</title>
+      <title>Assessing Spontaneous Speaking With CEFR Can-Do Descriptors</title>
       <link>https://learn.languageticket.com/articles/assessing-spontaneous-speaking-with-cefr-descriptors/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/assessing-spontaneous-speaking-with-cefr-descriptors/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn vague fluency impressions into fair, actionable notes using observable CEFR interaction, range, and coherence descriptors.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Asynchronous discussion is not a quieter version of class | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/asynchronous-discussion-online-language-learning/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/asynchronous-discussion-online-language-learning/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>When learners have time to plan, draft and respond, discussion can support different kinds of language work.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Aviation Cabin and Ground Ops English Essentials for Clear Turnarounds | LanguageTicket Learn</title>
+      <title>Aviation Cabin and Ground Ops English Essentials for Clear Turnarounds</title>
       <link>https://learn.languageticket.com/articles/aviation-cabin-and-ground-ops-english-essentials/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/aviation-cabin-and-ground-ops-english-essentials/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Communicate gate changes, cabin safety directives, turbulence updates, and turnaround snags with crisp, calm aviation English phrasing.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Avoiding Burnout as a Full-Time Remote Language Teacher | LanguageTicket Learn</title>
+      <title>Avoiding Burnout as a Full-Time Remote Language Teacher</title>
       <link>https://learn.languageticket.com/articles/avoiding-burnout-as-full-time-remote-language-teacher/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/avoiding-burnout-as-full-time-remote-language-teacher/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Protect your voice, posture, and mental energy across back-to-back online classes using block limits, reset rituals, and low-talk teaching.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Avoiding Burnout During Intensive English Exam Preparation | LanguageTicket Learn</title>
+      <title>Avoiding Burnout During Intensive English Exam Preparation</title>
       <link>https://learn.languageticket.com/articles/avoiding-burnout-during-intensive-exam-prep/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/avoiding-burnout-during-intensive-exam-prep/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stay sharp through demanding IELTS, TOEFL, or workplace exam sprints with recovery blocks, capped mock tests, and smarter feedback cycles.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Avoiding Clickbait Claims That Hurt Long Term Partner Trust and Retention | LanguageTicket Learn</title>
+      <title>Avoiding Clickbait Claims That Hurt Long Term Partner Trust and Retention</title>
       <link>https://learn.languageticket.com/articles/avoiding-clickbait-claims-that-hurt-long-term-trust/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/avoiding-clickbait-claims-that-hurt-long-term-trust/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Why miracle fluency headlines trigger buyer regret, commission reversals, and silent unsubscribes—and how plain, realistic claims earn lasting referrals.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Avoiding Common Bias in Speaking Level Assessments and Placements | LanguageTicket Learn</title>
+      <title>Avoiding Common Bias in Speaking Level Assessments and Placements</title>
       <link>https://learn.languageticket.com/articles/avoiding-common-bias-in-speaking-level-assessments/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/avoiding-common-bias-in-speaking-level-assessments/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spot accent familiarity, halo effects, and topic-privilege distortion so every live CEFR evaluation scores actual communicative control fairly.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Avoiding Unfair Bias in Internal Language Audits | LanguageTicket Learn</title>
+      <title>Avoiding Unfair Bias in Internal Language Audits</title>
       <link>https://learn.languageticket.com/articles/avoiding-unfair-bias-in-internal-language-audits/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/avoiding-unfair-bias-in-internal-language-audits/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spot accent favoritism, seniority pressure, digital-access barriers, and cultural idioms before they distort your company’s CEFR audit results.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>B1 Moving Beyond Safe Simple Sentences Without Sounding Complicated | LanguageTicket Learn</title>
+      <title>B1 Moving Beyond Safe Simple Sentences Without Sounding Complicated</title>
       <link>https://learn.languageticket.com/articles/b1-moving-beyond-safe-simple-sentences/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/b1-moving-beyond-safe-simple-sentences/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Break free from repetitive Subject-Verb-Object habits with natural connectors, contrast clauses, and everyday opinion packaging for B1 fluency.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>B2 Expressing Hedging, Doubt, and Diplomacy in Work and Study | LanguageTicket Learn</title>
+      <title>B2 Expressing Hedging, Doubt, and Diplomacy in Work and Study</title>
       <link>https://learn.languageticket.com/articles/b2-expressing-hedging-doubt-and-diplomacy/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/b2-expressing-hedging-doubt-and-diplomacy/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Soften blunt disagreement, flag uncertainty accurately, and keep meetings collaborative with natural B2 hedging frames and modal nuance.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Backup Internet and Power Plan for Reliable Online Teaching | LanguageTicket Learn</title>
+      <title>Backup Internet and Power Plan for Reliable Online Teaching</title>
       <link>https://learn.languageticket.com/articles/backup-internet-and-power-plan-for-reliable-teaching/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/backup-internet-and-power-plan-for-reliable-teaching/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Keep live lessons running through Wi-Fi drops and power cuts with layered hotspots, mini-UPS routing, offline packs, and calm handoff scripts.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Balancing Accuracy Drills and Free Fluency Time | LanguageTicket Learn</title>
+      <title>Balancing Accuracy Drills and Free Fluency Time</title>
       <link>https://learn.languageticket.com/articles/balancing-accuracy-drills-and-free-fluency-time/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/balancing-accuracy-drills-and-free-fluency-time/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop over-correcting conversation slots or rushing form practice. Split live lessons into purposeful bands so learners speak with control.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Balancing Executive Private vs Department Quad Pods | LanguageTicket Learn</title>
+      <title>Balancing Executive Private vs Department Quad Pods</title>
       <link>https://learn.languageticket.com/articles/balancing-executive-private-vs-department-quad-pods/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/balancing-executive-private-vs-department-quad-pods/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Distribute one fixed training budget fairly across executives, client leads, and operational teams using tiered 60-minute live pods.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Balancing Grammar, Vocabulary, Listening, and Speaking Weekly | LanguageTicket Learn</title>
+      <title>Balancing Grammar, Vocabulary, Listening, and Speaking Weekly</title>
       <link>https://learn.languageticket.com/articles/balancing-grammar-vocabulary-listening-and-speaking/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/balancing-grammar-vocabulary-listening-and-speaking/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Fix lopsided English progress by matching all four core skills to your real CEFR stage instead of defaulting only to your favorite comfort drill.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Balancing School Curriculum With a Live Speaking Class Each Week | LanguageTicket Learn</title>
+      <title>Balancing School Curriculum With a Live Speaking Class Each Week</title>
       <link>https://learn.languageticket.com/articles/balancing-school-curriculum-with-live-speaking-class/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/balancing-school-curriculum-with-live-speaking-class/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Fit one high-impact live English class alongside heavy school timetables, sports, and exam weeks without burning out your teenager.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Benchmarking Vendor Proposals Beyond Hourly Rates | LanguageTicket Learn</title>
+      <title>Benchmarking Vendor Proposals Beyond Hourly Rates</title>
       <link>https://learn.languageticket.com/articles/benchmarking-vendor-proposals-beyond-hourly-rates/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/benchmarking-vendor-proposals-beyond-hourly-rates/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spot hidden expiry traps, seat minimums, and shortened class lengths when comparing corporate English training proposals side by side.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Best Free Audio Stories and Kids Podcasts for English Learners | LanguageTicket Learn</title>
+      <title>Best Free Audio Stories and Kids Podcasts for English Learners</title>
       <link>https://learn.languageticket.com/articles/best-free-audio-stories-and-kids-podcasts-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/best-free-audio-stories-and-kids-podcasts-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Curate screen-free listening for car rides, chores, and bedtime using dependable free story feeds, science shows, and library audio.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Best Practices for Partner Onboarding in Your First Seven Days | LanguageTicket Learn</title>
+      <title>Best Practices for Partner Onboarding in Your First Seven Days</title>
       <link>https://learn.languageticket.com/articles/best-practices-for-partner-onboarding-first-seven-days/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/best-practices-for-partner-onboarding-first-seven-days/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Complete KYC verification, claim a clean custom code, test your landing links, and publish your first helpful resource in one focused launch week.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Breaking Monotone Speech With Sentence Stress and Contrastive Focus | LanguageTicket Learn</title>
+      <title>Breaking Monotone Speech With Sentence Stress and Contrastive Focus</title>
       <link>https://learn.languageticket.com/articles/breaking-monotone-speech-with-sentence-stress/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/breaking-monotone-speech-with-sentence-stress/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace flat, syllable-by-syllable delivery with natural peaks of length, loudness, and pitch that spotlight what actually matters.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building a Fifteen-Minute Daily English Routine That Sticks | LanguageTicket Learn</title>
+      <title>Building a Fifteen-Minute Daily English Routine That Sticks</title>
       <link>https://learn.languageticket.com/articles/building-a-fifteen-minute-daily-english-routine/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-a-fifteen-minute-daily-english-routine/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Skip exhausting two-hour marathons. Split fifteen daily minutes across quick input, aloud output, and one review loop you can finish even on busy days.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building a Standout Online English Teacher Resume That Gets Shortlisted | LanguageTicket Learn</title>
+      <title>Building a Standout Online English Teacher Resume That Gets Shortlisted</title>
       <link>https://learn.languageticket.com/articles/building-a-standout-online-english-teacher-resume/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-a-standout-online-english-teacher-resume/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Cut vague classroom buzzwords and structure a scannable one-page resume proving live online outcomes, level range, tech readiness, and retention.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building English Accent Clarity Without Erasing Your Identity | LanguageTicket Learn</title>
+      <title>Building English Accent Clarity Without Erasing Your Identity</title>
       <link>https://learn.languageticket.com/articles/building-accent-clarity-without-erasing-identity/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-accent-clarity-without-erasing-identity/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Focus on intelligibility, word stress, and listener-friendly rhythm instead of chasing a native accent that does not sound like you.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Asynchronous Documentation Habits Globally | LanguageTicket Learn</title>
+      <title>Building Asynchronous Documentation Habits Globally</title>
       <link>https://learn.languageticket.com/articles/building-asynchronous-documentation-habits-globally/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-asynchronous-documentation-habits-globally/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Equip distributed teams across time zones to write crisp handoffs, decision logs, and summaries that keep work moving without 2 AM pings.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Authentic Listening Gist vs. Detail Tasks That Actually Teach | LanguageTicket Learn</title>
+      <title>Building Authentic Listening Gist vs. Detail Tasks That Actually Teach</title>
       <link>https://learn.languageticket.com/articles/building-authentic-listening-gist-vs-detail-tasks/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-authentic-listening-gist-vs-detail-tasks/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Sequence multi-pass listening tasks from big-picture intent to targeted facts and fast-speech decoding so classes build skill rather than test memory.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Evergreen SEO Guides Around CEFR Levels That Rank Year-Round | LanguageTicket Learn</title>
+      <title>Building Evergreen SEO Guides Around CEFR Levels That Rank Year-Round</title>
       <link>https://learn.languageticket.com/articles/building-evergreen-seo-guides-around-cefr-levels/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-evergreen-seo-guides-around-cefr-levels/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Organize blog hubs around A1-to-C1 speaking milestones so learners discover your content every month and move cleanly toward placement.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Flexible Extension Tasks for Fast Finishers | LanguageTicket Learn</title>
+      <title>Building Flexible Extension Tasks for Fast Finishers</title>
       <link>https://learn.languageticket.com/articles/building-flexible-extension-tasks-for-fast-finishers/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-flexible-extension-tasks-for-fast-finishers/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Keep early finishers engaged with zero busywork by stacking open-ended stretch cards anchored straight to the exact lesson objective.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Instant Rapport in the First Five Minutes Live | LanguageTicket Learn</title>
+      <title>Building Instant Rapport in the First Five Minutes Live</title>
       <link>https://learn.languageticket.com/articles/building-instant-rapport-in-first-five-minutes-live/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-instant-rapport-in-first-five-minutes-live/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn awkward camera-on silence into focused warmth with a repeatable five-minute opening arc that connects names, curiosity, and lesson purpose.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building an Internal Competency Matrix Around CEFR | LanguageTicket Learn</title>
+      <title>Building an Internal Competency Matrix Around CEFR</title>
       <link>https://learn.languageticket.com/articles/building-internal-competency-matrix-around-cefr/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-internal-competency-matrix-around-cefr/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Connect recruiting, onboarding, promotions, and learning budgets into one living CEFR competency matrix that managers actually understand and use.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Long-Term Student Retention Ethically Without Pushy Sales | LanguageTicket Learn</title>
+      <title>Building Long-Term Student Retention Ethically Without Pushy Sales</title>
       <link>https://learn.languageticket.com/articles/building-long-term-student-retention-ethically/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-long-term-student-retention-ethically/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Keep learners coming back through visible progress, honest pacing, and clean renewal conversations instead of guilt trips or artificial urgency.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Niche Micro Communities Around Live English Speaking Practice | LanguageTicket Learn</title>
+      <title>Building Niche Micro Communities Around Live English Speaking Practice</title>
       <link>https://learn.languageticket.com/articles/building-niche-micro-communities-around-speaking/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-niche-micro-communities-around-speaking/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace bloated silent broadcast channels with small, topic-focused speaking circles where members actually show up and trust your picks.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building a Personal Teacher Reflection Journal That Sticks | LanguageTicket Learn</title>
+      <title>Building a Personal Teacher Reflection Journal That Sticks</title>
       <link>https://learn.languageticket.com/articles/building-personal-teacher-reflection-journal-habit/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-personal-teacher-reflection-journal-habit/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Ditch exhausting post-class essays for a three-minute coded reflection log that exposes pacing drift, talk-time bloat, and quick weekly wins.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Phonemic Awareness Before Opening Reading Books | LanguageTicket Learn</title>
+      <title>Building Phonemic Awareness Before Opening Reading Books</title>
       <link>https://learn.languageticket.com/articles/building-phonemic-awareness-before-reading-books/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-phonemic-awareness-before-reading-books/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Train your child</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Train your child's ear to catch rhymes, syllables, and individual speech sounds through screen-free car, bath, and sidewalk games.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Picture Sequencing Stories for Early Readers: Frame-by-Frame Guide | LanguageTicket Learn</title>
+      <title>Building Picture Sequencing Stories for Early Readers: Frame-by-Frame Guide</title>
       <link>https://learn.languageticket.com/articles/building-picture-sequencing-stories-for-early-readers/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-picture-sequencing-stories-for-early-readers/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Design four- to six-panel picture stories that train prediction, time words, and oral retelling before early readers decode dense paragraphs.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Polite Emailing Skills for Older Teens Step by Step | LanguageTicket Learn</title>
+      <title>Building Polite Emailing Skills for Older Teens Step by Step</title>
       <link>https://learn.languageticket.com/articles/building-polite-emailing-skills-for-older-teens/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-polite-emailing-skills-for-older-teens/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Text-style fragments fall flat with teachers, coaches, and admissions offices. Give older teens simple templates for clear, respectful emails.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building a Positive Attitude Toward Your Heritage Language | LanguageTicket Learn</title>
+      <title>Building a Positive Attitude Toward Your Heritage Language</title>
       <link>https://learn.languageticket.com/articles/building-positive-attitude-toward-heritage-language/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-positive-attitude-toward-heritage-language/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Keep your home language joyful and respected alongside English so kids link family roots with pride, humor, and belonging.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Seasonal Back to School and New Year Campaigns Without Burnout | LanguageTicket Learn</title>
+      <title>Building Seasonal Back to School and New Year Campaigns Without Burnout</title>
       <link>https://learn.languageticket.com/articles/building-seasonal-back-to-school-and-new-year-campaigns/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-seasonal-back-to-school-and-new-year-campaigns/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Plan calm four-week content sprints around real Back to School and New Year reflection windows—zero fake countdowns or noisy holiday spam.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Survival Travel English From Zero A0 in One Focused Week | LanguageTicket Learn</title>
+      <title>Building Survival Travel English From Zero A0 in One Focused Week</title>
       <link>https://learn.languageticket.com/articles/building-survival-travel-english-from-zero-a0/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-survival-travel-english-from-zero-a0/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Step off the plane ready to handle airports, hotels, food, and directions using calm core frames instead of memorizing endless phrasebooks.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Building Teen Confidence for School English Oral Exams | LanguageTicket Learn</title>
+      <title>Building Teen Confidence for School English Oral Exams</title>
       <link>https://learn.languageticket.com/articles/building-teen-confidence-for-school-oral-exams/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/building-teen-confidence-for-school-oral-exams/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Help your teen stay calm under examiner questions using realistic mock rounds, blank-moment rescue phrases, and a practical four-week prep plan.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Bulk CSV Team Onboarding Without IT Headaches | LanguageTicket Learn</title>
+      <title>Bulk CSV Team Onboarding Without IT Headaches</title>
       <link>https://learn.languageticket.com/articles/bulk-csv-team-onboarding-without-it-headaches/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/bulk-csv-team-onboarding-without-it-headaches/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Import up to 200 team members cleanly from a simple spreadsheet with zero SSO wait, clean department tags, and safe credential handoff.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>C1 Precision Verbs: Replacing Generic Phrases for Sharper English | LanguageTicket Learn</title>
+      <title>C1 Precision Verbs: Replacing Generic Phrases for Sharper English</title>
       <link>https://learn.languageticket.com/articles/c1-precision-verbs-replacing-generic-phrases/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/c1-precision-verbs-replacing-generic-phrases/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Trade tired combinations like</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Trade tired combinations like 'make better' or 'deal with' for crisp C1 verbs that sharpen essays, briefings, and spontaneous arguments.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>C2 Idiomatic Tone, Register, and Rhetoric Shifts Across Audiences | LanguageTicket Learn</title>
+      <title>C2 Idiomatic Tone, Register, and Rhetoric Shifts Across Audiences</title>
       <link>https://learn.languageticket.com/articles/c2-idiomatic-tone-register-and-rhetoric-shifts/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/c2-idiomatic-tone-register-and-rhetoric-shifts/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Command effortless switches between executive brief, wry aside, and plain warmth—without clashing idioms or forced theatrical phrasing.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Calculating Cost of Miscommunication in Remote Teams Without Guesswork | LanguageTicket Learn</title>
+      <title>Calculating Cost of Miscommunication in Remote Teams Without Guesswork</title>
       <link>https://learn.languageticket.com/articles/calculating-cost-of-miscommunication-in-remote-teams/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/calculating-cost-of-miscommunication-in-remote-teams/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Build a grounded internal ledger capturing rework hours, delayed approvals, and client escalations caused by unclear cross-border English.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Calculating Real Hourly Earnings Including Prep and Admin Time | LanguageTicket Learn</title>
+      <title>Calculating Real Hourly Earnings Including Prep and Admin Time</title>
       <link>https://learn.languageticket.com/articles/calculating-real-hourly-earnings-including-prep-time/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/calculating-real-hourly-earnings-including-prep-time/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Move past headline lesson rates by counting prep, feedback notes, gaps, fees, and cancellations to discover your true effective hourly wage.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Calculating the True Annual Cost of Live Kids English Lessons | LanguageTicket Learn</title>
+      <title>Calculating the True Annual Cost of Live Kids English Lessons</title>
       <link>https://learn.languageticket.com/articles/calculating-true-annual-cost-of-live-kids-english/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/calculating-true-annual-cost-of-live-kids-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Build a clean 12-month cost worksheet comparing Private, Duo, Trio, and Quad rates—plus transport, books, and missed-class costs people forget.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Cambridge B2 First Use of English Transformation Patterns and Shortcuts | LanguageTicket Learn</title>
+      <title>Cambridge B2 First Use of English Transformation Patterns and Shortcuts</title>
       <link>https://learn.languageticket.com/articles/cambridge-b2-first-use-of-english-transformation/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cambridge-b2-first-use-of-english-transformation/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Crack Part 4 key word transformations by splitting every two-mark item into meaning shift, grammar hinge, and exact word-count checks.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Cambridge C1 Advanced Proposal Writing Structure That Wins Decision-Makers | LanguageTicket Learn</title>
+      <title>Cambridge C1 Advanced Proposal Writing Structure That Wins Decision-Makers</title>
       <link>https://learn.languageticket.com/articles/cambridge-c1-advanced-proposal-writing-structure/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cambridge-c1-advanced-proposal-writing-structure/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Distinguish persuasive proposals from past-focused reports using purposeful headings, practical recommendations, and calm executive register.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>CEFR Can-Do Statements: Practical Self-Check From A1 to C2 | LanguageTicket Learn</title>
+      <title>CEFR Can-Do Statements: Practical Self-Check From A1 to C2</title>
       <link>https://learn.languageticket.com/articles/cefr-can-do-statements/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cefr-can-do-statements/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop guessing your level from old test scores. Use task-based CEFR Can-Do checks from A1 to C2 to spot real strengths and build your next study block.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Celebrating Small Reading Wins Without Bribery or Stickers | LanguageTicket Learn</title>
+      <title>Celebrating Small Reading Wins Without Bribery or Stickers</title>
       <link>https://learn.languageticket.com/articles/celebrating-small-reading-wins-without-bribery/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/celebrating-small-reading-wins-without-bribery/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Trade candy charts and screen-time bargains for specific praise, visible progress rituals, and shared joy that keep young readers proud.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Celebrating Team Communication Wins Quarterly With Real Proof | LanguageTicket Learn</title>
+      <title>Celebrating Team Communication Wins Quarterly With Real Proof</title>
       <link>https://learn.languageticket.com/articles/celebrating-team-communication-wins-quarterly/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/celebrating-team-communication-wins-quarterly/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace forgettable attendance badges with a crisp 20-minute quarterly showcase honoring real workplace communication wins across every CEFR level.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Checking True Mastery vs. Memorized Scripted Replies in Live Class | LanguageTicket Learn</title>
+      <title>Checking True Mastery vs. Memorized Scripted Replies in Live Class</title>
       <link>https://learn.languageticket.com/articles/checking-true-mastery-vs-memorized-scripted-replies/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/checking-true-mastery-vs-memorized-scripted-replies/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spot rehearsed monologues quickly and use friendly pivot prompts to test flexible grammar, genuine comprehension, and spontaneous speaking control.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Checklist Before Buying Your First Ten Credit Pack | LanguageTicket Learn</title>
+      <title>Checklist Before Buying Your First Ten Credit Pack</title>
       <link>https://learn.languageticket.com/articles/checklist-before-buying-your-first-ten-credit-pack/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/checklist-before-buying-your-first-ten-credit-pack/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Verify CEFR placement, format fit, weekly rhythm, device audio, and exact EGP or USD totals before committing to ten live lessons.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Chinese Speaker Past Tense -ed Ending Pronunciation Guide | LanguageTicket Learn</title>
+      <title>Chinese Speaker Past Tense -ed Ending Pronunciation Guide</title>
       <link>https://learn.languageticket.com/articles/chinese-speaker-past-tense-ed-ending-pronunciation/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/chinese-speaker-past-tense-ed-ending-pronunciation/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Master the /t/, /d/, and /ɪd/ endings in spoken English without dropping final consonants or adding extra syllables to words like &amp;quot;worked&amp;quot; and &amp;quot;called.&amp;quot;</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Master the /t/, /d/, and /ɪd/ endings in spoken English without dropping final consonants or adding extra syllables to words like &quot;worked&quot; and &quot;called.&quot;</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Choosing Between Private and Quad Live Practice for Your Rhythm | LanguageTicket Learn</title>
+      <title>Choosing Between Private and Quad Live Practice for Your Rhythm</title>
       <link>https://learn.languageticket.com/articles/choosing-between-private-and-quad-practice-rhythm/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/choosing-between-private-and-quad-practice-rhythm/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Match 1-on-1 private, Duo, Trio, and Quad live classes to your energy, budget, and speaking goals using exact per-lesson rates and talk-time math.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Choosing Decodable Readers Over Hard Picture Books for Kids | LanguageTicket Learn</title>
+      <title>Choosing Decodable Readers Over Hard Picture Books for Kids</title>
       <link>https://learn.languageticket.com/articles/choosing-decodable-readers-over-hard-picture-books/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/choosing-decodable-readers-over-hard-picture-books/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>See when phonics-matched decodable readers beat hard picture books—and how to pair both at bedtime so early readers stop guessing words.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Choosing a Headset, Microphone, and Lighting on a Tight Budget | LanguageTicket Learn</title>
+      <title>Choosing a Headset, Microphone, and Lighting on a Tight Budget</title>
       <link>https://learn.languageticket.com/articles/choosing-headset-microphone-and-lighting-on-budget/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/choosing-headset-microphone-and-lighting-on-budget/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Build a clear, reliable online teaching desk without studio debt—prioritize clean audio, glare-free lighting, and smart upgrade order.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Choosing One Three or Five Weekly Lesson Cadence for Work Teams | LanguageTicket Learn</title>
+      <title>Choosing One Three or Five Weekly Lesson Cadence for Work Teams</title>
       <link>https://learn.languageticket.com/articles/choosing-one-three-or-five-weekly-lesson-cadence/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/choosing-one-three-or-five-weekly-lesson-cadence/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Match weekly lesson frequency to employee calendars, target deadlines, and budgets—comparing 1×, 3×, and 5× schedules with clear credit math.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Circumlocution Phrases for Talking Around Missing English Words | LanguageTicket Learn</title>
+      <title>Circumlocution Phrases for Talking Around Missing English Words</title>
       <link>https://learn.languageticket.com/articles/circumlocution-phrases-when-vocabulary-runs-dry/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/circumlocution-phrases-when-vocabulary-runs-dry/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Describe any object, concept, or workplace process cleanly in English when the exact noun or verb slips away mid-conversation.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Clearing Up the R vs. L Distinction for Crisp Speaking Clarity | LanguageTicket Learn</title>
+      <title>Clearing Up the R vs. L Distinction for Crisp Speaking Clarity</title>
       <link>https://learn.languageticket.com/articles/clearing-up-r-vs-l-distinction-for-speaking-clarity/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/clearing-up-r-vs-l-distinction-for-speaking-clarity/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Train the exact tongue-tip difference between lateral /l/ and bunched or retroflex /ɹ/ using tactile feedback, clusters, and pair drills.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Coaching Managers to Run Inclusive Global Meetings in English | LanguageTicket Learn</title>
+      <title>Coaching Managers to Run Inclusive Global Meetings in English</title>
       <link>https://learn.languageticket.com/articles/coaching-managers-to-run-inclusive-global-meetings/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/coaching-managers-to-run-inclusive-global-meetings/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Give team leads practical facilitation habits—turn-taking prompts, shared screens, and clear recaps—so quieter non-native voices shape decisions.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Managing Cognitive Load in Live Online English Lessons | LanguageTicket Learn</title>
+      <title>Managing Cognitive Load in Live Online English Lessons</title>
       <link>https://learn.languageticket.com/articles/cognitive-load-language-learning/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cognitive-load-language-learning/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop overloading working memory on video calls. Cut slide clutter, trim tangled instructions, and save student brainpower for genuine spoken English.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Cold Outreach LinkedIn Messages That Get Replies | LanguageTicket Learn</title>
+      <title>Cold Outreach LinkedIn Messages That Get Replies</title>
       <link>https://learn.languageticket.com/articles/cold-outreach-linkedin-messages-that-get-replies/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cold-outreach-linkedin-messages-that-get-replies/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace stiff, copy-pasted LinkedIn DMs with brief, human messages anchored in real context and easy, low-pressure asks.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Collaborating With Schools Using Organization Referrals | LanguageTicket Learn</title>
+      <title>Collaborating With Schools Using Organization Referrals</title>
       <link>https://learn.languageticket.com/articles/collaborating-with-schools-using-organization-referrals/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/collaborating-with-schools-using-organization-referrals/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Connect schools, tutoring centers, and HR teams through org signup links, pooled credits, COPPA guardrails, and honest discovery workflows.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Make vs Do vs Take vs Have: Essential Collocations Chart | LanguageTicket Learn</title>
+      <title>Make vs Do vs Take vs Have: Essential Collocations Chart</title>
       <link>https://learn.languageticket.com/articles/collocations-make-vs-do-vs-take-vs-have-chart/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/collocations-make-vs-do-vs-take-vs-have-chart/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Replace direct translations like &amp;quot;do a mistake&amp;quot; or &amp;quot;make a photo&amp;quot; with natural English verb partnerships grouped by clear meaning patterns.</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Replace direct translations like &quot;do a mistake&quot; or &quot;make a photo&quot; with natural English verb partnerships grouped by clear meaning patterns.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Color-Coding Grammar Patterns for Visual Learners Without Slide Clutter | LanguageTicket Learn</title>
+      <title>Color-Coding Grammar Patterns for Visual Learners Without Slide Clutter</title>
       <link>https://learn.languageticket.com/articles/color-coding-grammar-patterns-for-visual-learners/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/color-coding-grammar-patterns-for-visual-learners/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Apply a restrained, accessible color key across syntax slides so learners spot word order, auxiliaries, and agreement errors at a glance.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Communicative Language Teaching in Practice for Live Classes | LanguageTicket Learn</title>
+      <title>Communicative Language Teaching in Practice for Live Classes</title>
       <link>https://learn.languageticket.com/articles/communicative-language-teaching-english/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/communicative-language-teaching-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Move past scripted dialogues and aimless free talk. Build information gaps, real decisions, and crisp post-task accuracy inside live English classes.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Communicative Language Teaching: Practical Myths vs Classroom Facts | LanguageTicket Learn</title>
+      <title>Communicative Language Teaching: Practical Myths vs Classroom Facts</title>
       <link>https://learn.languageticket.com/articles/communicative-language-teaching-practical-myths-facts/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/communicative-language-teaching-practical-myths-facts/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Separate folklore from effective CLT practice so live speaking lessons build both fluent communication and usable grammar accuracy.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Comparatives and Superlatives Beyond Big, Small, and Good | LanguageTicket Learn</title>
+      <title>Comparatives and Superlatives Beyond Big, Small, and Good</title>
       <link>https://learn.languageticket.com/articles/comparatives-and-superlatives-beyond-big-and-good/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/comparatives-and-superlatives-beyond-big-and-good/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Upgrade flat B1 comparisons into sharp B2–C1 evaluations using modifiers, double comparatives, and exact adjectives for reviews and meetings.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Comparing Offline Kids Centers vs. Live Online Small Pods | LanguageTicket Learn</title>
+      <title>Comparing Offline Kids Centers vs. Live Online Small Pods</title>
       <link>https://learn.languageticket.com/articles/comparing-offline-kids-centers-vs-live-online-pods/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/comparing-offline-kids-centers-vs-live-online-pods/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Compare group size, speaking minutes, commute hours, and parent visibility between brick-and-mortar centers and 2-to-4-kid online pods.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Comparing Per-Seat Subscriptions vs. Shared Credit Pools for Teams | LanguageTicket Learn</title>
+      <title>Comparing Per-Seat Subscriptions vs. Shared Credit Pools for Teams</title>
       <link>https://learn.languageticket.com/articles/comparing-per-seat-subscriptions-vs-credit-pools/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/comparing-per-seat-subscriptions-vs-credit-pools/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Compare annual per-seat software licenses with pooled live lesson credits when workloads shift, staff rotate, and attendance varies by quarter.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Zero, First, Second, and Third Conditionals: One Story Guide | LanguageTicket Learn</title>
+      <title>Zero, First, Second, and Third Conditionals: One Story Guide</title>
       <link>https://learn.languageticket.com/articles/conditionals-zero-first-second-third-story-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/conditionals-zero-first-second-third-story-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Follow one missed flight across all four English conditionals so tense shifts, real vs. unreal choices, and regrets click into place.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Conducting Fair Thirty-Minute Live Placement Evaluations | LanguageTicket Learn</title>
+      <title>Conducting Fair Thirty-Minute Live Placement Evaluations</title>
       <link>https://learn.languageticket.com/articles/conducting-fair-thirty-minute-placement-evaluations/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/conducting-fair-thirty-minute-placement-evaluations/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Run calm, repeatable 30-minute 1-on-1 CEFR evaluations that ease test nerves, find a true floor and ceiling, and recommend the right track.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Confident Intonation for Asking Follow-Up Questions in English | LanguageTicket Learn</title>
+      <title>Confident Intonation for Asking Follow-Up Questions in English</title>
       <link>https://learn.languageticket.com/articles/confident-intonation-for-asking-follow-up-questions/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/confident-intonation-for-asking-follow-up-questions/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Match your pitch contour to genuine curiosity so follow-up questions keep conversations flowing smoothly in interviews, calls, and chats.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Although, Despite, and Whereas: Contrast Connectors Guide | LanguageTicket Learn</title>
+      <title>Although, Despite, and Whereas: Contrast Connectors Guide</title>
       <link>https://learn.languageticket.com/articles/connectors-although-despite-whereas-usage-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/connectors-although-despite-whereas-usage-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Connect opposing ideas cleanly in essays and presentations by mastering clause vs noun-phrase grammar, comma rhythm, and subtle contrast shifts.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Consolidating Multi Branch Budgets Under One Admin Cleanly | LanguageTicket Learn</title>
+      <title>Consolidating Multi Branch Budgets Under One Admin Cleanly</title>
       <link>https://learn.languageticket.com/articles/consolidating-multi-branch-budgets-under-one-admin/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/consolidating-multi-branch-budgets-under-one-admin/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace scattered branch cards and duplicate spreadsheets with one central LanguageTicket org workspace, tagged departments, and delegated local roles.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Continuing Teacher Development Without Expensive Graduate Degrees | LanguageTicket Learn</title>
+      <title>Continuing Teacher Development Without Expensive Graduate Degrees</title>
       <link>https://learn.languageticket.com/articles/continuing-development-without-expensive-degrees/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/continuing-development-without-expensive-degrees/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Build sharper diagnostic skills, classroom timing, and materials judgment through free micro-projects, structured reflection, and peer study.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Cooking Together: Simple Recipes for Imperative Verb Play | LanguageTicket Learn</title>
+      <title>Cooking Together: Simple Recipes for Imperative Verb Play</title>
       <link>https://learn.languageticket.com/articles/cooking-together-recipes-for-imperative-verb-play/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cooking-together-recipes-for-imperative-verb-play/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn weekend snacks into hands-on kitchen English where kids practice action verbs, sequencing, and measuring with zero worksheets.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Corrective Feedback Techniques That Build Spoken Confidence | LanguageTicket Learn</title>
+      <title>Corrective Feedback Techniques That Build Spoken Confidence</title>
       <link>https://learn.languageticket.com/articles/corrective-feedback-language-teaching/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/corrective-feedback-language-teaching/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop relying on polite recasts that vanish mid-sentence. Pick the right corrective tool and lock in a confident next attempt every single time.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Countable vs Uncountable Business Nouns: Clean Email Guide | LanguageTicket Learn</title>
+      <title>Countable vs Uncountable Business Nouns: Clean Email Guide</title>
       <link>https://learn.languageticket.com/articles/countable-vs-uncountable-business-nouns-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/countable-vs-uncountable-business-nouns-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Stop writing &amp;quot;informations&amp;quot; and &amp;quot;an advice&amp;quot; in work emails. Master countable traps, exact partitives, and quantifier swaps with real office rewrites.</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Stop writing &quot;informations&quot; and &quot;an advice&quot; in work emails. Master countable traps, exact partitives, and quantifier swaps with real office rewrites.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Crafting Realistic Workplace Email Revision Tasks | LanguageTicket Learn</title>
+      <title>Crafting Realistic Workplace Email Revision Tasks</title>
       <link>https://learn.languageticket.com/articles/crafting-realistic-workplace-email-revision-tasks/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/crafting-realistic-workplace-email-revision-tasks/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Skip stiff textbook memos. Design realistic email revision labs built around messy drafts, shifting tone, crisp asks, and real reader reactions.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Creating a Clear Family Media Agreement Template That Sticks | LanguageTicket Learn</title>
+      <title>Creating a Clear Family Media Agreement Template That Sticks</title>
       <link>https://learn.languageticket.com/articles/creating-a-clear-family-media-agreement-template/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/creating-a-clear-family-media-agreement-template/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Draft a short, two-way household screen agreement with real privacy clauses, downtime anchors, and a fair reset plan kids actually sign.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Creating an English Reading Nook on Any Household Budget | LanguageTicket Learn</title>
+      <title>Creating an English Reading Nook on Any Household Budget</title>
       <link>https://learn.languageticket.com/articles/creating-an-english-reading-nook-on-any-budget/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/creating-an-english-reading-nook-on-any-budget/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Build a cozy, distraction-free corner for English reading using items already at home, rotating bookshelves, and soft warm light.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Creating Low-Prep Phonics Blending Slide Routines You Can Reuse Every Week | LanguageTicket Learn</title>
+      <title>Creating Low-Prep Phonics Blending Slide Routines You Can Reuse Every Week</title>
       <link>https://learn.languageticket.com/articles/creating-low-prep-phonics-blending-slide-routines/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/creating-low-prep-phonics-blending-slide-routines/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Build one reusable deck template with tap-to-blend sound buttons, onset-rime swaps, and pace cues that slash prep time without dulling practice.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Creating Practical English Checklists Readers Actually Bookmark and Share | LanguageTicket Learn</title>
+      <title>Creating Practical English Checklists Readers Actually Bookmark and Share</title>
       <link>https://learn.languageticket.com/articles/creating-practical-checklists-readers-bookmark-share/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/creating-practical-checklists-readers-bookmark-share/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace bloated 50-item PDFs with scannable one-page checklists learners pin to their desk, share in group chats, and revisit before class.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Creating Scaffolded Writing Frames for IELTS Students | LanguageTicket Learn</title>
+      <title>Creating Scaffolded Writing Frames for IELTS Students</title>
       <link>https://learn.languageticket.com/articles/creating-scaffolded-writing-frames-for-ielts-students/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/creating-scaffolded-writing-frames-for-ielts-students/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Move exam candidates past blank-page panic with tiered sentence frames that gradually fade away as independent essay control builds.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Customer Support Empathy Scripts for High-Volume Global Queues | LanguageTicket Learn</title>
+      <title>Customer Support Empathy Scripts for High-Volume Global Queues</title>
       <link>https://learn.languageticket.com/articles/customer-support-empathy-scripts-for-global-queues/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/customer-support-empathy-scripts-for-global-queues/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Move support desks past robotic apologies with adaptable empathy scripts that stay warm, concise, and legally safe across international tickets.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Cutting Email Rework With Clear Plain English Team Norms | LanguageTicket Learn</title>
+      <title>Cutting Email Rework With Clear Plain English Team Norms</title>
       <link>https://learn.languageticket.com/articles/cutting-email-rework-with-clear-plain-english-norms/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cutting-email-rework-with-clear-plain-english-norms/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace vague idioms, buried deadlines, and multi-thread confusion with simple plain English email rules every global department can apply today.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>CVC Word Blending Activities That Kids Actually Enjoy | LanguageTicket Learn</title>
+      <title>CVC Word Blending Activities That Kids Actually Enjoy</title>
       <link>https://learn.languageticket.com/articles/cvc-words-blending-activities-kids-actually-enjoy/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/cvc-words-blending-activities-kids-actually-enjoy/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn three-letter sounding-out from choppy robot guesses into playful car ramps, finger taps, and smooth word slides your child asks to repeat.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Engaging Debate Topics for Tweens and Teens at Every Level | LanguageTicket Learn</title>
+      <title>Engaging Debate Topics for Tweens and Teens at Every Level</title>
       <link>https://learn.languageticket.com/articles/debate-topics-appropriate-for-tweens-and-teens/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/debate-topics-appropriate-for-tweens-and-teens/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spark lively, respectful English arguments without heavy politics. Browse age-right prompts, starter frames, and calm dinner-table rules.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Delayed Error Correction Board Work at Minute Fifty | LanguageTicket Learn</title>
+      <title>Delayed Error Correction Board Work at Minute Fifty</title>
       <link>https://learn.languageticket.com/articles/delayed-error-correction-board-work-at-minute-fifty/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/delayed-error-correction-board-work-at-minute-fifty/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn scribbled lesson notes into a high-impact ten-minute board review that anonymizes mistakes, highlights upgrades, and sends learners home sharper.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Designing Clean Visual Slides With Low Cognitive Load for Online Class | LanguageTicket Learn</title>
+      <title>Designing Clean Visual Slides With Low Cognitive Load for Online Class</title>
       <link>https://learn.languageticket.com/articles/designing-clean-visual-slides-with-low-cognitive-load/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/designing-clean-visual-slides-with-low-cognitive-load/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Cut screen clutter, shrink text walls, and organize lesson visuals so learners focus mental energy on speaking—even on compact phone displays.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Designing Fair Company-Wide CEFR Baseline Audits | LanguageTicket Learn</title>
+      <title>Designing Fair Company-Wide CEFR Baseline Audits</title>
       <link>https://learn.languageticket.com/articles/designing-fair-company-wide-cefr-baseline-audits/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/designing-fair-company-wide-cefr-baseline-audits/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Plan an anxiety-free, transparent baseline audit so employees see CEFR placement as career support rather than a punitive performance exam.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Designing Homework That Takes Fifteen Minutes Max | LanguageTicket Learn</title>
+      <title>Designing Homework That Takes Fifteen Minutes Max</title>
       <link>https://learn.languageticket.com/articles/designing-homework-that-takes-fifteen-minutes-max/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/designing-homework-that-takes-fifteen-minutes-max/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Boost completion between live sessions with tight, mobile-ready fifteen-minute assignments that turn reading into recall and voice practice.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Designing High-Talk-Time Online Speaking Practice | LanguageTicket Learn</title>
+      <title>Designing High-Talk-Time Online Speaking Practice</title>
       <link>https://learn.languageticket.com/articles/designing-online-speaking-practice/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/designing-online-speaking-practice/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop lecturing away half your video class. Structure 60-minute online lessons that hand maximum real speaking minutes back to every learner.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Designing Self-Check Rubrics Learners Actually Understand and Use | LanguageTicket Learn</title>
+      <title>Designing Self-Check Rubrics Learners Actually Understand and Use</title>
       <link>https://learn.languageticket.com/articles/designing-self-check-rubrics-learners-understand/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/designing-self-check-rubrics-learners-understand/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Translate dense examiner jargon into plain-language &amp;quot;I can&amp;quot; checklists students score in two minutes before submitting speaking or writing work.</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Translate dense examiner jargon into plain-language &quot;I can&quot; checklists students score in two minutes before submitting speaking or writing work.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Diagnosing Fossilized Grammar Errors in B2 Adult Learners | LanguageTicket Learn</title>
+      <title>Diagnosing Fossilized Grammar Errors in B2 Adult Learners</title>
       <link>https://learn.languageticket.com/articles/diagnosing-fossilized-grammar-errors-in-b2-adults/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/diagnosing-fossilized-grammar-errors-in-b2-adults/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Distinguish stubborn fossilized habits from tired slips, trace why they survived years of English, and prioritize high-impact fixes.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Difference Between Affiliate Portal and Peer Referrals Explained | LanguageTicket Learn</title>
+      <title>Difference Between Affiliate Portal and Peer Referrals Explained</title>
       <link>https://learn.languageticket.com/articles/difference-between-affiliate-portal-and-peer-referrals/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/difference-between-affiliate-portal-and-peer-referrals/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Compare Partner Hub cash commissions and 15% voucher discounts against 1:1 peer referral credits so you choose the right LanguageTicket track.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Differentiation in Small-Group Duo, Trio, and Quad Classes | LanguageTicket Learn</title>
+      <title>Differentiation in Small-Group Duo, Trio, and Quad Classes</title>
       <link>https://learn.languageticket.com/articles/differentiation-english-classroom/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/differentiation-english-classroom/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Keep matched pods thriving when confidence and speed vary. Vary support, stretch, and speaking roles without writing separate lessons or lowering goals.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Digital Flashcard Decks That Actually Reinforce Your Curriculum | LanguageTicket Learn</title>
+      <title>Digital Flashcard Decks That Actually Reinforce Your Curriculum</title>
       <link>https://learn.languageticket.com/articles/digital-flashcard-decks-that-complement-curriculum/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/digital-flashcard-decks-that-complement-curriculum/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop assigning bloated 500-word downloads—build tight, unit-linked flashcard decks rooted in your learners’ real classroom phrases and slips.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Digital Privacy Checklist for Child Student Profiles You Can Run Today | LanguageTicket Learn</title>
+      <title>Digital Privacy Checklist for Child Student Profiles You Can Run Today</title>
       <link>https://learn.languageticket.com/articles/digital-privacy-checklist-for-child-student-profiles/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/digital-privacy-checklist-for-child-student-profiles/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Lock down usernames, avatars, passwords, emails, and marketing defaults in ten minutes using this field-by-field family safety audit.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Hands-On Home Practice for Digraphs sh, ch, th, and wh | LanguageTicket Learn</title>
+      <title>Hands-On Home Practice for Digraphs sh, ch, th, and wh</title>
       <link>https://learn.languageticket.com/articles/digraphs-sh-ch-th-wh-hands-on-home-practice/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/digraphs-sh-ch-th-wh-hands-on-home-practice/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Show young readers how two letters team up for one brand-new sound with throat-buzz checks, sorting bowls, and playful sh, ch, th, and wh games.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Documenting Teaching Hours for Professional Portfolios and Audits | LanguageTicket Learn</title>
+      <title>Documenting Teaching Hours for Professional Portfolios and Audits</title>
       <link>https://learn.languageticket.com/articles/documenting-teaching-hours-for-professional-portfolios/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/documenting-teaching-hours-for-professional-portfolios/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn everyday live lessons into a verifiable, role-ready teaching log that supports school applications, rate reviews, and certification renewals.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Dogme Unplugged Teaching Principles Used Lightly in Live Class | LanguageTicket Learn</title>
+      <title>Dogme Unplugged Teaching Principles Used Lightly in Live Class</title>
       <link>https://learn.languageticket.com/articles/dogme-unplugged-teaching-principles-used-lightly/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/dogme-unplugged-teaching-principles-used-lightly/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Borrow conversation-driven, materials-light Dogme habits without abandoning structure when students expect visible lesson progress.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Drawing Out Quiet Adult Learners Without Embarrassing Them | LanguageTicket Learn</title>
+      <title>Drawing Out Quiet Adult Learners Without Embarrassing Them</title>
       <link>https://learn.languageticket.com/articles/drawing-out-quiet-adult-learners-without-embarrassing/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/drawing-out-quiet-adult-learners-without-embarrassing/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Help reserved or accuracy-anxious adults contribute willingly online through think time, low-stakes channels, and predictable invitation cues.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Duolingo English Test Photo Description Practice: Words That Add Depth | LanguageTicket Learn</title>
+      <title>Duolingo English Test Photo Description Practice: Words That Add Depth</title>
       <link>https://learn.languageticket.com/articles/duolingo-english-test-photo-description-practice/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/duolingo-english-test-photo-description-practice/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>Move past flat</description>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Move past flat 'there is a man' sentences by layering foreground action, spatial clues, and grounded speculation under strict DET timers.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>How to use educational videos without turning learners into spectators | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/educational-videos-language-learning/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/educational-videos-language-learning/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>A good video can model language and focus attention. Learning still needs a task before, during or after viewing.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Eight Week IELTS Mock Test Error Log System That Breaks Score Plateaus | LanguageTicket Learn</title>
+      <title>Eight Week IELTS Mock Test Error Log System That Breaks Score Plateaus</title>
       <link>https://learn.languageticket.com/articles/eight-week-ielts-mock-test-error-log-system/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/eight-week-ielts-mock-test-error-log-system/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop repeating full practice tests blindly by tracking recurring mistake patterns, testing weekly fixes, and measuring genuine band movement.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Email Newsletter Series for Introducing Live Speaking Practice Naturally | LanguageTicket Learn</title>
+      <title>Email Newsletter Series for Introducing Live Speaking Practice Naturally</title>
       <link>https://learn.languageticket.com/articles/email-newsletter-series-introducing-live-speaking/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/email-newsletter-series-introducing-live-speaking/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Map a respectful five-email welcome sequence that solves one real speaking problem per send before inviting subscribers to a free level check.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Ending Every Class With Clear Measurable Takeaway | LanguageTicket Learn</title>
+      <title>Ending Every Class With Clear Measurable Takeaway</title>
       <link>https://learn.languageticket.com/articles/ending-every-class-with-clear-measurable-takeaway/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/ending-every-class-with-clear-measurable-takeaway/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace rushed goodbyes with a sharp four-minute closing routine that proves real progress, locks in one action step, and earns repeat bookings.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Online English Courses for Giza, Mohandessin &amp; Dokki Learners | LanguageTicket Learn</title>
+      <title>Online English Courses for Giza, Mohandessin &amp; Dokki Learners</title>
       <link>https://learn.languageticket.com/articles/english-courses-giza-mohandessin-dokki-online-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/english-courses-giza-mohandessin-dokki-online-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Practical guidance for replacing crowded classrooms and bridge commutes around Dokki, Mohandessin, Agouza, and Giza with focused 60-minute live coaching.</description>
       <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>English Phrases for Customer De-Escalation Calls Under Pressure | LanguageTicket Learn</title>
+      <title>English Phrases for Customer De-Escalation Calls Under Pressure</title>
       <link>https://learn.languageticket.com/articles/english-phrases-for-customer-de-escalation-calls/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/english-phrases-for-customer-de-escalation-calls/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Calm frustrated callers with steady pacing, specific ownership phrases, boundary language, and a full worked billing-dispute dialogue.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>English Rollout Plan for Healthcare Clinic Networks | LanguageTicket Learn</title>
+      <title>English Rollout Plan for Healthcare Clinic Networks</title>
       <link>https://learn.languageticket.com/articles/english-rollout-plan-for-healthcare-clinic-networks/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/english-rollout-plan-for-healthcare-clinic-networks/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Sequence front-desk, nursing triage, and billing English across multi-site clinics with clear CEFR gates and zero disruption to patient flow.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>English TH Sounds: Voiced vs. Voiceless Mouth Mechanics and Drills | LanguageTicket Learn</title>
+      <title>English TH Sounds: Voiced vs. Voiceless Mouth Mechanics and Drills</title>
       <link>https://learn.languageticket.com/articles/english-th-sounds-voiced-vs-voiceless-practice/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/english-th-sounds-voiced-vs-voiceless-practice/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Separate crisp /θ/ in think from buzzing /ð/ in this using fingertip tests, minimal-pair contrasts, and everyday phrasing exercises.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>How to Turn Speaking Errors Into Lasting Fluency Gains | LanguageTicket Learn</title>
+      <title>How to Turn Speaking Errors Into Lasting Fluency Gains</title>
       <link>https://learn.languageticket.com/articles/errors-feedback-language-learning/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/errors-feedback-language-learning/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop replaying slips in your head after calls. Sort mistakes by priority, log clean rewrites, and speak repaired patterns cold inside 48 hours.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Evaluating EdTech Tools That Actually Improve Speaking Time | LanguageTicket Learn</title>
+      <title>Evaluating EdTech Tools That Actually Improve Speaking Time</title>
       <link>https://learn.languageticket.com/articles/evaluating-edtech-tools-that-actually-aid-speaking/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/evaluating-edtech-tools-that-actually-aid-speaking/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Cut through shiny dashboards and gamified gimmicks using a six-question teacher rubric that separates real speaking accelerators from time sinks.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Evaluating IELTS Writing Task Achievement Without Inflating Scores | LanguageTicket Learn</title>
+      <title>Evaluating IELTS Writing Task Achievement Without Inflating Scores</title>
       <link>https://learn.languageticket.com/articles/evaluating-ielts-writing-task-achievement-accurately/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/evaluating-ielts-writing-task-achievement-accurately/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Score Task 1 overviews and Task 2 prompt coverage accurately by separating content fulfillment from slick vocabulary and grammar.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Evaluating Small Group Size: 4 vs. 12 Learners in Live Class | LanguageTicket Learn</title>
+      <title>Evaluating Small Group Size: 4 vs. 12 Learners in Live Class</title>
       <link>https://learn.languageticket.com/articles/evaluating-small-group-size-four-vs-twelve-learners/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/evaluating-small-group-size-four-vs-twelve-learners/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Test how active speaking minutes collapse in a 12-person room versus a 4-seat pod—plus peer energy, feedback precision, and true cost.</description>
       <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Private vs. Duo English Classes: Choosing Right for Your Teen | LanguageTicket Learn</title>
+      <title>Private vs. Duo English Classes: Choosing Right for Your Teen</title>
       <link>https://learn.languageticket.com/articles/evaluating-whether-teens-need-private-or-duo-class/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/evaluating-whether-teens-need-private-or-duo-class/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Compare talk time, peer energy, shyness, and cost per 60-minute lesson so you match your teen with the live format where they actually speak.</description>
       <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Exam Day Anxiety Breathing and Pacing Checklist for High-Stakes Tests | LanguageTicket Learn</title>
+      <title>Exam Day Anxiety Breathing and Pacing Checklist for High-Stakes Tests</title>
       <link>https://learn.languageticket.com/articles/exam-day-anxiety-breathing-and-pacing-checklist/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/exam-day-anxiety-breathing-and-pacing-checklist/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Calm racing thoughts before your speaking mic opens and keep clock discipline intact across reading, listening, and timed essays.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Executive Presentation Polish for High-Stakes Board Updates | LanguageTicket Learn</title>
+      <title>Executive Presentation Polish for High-Stakes Board Updates</title>
       <link>https://learn.languageticket.com/articles/executive-presentation-polish-for-board-updates/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/executive-presentation-polish-for-board-updates/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Sharpen boardroom delivery for international directors with bottom-line-first slides, calm pacing, and crisp answers for tough financial Q&amp;A.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Executive Summary Template for Post-Audit CEFR Findings and Budgets | LanguageTicket Learn</title>
+      <title>Executive Summary Template for Post-Audit CEFR Findings and Budgets</title>
       <link>https://learn.languageticket.com/articles/executive-summary-template-for-post-audit-findings/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/executive-summary-template-for-post-audit-findings/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Turn raw language placement spreadsheets into a concise board-ready brief linking CEFR readiness tiers to seat counts, timelines, and budget choices.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Explaining Career Gaps Calmly in English Interviews | LanguageTicket Learn</title>
+      <title>Explaining Career Gaps Calmly in English Interviews</title>
       <link>https://learn.languageticket.com/articles/explaining-career-gaps-calmly-in-english-interviews/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/explaining-career-gaps-calmly-in-english-interviews/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Address employment breaks clearly and without apology in English interviews, bridging straight back to readiness and role impact.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Explaining Delays and Bad News Diplomatically in English | LanguageTicket Learn</title>
+      <title>Explaining Delays and Bad News Diplomatically in English</title>
       <link>https://learn.languageticket.com/articles/explaining-delays-and-bad-news-diplomatically-in-english/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/explaining-delays-and-bad-news-diplomatically-in-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Deliver schedule slips, errors, and tough updates calmly in English using clear structure, ownership language, and realistic workplace scripts.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Explaining Legal and Compliance Terms Simply Without Losing Accuracy | LanguageTicket Learn</title>
+      <title>Explaining Legal and Compliance Terms Simply Without Losing Accuracy</title>
       <link>https://learn.languageticket.com/articles/explaining-legal-and-compliance-terms-simply/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/explaining-legal-and-compliance-terms-simply/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Translate indemnity, liability caps, NDAs, and data retention clauses into clear spoken English for non-lawyer clients and teams.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Explicit vs. Implicit English Teaching: Choosing the Right Mix | LanguageTicket Learn</title>
+      <title>Explicit vs. Implicit English Teaching: Choosing the Right Mix</title>
       <link>https://learn.languageticket.com/articles/explicit-implicit-language-teaching/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/explicit-implicit-language-teaching/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stop picking sides between dry rule lectures and vague immersion. Match explicit clarity and implicit exposure to your learners, band, and goals.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>FAQ Answers Partners Keep Handy When New Leads Ask Questions | LanguageTicket Learn</title>
+      <title>FAQ Answers Partners Keep Handy When New Leads Ask Questions</title>
       <link>https://learn.languageticket.com/articles/faq-answers-partners-keep-handy-for-new-leads/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/faq-answers-partners-keep-handy-for-new-leads/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Save crisp, honest reply drafts for pricing, placement checks, payment options, vouchers, and scheduling questions from prospective learners.</description>
       <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Feedback in online language learning: design the next attempt | LanguageTicket Learn</title>
-      <link>https://learn.languageticket.com/articles/feedback-in-online-language-learning/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/articles/feedback-in-online-language-learning/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
-      <description>The most useful feedback is connected to a task learners can still revisit, repair or extend.</description>
-      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
-      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
-      <title>Feedback Sandwich Alternatives That Actually Build Learner Growth | LanguageTicket Learn</title>
+      <title>Feedback Sandwich Alternatives That Actually Build Learner Growth</title>
       <link>https://learn.languageticket.com/articles/feedback-sandwich-alternatives-that-build-growth/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/feedback-sandwich-alternatives-that-build-growth/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Replace predictable praise-critique-praise scripts with clear coaching frameworks paired with immediate spoken redos.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Giving Live Feedback That Keeps Speaking Flowing Smoothly | LanguageTicket Learn</title>
+      <title>Giving Live Feedback That Keeps Speaking Flowing Smoothly</title>
       <link>https://learn.languageticket.com/articles/feedback-that-keeps-speaking-moving/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/feedback-that-keeps-speaking-moving/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Protect fragile speaking momentum on video calls. Signal fluency vs. accuracy phases, use quiet chat nudges, and run crisp post-turn coaching passes.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Financial Services Compliance and Audit English | LanguageTicket Learn</title>
+      <title>Financial Services Compliance and Audit English</title>
       <link>https://learn.languageticket.com/articles/financial-services-compliance-and-audit-english/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/financial-services-compliance-and-audit-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Sharpen audit findings, KYC escalation notes, and risk-committee briefings so nuanced English never blurs regulatory accountability.</description>
       <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>First 30 Days Onboarding Checklist for New Online Educators | LanguageTicket Learn</title>
+      <title>First 30 Days Onboarding Checklist for New Online Educators</title>
       <link>https://learn.languageticket.com/articles/first-thirty-days-onboarding-checklist-new-educators/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/first-thirty-days-onboarding-checklist-new-educators/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Follow a calm week-by-week roadmap covering setup, demo polish, rolling lesson previews, early feedback logs, and support channels.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Fixing Silent Letters in Everyday English Words Without Memorizing Chaos | LanguageTicket Learn</title>
+      <title>Fixing Silent Letters in Everyday English Words Without Memorizing Chaos</title>
       <link>https://learn.languageticket.com/articles/fixing-silent-letters-in-everyday-english-words/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/fixing-silent-letters-in-everyday-english-words/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Decode why silent k, w, b, g, l, and t appear in daily English vocabulary, sort them into repeatable patterns, and retire common misreadings.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Focus on Form During Meaningful Spoken English Tasks | LanguageTicket Learn</title>
+      <title>Focus on Form During Meaningful Spoken English Tasks</title>
       <link>https://learn.languageticket.com/articles/focus-on-form-language-teaching/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/focus-on-form-language-teaching/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Spot the exact moment a spoken task earns a brief grammar pause. Clarify real student phrasing cleanly, then return straight to meaningful use.</description>
       <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
-      <title>Following Up After Job Interviews With Substance | LanguageTicket Learn</title>
+      <title>Following Up After Job Interviews With Substance</title>
       <link>https://learn.languageticket.com/articles/following-up-after-job-interviews-with-substance/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/articles/following-up-after-job-interviews-with-substance/</guid>
-      <pubDate>Wed, 23 Dec 2026 12:11:31 GMT</pubDate>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
       <description>Stand out after English job interviews with timely, thoughtful follow-up notes that add fresh insight instead of empty thank-you lines.</description>
+      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>Formal vs Friendly Business Email Sign-Offs: Choosing the Right Close</title>
+      <link>https://learn.languageticket.com/articles/formal-vs-friendly-business-email-sign-offs-guide/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/formal-vs-friendly-business-email-sign-offs-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Match your email closing to hierarchy, regional norms, and thread stage so you sound poised rather than stiff or overly casual.</description>
+      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>Formative Assessment Checks Every Ten Minutes in Live Classes</title>
+      <link>https://learn.languageticket.com/articles/formative-assessment-checks-every-ten-minutes-live/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/formative-assessment-checks-every-ten-minutes-live/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Use fast, low-stress checks for understanding throughout a 60-minute session so gaps show up early instead of at minute fifty-five.</description>
+      <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>English Pronunciation Fixes for French Speakers: High-Impact Habits</title>
+      <link>https://learn.languageticket.com/articles/french-speaker-english-pronunciation-fixes-guide/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/french-speaker-english-pronunciation-fixes-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Target the exact transfer habits Francophone learners face in English—dropped /h/, /θ/ and /ð/, word stress, tense vs. lax vowels, and final endings.</description>
+      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>Full Checklist for Choosing Your First Live English Platform</title>
+      <link>https://learn.languageticket.com/articles/full-checklist-choosing-first-live-english-platform/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/full-checklist-choosing-first-live-english-platform/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Vet your first live English platform with a 12-point rubric covering real speaking minutes, placement honesty, credit expiry, pricing, and support.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>Fun Action Verb Songs for Active Young English Learners</title>
+      <link>https://learn.languageticket.com/articles/fun-action-verbs-songs-for-active-young-learners/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/fun-action-verbs-songs-for-active-young-learners/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Channel restless energy into lasting English verbs with three original chant patterns, freeze-dance twists, and zero-prep living room games.</description>
+      <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>German Speaker Soft TH and Terminal Consonant Voicing Guide</title>
+      <link>https://learn.languageticket.com/articles/german-speaker-soft-th-and-terminal-consonant-guide/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/german-speaker-soft-th-and-terminal-consonant-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Stop turning &quot;bed&quot; into &quot;bet&quot; and &quot;with&quot; into &quot;wis&quot; by mastering terminal voicing, vowel-length cues, and gentle interdental TH placement.</description>
+      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>Gerunds vs. Infinitives: High-Frequency Verbs and Meaning Shifts</title>
+      <link>https://learn.languageticket.com/articles/gerunds-vs-infinitives-high-frequency-verbs-list/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/articles/gerunds-vs-infinitives-high-frequency-verbs-list/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Stop memorizing random lists. Group high-frequency verbs into '-ing' vs. 'to + verb' patterns and catch the five verbs that change meaning.</description>
       <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
