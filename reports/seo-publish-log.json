@@ -242,6 +242,54 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-24",
+      "file": "006-ar-online-english-new-cairo-maadi-nasr-city.json",
+      "slug": "ar-online-english-new-cairo-maadi-nasr-city",
+      "lang": "ar",
+      "persona": "compare",
+      "track": "egypt-mena",
+      "title": "دليلك لاختيار كورس إنجليزي أونلاين في التجمع والمعادي ومدينة نصر",
+      "metaDescription": "قارن خيارات تعلم الإنجليزية أونلاين لسكان التجمع الخامس والمعادي ومدينة نصر: مواعيد مرنة تتجاوز زحام الدائري والتسعين، وحصص حية منظمة لمدة 60 دقيقة.",
+      "socialBlurb": "هل تسكن في القاهرة الجديدة أو المعادي أو مدينة نصر وتؤجل تطوير إنجليزيتك بسبب زحمة الدائري والتسعين؟ تعرّف على كيف تختار حصة مباشرة تناسب وقت عائلتك وعملك بمرونة كاملة.",
+      "url": "https://learn.languageticket.com/ar/articles/ar-online-english-new-cairo-maadi-nasr-city/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://learn.languageticket.com/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://learn.languageticket.com/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://learn.languageticket.com/ar/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://learn.languageticket.com/ar/rss.xml",
+            "status": 204
+          }
+        ]
+      }
     }
   ],
   "failures": []
