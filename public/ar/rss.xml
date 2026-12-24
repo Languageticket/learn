@@ -1,251 +1,319 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>مركز تعلّم LanguageTicket</title>
     <link>https://learn.languageticket.com/ar/</link>
     <description>اختر دورك وأجب عن 3 أسئلة سريعة لنرتّب لك خطة القراءة الأنسب—سواء كنت طالباً، ولي أمر، معلماً، مسؤول تدريب، أو شريكاً.</description>
     <language>ar</language>
-    <lastBuildDate>Wed, 23 Dec 2026 11:58:28 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:57:32 GMT</lastBuildDate>
     <atom:link href="https://learn.languageticket.com/ar/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
     <item>
+      <title>كورسات إنجليزي أونلاين للمهندسين والدقي والجيزة بدون زحمة المواصلات</title>
+      <link>https://learn.languageticket.com/ar/articles/ar-english-courses-giza-mohandessin-dokki/</link>
+      <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/ar-english-courses-giza-mohandessin-dokki/</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <description>كيف تحوّل وقت المواصلات الضائع حول جامعة الدول والتحرير والمحور إلى ممارسة تحدث فعلية في حصص مباشرة لمدة 60 دقيقة مع معلمين مؤهلين ودفع محلي ميسّر.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
       <title>AmazingTalker مقابل LanguageTicket (2026): التوفيق الآلي مع المعلمين أم جودة أكاديمية موحّدة؟</title>
       <link>https://learn.languageticket.com/ar/articles/amazingtalker-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/amazingtalker-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين تسعير المعلمين المفتوح والمطابقة الذكية في AmazingTalker وبين المنهج المنظم والأسعار الثابتة لحصص الـ 60 دقيقة في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Berlitz مقابل LanguageTicket (2026): الانغماس التقليدي العريق أم التدريب الرقمي الحي المرن؟</title>
       <link>https://learn.languageticket.com/ar/articles/berlitz-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/berlitz-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>نقدّر منهج الانغماس المباشر العريق لدى Berlitz، ونقارن بينه وبين التسعير المرن والسهولة الرقمية ومناهج CEFR الحديثة في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>أفضل كورسات الإنجليزية أونلاين في مصر (القاهرة والإسكندرية والجيزة) والشرق الأوسط في 2026</title>
       <link>https://learn.languageticket.com/ar/articles/best-online-english-courses-in-egypt-cairo-alexandria-2026/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/best-online-english-courses-in-egypt-cairo-alexandria-2026/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>ودّع الزحام المروري والقاعات المكدّسة ورسوم فرق العملة المرتفعة — تعرّف كيف يحصل المتعلمون في مصر والخليج على تدريب حي معتمد لمدة 60 دقيقة ابتداءً من 200 EGP.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>مقارنة أفضل 12 منصة لتعلم الإنجليزية عبر الإنترنت (2026): دليل صريح حسب الهدف والميزانية</title>
       <link>https://learn.languageticket.com/ar/articles/best-online-english-learning-platforms-compared-2026/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/best-online-english-learning-platforms-compared-2026/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كيف تُقارَن LanguageTicket بإنصاف مع Preply وCambly وitalki وDuolingo وEF English Live وBerlitz وBritish Council وEngoo وLingoda وAmazingTalker وOpen English وVerbling.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>British Council عبر الإنترنت مقابل LanguageTicket (2026): مؤسسة امتحانات أم مرونة وتخصيص شخصي؟</title>
       <link>https://learn.languageticket.com/ar/articles/british-council-online-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/british-council-online-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين الشراكة المؤسسية لـ British Council في اختبار IELTS وحضورها التاريخي، وبين مرونة التخصيص الفردي في حصص الـ 60 دقيقة والدفع المحلي بالجنيه في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Cambly مقابل LanguageTicket (2026): دردشة عفوية فورية أم طلاقة تدريجية في 60 دقيقة؟</title>
       <link>https://learn.languageticket.com/ar/articles/cambly-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/cambly-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>مقارنة منصفة جنبًا إلى جنب بين Cambly وLanguageTicket تغطي المحادثة الفورية العفوية مقابل التقدم المنهجي في CEFR لمدة 60 دقيقة وباقات EGP/USD الشفافة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Duolingo مقابل LanguageTicket (2026): السلاسل اليومية أم التدريب البشري الحقيقي على المحادثة؟</title>
       <link>https://learn.languageticket.com/ar/articles/duolingo-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/duolingo-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>لماذا يحب الملايين Duolingo لتمارين المفردات اليومية لمدة 10 دقائق — وكيف يفتح التدريب البشري الحي لمدة 60 دقيقة في LanguageTicket أبواب المحادثة الحقيقية والطلاقة المهنية.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>EF English Live مقابل LanguageTicket (2026): ضخامة المدارس المؤسسية أم الدفع المرن الشفاف؟</title>
       <link>https://learn.languageticket.com/ar/articles/ef-english-live-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/ef-english-live-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين إرث المدارس الكبرى في EF English Live وبين مجموعات الـ 60 دقيقة المرنة في LanguageTicket دون التزام سنوي ومع تسعير مناسب لمصر والشرق الأوسط بعملة EGP.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Engoo مقابل LanguageTicket (2026): تدريب أخبار يومية في 25 دقيقة أم عمق CEFR في 60 دقيقة؟</title>
       <link>https://learn.languageticket.com/ar/articles/engoo-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/engoo-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>اكتشف كيف تُقارَن محادثات الأخبار اليومية السريعة في Engoo بدروس الـ 60 دقيقة الشاملة في LanguageTicket مع حلقة الواجبات وتحكم العائلات والشركات.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>كيف تعمل LanguageTicket: فحص CEFR المجاني، وحصص Google Meet الحية، والمناهج المتكاملة</title>
       <link>https://learn.languageticket.com/ar/articles/how-cefr-placement-and-structured-materials-work/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/how-cefr-placement-and-structured-materials-work/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>شرح عملي بسيط خطوة بخطوة بدءًا من إجراء اختبار CEFR التشخيصي المجاني وصولًا إلى التقدم السلس من A0 إلى C2 عبر واجبات تفاعلية.</description>
+      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>كيف تنتقل إلى LanguageTicket من الأسواق المفتوحة أو التطبيقات أو المعاهد التقليدية (2026)</title>
       <link>https://learn.languageticket.com/ar/articles/how-to-switch-to-languageticket-migration-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/how-to-switch-to-languageticket-migration-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>خطة انتقال عملية من 3 خطوات للطلاب وأولياء الأمور وفرق الموارد البشرية والمعلمين القادمين من Preply أو Cambly أو Duolingo أو Berlitz أو British Council أو المراكز المحلية.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>italki مقابل LanguageTicket (2026): مجتمع اللغات العالمي أم منصة الإنجليزية المتكاملة؟</title>
       <link>https://learn.languageticket.com/ar/articles/italki-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/italki-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>افهم كيف يُقارَن اتساع مجتمع المعلمين في italki بصفّ اللغة الإنجليزية الموحد والواجبات المنظمة والأسعار المناسبة محليًا وعالميًا في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>هل تناسبك منصة LanguageTicket؟ 14 اعتراضًا شائعًا وردودًا صريحة وموثّقة (2026)</title>
       <link>https://learn.languageticket.com/ar/articles/languageticket-objections-rebuttals-honest-answers/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/languageticket-objections-rebuttals-honest-answers/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كل سبب قد يجعل أحدهم يتردد قبل الانضمام إلى LanguageTicket — السعر مقابل الجودة، المتحدثون الأصليون أم المعلمون المعتمدون، مصر أم العالمية، Google Meet، حجم المجموعات، صلاحية الأرصدة، وبدائل الذكاء الاصطناعي — مع إجابات صريحة وشفافة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>LanguageTicket مقابل أكاديميات إنجليزية الأطفال وتدريب الشركات التقليدي (2026)</title>
       <link>https://learn.languageticket.com/ar/articles/languageticket-vs-corporate-training-and-kids-centers/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/languageticket-vs-corporate-training-and-kids-centers/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كيف تستبدل LanguageTicket معلمي الأطفال المتفرقين وموردي الإنجليزية المكلفين للشركات بمحفظة عائلية واحدة متوافقة مع COPPA ومحافظ مقاعد مؤسسية عبر CSV مع فواتير QR بالعربية والإنجليزية.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>LanguageTicket مقابل المعلمين المستقلين في الأسواق المفتوحة (2026): منهج موحّد أم حظ عشوائي؟</title>
       <link>https://learn.languageticket.com/ar/articles/languageticket-vs-private-tutors-and-marketplaces/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/languageticket-vs-private-tutors-and-marketplaces/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين توظيف معلمين مستقلين من الأسواق المفتوحة ($15–$40 للساعة مع ملفات شخصية متفرقة وأرصدة محبوسة لمعلم واحد) وبين منصة CEFR المنظمة لمدة 60 دقيقة في LanguageTicket ابتداءً من $4–$7 USD للساعة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>LanguageTicket مقابل الدورات المصوّرة المسجلة وقنوات YouTube (2026)</title>
       <link>https://learn.languageticket.com/ar/articles/languageticket-vs-recorded-video-courses-and-youtube/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/languageticket-vs-recorded-video-courses-and-youtube/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>تعلّمك المحاضرات المصوّرة قواعد اللغة بشكل سلبي — ومع ذلك يتردد المتعلم حين يُطرح عليه سؤال مفاجئ في محادثة حية. اكتشف كيف يعالج التدريب الحي لمدة 60 دقيقة مشكلة المشاهدة السلبية.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>LanguageTicket مقابل تطبيقات التعلم الذاتي وبرامج الدردشة الذكية (2026): لماذا لا تصنع السلاسل اليومية طلاقة شفوية؟</title>
       <link>https://learn.languageticket.com/ar/articles/languageticket-vs-self-study-language-apps/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/languageticket-vs-self-study-language-apps/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>لا تُضاهى التطبيقات في بناء عادة مفردات لمدة 10 دقائق — وتقدم LanguageTicket أيضًا 312 بطاقة بصرية وحزم Anki مجانًا. تعرّف كيف يحوّل التدريب البشري الحي لمدة 60 دقيقة تلك المعرفة إلى تحدث واثق.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>LanguageTicket مقابل المعاهد التقليدية والصفوف الجماعية الكبيرة (2026)</title>
       <link>https://learn.languageticket.com/ar/articles/languageticket-vs-traditional-institutes-and-group-classes/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/languageticket-vs-traditional-institutes-and-group-classes/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>تخلّص من قاعات الـ 20 طالبًا، وزحام المواصلات، والعقود طويلة الأجل، ورسوم $20–$45 للساعة. قارن المعاهد العريقة بمجموعات LanguageTicket المحدودة بين 1 و4 متعلمين.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Lingoda مقابل LanguageTicket (2026): تحديات المجموعات الثابتة أم أرصدة مرنة لمدة 365 يومًا؟</title>
       <link>https://learn.languageticket.com/ar/articles/lingoda-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/lingoda-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين صرامة تحديات السبرينت في Lingoda وبين مرونة جلسات الـ 60 دقيقة الفردية والثنائية والثلاثية والرباعية مع دعم الدفع المحلي والعالمي في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Open English مقابل LanguageTicket (2026): العقود السنوية أم أرصدة مرنة بلا التزام؟</title>
       <link>https://learn.languageticket.com/ar/articles/open-english-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/open-english-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>تعرّف على الفروق بين حملات الاشتراك السنوي المفتوح في Open English وبين نظام الدفع المرن لحصص الـ 60 دقيقة الشفافة في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>دروس إنجليزية حية آمنة وتأسيس صوتيات للأطفال (6–15 عامًا): دليل ولي الأمر والمحافظ المشتركة</title>
       <link>https://learn.languageticket.com/ar/articles/parent-guide-safe-live-english-classes-for-children/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/parent-guide-safe-live-english-classes-for-children/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كيف يدير أولياء الأمور حسابات أبنائهم المرتبطة بأمان وفق ضوابط COPPA، ويتابعون مراحل تقدم CEFR، ويشاركون أرصدة الحصص بسهولة بين الأشقاء.</description>
+      <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Preply مقابل LanguageTicket (2026): تنوع السوق المفتوح أم التدريب المنهجي وفق CEFR؟</title>
       <link>https://learn.languageticket.com/ar/articles/preply-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/preply-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين Preply وLanguageTicket بإنصاف: تعرّف على نقاط قوة دليل المعلمين العالمي الضخم لدى Preply مقابل منهج A0–C2 المنظم والتسعير الثابت الشفاف في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>الفردي 1-إلى-1 مقابل الثنائي والثلاثي والرباعي في LanguageTicket: أي صيغة تناسبك؟</title>
       <link>https://learn.languageticket.com/ar/articles/private-vs-duo-trio-quad-languageticket-formats/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/private-vs-duo-trio-quad-languageticket-formats/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين الفردي 1-إلى-1 (350 EGP / $7 USD)، والثنائي (300 EGP / $6 USD)، والثلاثي (250 EGP / $5 USD)، والرباعي (200 EGP / $4 USD) من حيث زمن التحدث وأولوية الامتحان والتوفير والتحويل داخل المحفظة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>درّس الإنجليزية عبر الإنترنت دون تحضير دروس غير مدفوع: جولة داخل بوابة معلمي LanguageTicket</title>
       <link>https://learn.languageticket.com/ar/articles/teach-english-online-without-unpaid-prep-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/teach-english-online-without-unpaid-prep-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>لماذا يقدّم المعلمون المدقّقون من حملة شهادات TEFL وTESOL وCELTA عبر www.teacher.languageticket.com بدلًا من تصميم الشرائح مجانًا أو المزايدة على منصات العمل الحر.</description>
+      <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>Verbling مقابل LanguageTicket (2026): دليل فيديو منتقى أم مساحة تعلم مترابطة بالكامل؟</title>
       <link>https://learn.languageticket.com/ar/articles/verbling-vs-languageticket/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/verbling-vs-languageticket/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>قارن بين دليل المعلمين المتعدد اللغات في Verbling وبين منهج الإنجليزية المخصص والواجبات المدمجة ووسائل الدفع المحلية والعالمية في LanguageTicket.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>مَن تدرّسهم LanguageTicket: البالغون والمهنيون وطلاب IELTS وأولياء الأمور والفرق</title>
       <link>https://learn.languageticket.com/ar/articles/who-languageticket-teaches-adults-kids-ielts-teams/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/who-languageticket-teaches-adults-kids-ielts-teams/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>تعرّف على كل فئة متعلمين تخدمها LanguageTicket أصالةً داخل مساحة عمل موحّدة بـ 13 لغة مع تسعير شفاف لمدة 60 دقيقة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>لماذا تتفوق حصص الـ 60 دقيقة الحية على تطبيقات الـ 10 دقائق ومكالمات الـ 25 دقيقة المتعجّلة</title>
       <link>https://learn.languageticket.com/ar/articles/why-60-minute-live-english-lessons-beat-short-drills/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/why-60-minute-live-english-lessons-beat-short-drills/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>تحتاج الطلاقة الشفوية إلى إحماء، ومدخلات مفهومة، وتدوير فوري للأخطاء، وتمثيل أدوار متأنٍ — وتجعل مدة 60 دقيقة كل ذلك ممكنًا بسلاسة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>لماذا تختار LanguageTicket (2026): كل الأسباب في التعليم والتسعير والتقنية والأدوار الستة</title>
       <link>https://learn.languageticket.com/ar/articles/why-choose-languageticket-complete-guide/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/why-choose-languageticket-complete-guide/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>الحجة الكاملة الموثّقة بالحقائق للانتقال إلى LanguageTicket — تغطي حصص الـ 60 دقيقة الحية، وتسعير $4–$7 USD الشفاف، وأرصدة 365 يومًا، وتجربة 13 لغة، وبوابات أولياء الأمور والمؤسسات والمعلمين، والأدوات المفتوحة.</description>
+      <enclosure url="https://learn.languageticket.com/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>خارطة الطريق الكاملة للطالب: كيف تنتقل من A0 إلى C2 في حصص إنجليزية حية لمدة 60 دقيقة</title>
       <link>https://learn.languageticket.com/ar/articles/student-roadmap-a0-to-c2-live-english/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/student-roadmap-a0-to-c2-live-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كيف ينتقل المتعلمون البالغون وطلاب الجامعات خطوة بخطوة من العبارات المترددة إلى طلاقة العمل والامتحانات والحياة اليومية دون التزام سنوي.</description>
+      <enclosure url="https://learn.languageticket.com/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/spoken-english.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>الدليل الكامل لولي الأمر: دروس إنجليزية حية آمنة، وصوتيات، ومحافظ عائلية مشتركة (6–15 عامًا)</title>
       <link>https://learn.languageticket.com/ar/articles/parent-complete-guide-kids-english-family-wallet/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/parent-complete-guide-kids-english-family-wallet/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كل ما تحتاجه العائلات لإدارة حسابات الأبناء بأمان ومتابعة تقدم CEFR ومشاركة أرصدة الدروس بين الأشقاء وبناء عادات إنجليزية أسبوعية هادئة.</description>
+      <enclosure url="https://learn.languageticket.com/images/kids-picture-cards.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/kids-picture-cards.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>الدليل الكامل للمعلم: كيف تدرّس حصص إنجليزية حية لمدة 60 دقيقة دون تحضير غير مدفوع</title>
       <link>https://learn.languageticket.com/ar/articles/teacher-complete-guide-live-60-minute-english/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/teacher-complete-guide-live-60-minute-english/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كيف يقدم المعلمون المدقّقون من حملة شهادات TEFL وTESOL وCELTA دروس CEFR A0–C2 منظمة بشرائح تفاعلية جاهزة وإيقاع واضح وسياسات محترمة.</description>
+      <enclosure url="https://learn.languageticket.com/images/teachers-workshop.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/teachers-workshop.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>دليل المؤسسات والموارد البشرية: إطلاق تدريب إنجليزية حي للفرق بمحافظ المقاعد وتدقيق CEFR</title>
       <link>https://learn.languageticket.com/ar/articles/organization-complete-guide-team-english-training/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/organization-complete-guide-team-english-training/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>خطة عمل عملية لقادة التعلم والتطوير والشركات الناشئة والمدارس وفرق الموارد البشرية متعددة الجنسيات لإدارة إدراج الموظفين ومجموعات CSV وعائد الاستثمار الواضح.</description>
+      <enclosure url="https://learn.languageticket.com/images/corporate-workplace.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/corporate-workplace.webp" medium="image" type="image/webp"/>
     </item>
     <item>
       <title>دليل شركاء التسويق بالعمولة: ترويج أخلاقي، إحالات متتبَّعة، وقسائم بخصم 15%</title>
       <link>https://learn.languageticket.com/ar/articles/affiliate-partner-complete-guide-commissions-vouchers/</link>
       <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/affiliate-partner-complete-guide-commissions-vouchers/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 GMT</pubDate>
       <description>كيف ينمّي المعلمون وصنّاع المحتوى والمدونون والمجتمعات دخل شراكة مستدامًا عبر مشاركة LanguageTicket بصدق عبر 13 لغة.</description>
-    </item>
-    <item>
-      <title>كورسات إنجليزي أونلاين للمهندسين والدقي والجيزة بدون زحمة المواصلات</title>
-      <link>https://learn.languageticket.com/ar/articles/ar-english-courses-giza-mohandessin-dokki/</link>
-      <guid isPermaLink="true">https://learn.languageticket.com/ar/articles/ar-english-courses-giza-mohandessin-dokki/</guid>
-      <pubDate>Wed, 23 Dec 2026 11:58:28 GMT</pubDate>
-      <description>كيف تحوّل وقت المواصلات الضائع حول جامعة الدول والتحرير والمحور إلى ممارسة تحدث فعلية في حصص مباشرة لمدة 60 دقيقة مع معلمين مؤهلين ودفع محلي ميسّر.</description>
+      <enclosure url="https://learn.languageticket.com/images/edtech-laptop.webp" length="45000" type="image/webp"/>
+      <media:content url="https://learn.languageticket.com/images/edtech-laptop.webp" medium="image" type="image/webp"/>
     </item>
   </channel>
 </rss>
