@@ -55,7 +55,7 @@ function main() {
   const { cnt: totalFiles, bytes: totalBytes } = countFilesRecursive(LRN_PUB);
   const homeBytes = fs.existsSync(path.join(LRN_PUB, 'index.html')) ? fs.statSync(path.join(LRN_PUB, 'index.html')).size : 0;
 
-  let noindexCount = 0, bannedCount = 0, mojibakeCount = 0, base64BloatCount = 0, enLeakCount = 0, shortCount = 0;
+  let noindexCount = 0, bannedCount = 0, mojibakeCount = 0, base64BloatCount = 0, enLeakCount = 0, shortCount = 0, missingSourcesCount = 0, missingRingsCount = 0, staleLearnDomainCount = 0;
   const leakSamples = [];
   const countsByLang = {};
   const sitemapUrls = new Set();
@@ -91,6 +91,9 @@ function main() {
       if (BANNED_RE.test(html) || BANNED_CURRENCY_RE.test(html.replace(/<script[\s\S]*?<\/script>/gi, ''))) bannedCount++;
       if (MOJIBAKE_RE.test(html)) mojibakeCount++;
       if (/data:image\/[^;]+;base64,[A-Za-z0-9+/=]{8000,}/i.test(html)) base64BloatCount++;
+      if (!html.includes('id="lt-verified-sources"')) missingSourcesCount++;
+      if ((html.match(/data-lt-ring-card=/g) || []).length < 3) missingRingsCount++;
+      if (/https?:\/\/learn\.languageticket\.com\//i.test(html)) staleLearnDomainCount++;
       const prose = stripProse(html);
       const words = prose.split(/\s+/).filter(Boolean).length;
       const isCjk = ['zh-CN', 'ja', 'ko'].includes(lObj.code);
@@ -122,11 +125,14 @@ function main() {
       base64BloatCount,
       enLeakCount,
       shortCount,
+      missingSourcesCount,
+      missingRingsCount,
+      staleLearnDomainCount,
     },
     leakSamples,
   };
   console.log(JSON.stringify(report, null, 2));
-  const hasErrors = !report.cfPagesLimitOk || noindexCount > 0 || bannedCount > 0 || mojibakeCount > 0 || base64BloatCount > 0 || enLeakCount > 0;
+  const hasErrors = !report.cfPagesLimitOk || noindexCount > 0 || bannedCount > 0 || mojibakeCount > 0 || base64BloatCount > 0 || enLeakCount > 0 || missingSourcesCount > 0 || missingRingsCount > 0 || staleLearnDomainCount > 0;
   if (hasErrors) process.exitCode = 1;
 }
 

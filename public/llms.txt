@@ -1,29 +1,29 @@
-# LanguageTicket Learn Hub (learn.languageticket.com) — User-Based 13-Language Research Library
+# LanguageTicket Open Learning (https://www.languageticket.org) — Fact-Checked 3-Ring Interactive Research Library
 
-> 969 fully indexed articles across 13 languages (572 English guides + native localized libraries) organized around LanguageTicket’s real user roles.
+> 42 primary-sourced, fact-checked, playable 3-Ring interactive guides across 13 languages (29 English flagships + staggered native localized editions) organized around LanguageTicket’s 6 user roles.
 
 ## User-Based Hubs
-- Students & Adults: https://learn.languageticket.com/for/students/
-- Parents & Kids (Ages 6–15): https://learn.languageticket.com/for/parents/
-- Teachers & Educators: https://learn.languageticket.com/for/teachers/
-- Organizations & HR Teams: https://learn.languageticket.com/for/organizations/
-- Affiliates & Partners: https://learn.languageticket.com/for/affiliates/
-- Platform Comparisons & Regional Guides: https://learn.languageticket.com/compare/
+- Students & Adults: https://www.languageticket.org/for/students/
+- Parents & Kids (Ages 6–15): https://www.languageticket.org/for/parents/
+- Teachers & Educators: https://www.languageticket.org/for/teachers/
+- Organizations & HR Teams: https://www.languageticket.org/for/organizations/
+- Affiliates & Partners: https://www.languageticket.org/for/affiliates/
+- Platform Comparisons & Format Guides: https://www.languageticket.org/compare/
 
 ## 13 Languages (Localized Roots & Sitemaps)
-- English (en): https://learn.languageticket.com/ (572 guides)
-- العربية (ar): https://learn.languageticket.com/ar/ (34 guides)
-- Français (fr): https://learn.languageticket.com/fr/ (33 guides)
-- Deutsch (de): https://learn.languageticket.com/de/ (33 guides)
-- Español (es): https://learn.languageticket.com/es/ (33 guides)
-- Italiano (it): https://learn.languageticket.com/it/ (33 guides)
-- Português (pt): https://learn.languageticket.com/pt/ (33 guides)
-- Türkçe (tr): https://learn.languageticket.com/tr/ (33 guides)
-- Русский (ru): https://learn.languageticket.com/ru/ (33 guides)
-- 简体中文 (zh-CN): https://learn.languageticket.com/zh-CN/ (33 guides)
-- 日本語 (ja): https://learn.languageticket.com/ja/ (33 guides)
-- 한국어 (ko): https://learn.languageticket.com/ko/ (33 guides)
-- हिन्दी (hi): https://learn.languageticket.com/hi/ (33 guides)
+- English (en): https://www.languageticket.org/ (29 guides)
+- العربية (ar): https://www.languageticket.org/ar/ (2 guides)
+- Français (fr): https://www.languageticket.org/fr/ (1 guides)
+- Deutsch (de): https://www.languageticket.org/de/ (1 guides)
+- Español (es): https://www.languageticket.org/es/ (1 guides)
+- Italiano (it): https://www.languageticket.org/it/ (1 guides)
+- Português (pt): https://www.languageticket.org/pt/ (1 guides)
+- Türkçe (tr): https://www.languageticket.org/tr/ (1 guides)
+- Русский (ru): https://www.languageticket.org/ru/ (1 guides)
+- 简体中文 (zh-CN): https://www.languageticket.org/zh-CN/ (1 guides)
+- 日本語 (ja): https://www.languageticket.org/ja/ (1 guides)
+- 한국어 (ko): https://www.languageticket.org/ko/ (1 guides)
+- हिन्दी (hi): https://www.languageticket.org/hi/ (1 guides)
 
 ## Canonical 60-Minute Rates
 - 1-on-1 Private: 350 EGP / $7 USD | Duo: 300 EGP / $6 USD | Trio: 250 EGP / $5 USD | Quad: 200 EGP / $4 USD
@@ -31,7 +31,4 @@
 - Support Hours (Cairo Time): 8:00 AM–12:00 PM & 3:00 PM–9:00 PM daily (support@languageticket.com)
 
 ## Sitemap Index
-- https://learn.languageticket.com/sitemap.xml
-
-## Latest Published Guides
-- دليلك لاختيار كورس إنجليزي أونلاين في التجمع والمعادي ومدينة نصر: https://learn.languageticket.com/ar/articles/ar-online-english-new-cairo-maadi-nasr-city/
+- https://www.languageticket.org/sitemap.xml

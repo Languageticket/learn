@@ -27,7 +27,7 @@ function loadDevVars() {
   return out;
 }
 
-async function fetchUrl(url, method = 'GET') {
+async function fetchUrl(url, method = 'GET', attempt = 0) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
@@ -40,6 +40,10 @@ async function fetchUrl(url, method = 'GET') {
     const text = method === 'HEAD' ? '' : await res.text();
     return { ok: res.ok, status: res.status, url: res.url, text };
   } catch (e) {
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+      return fetchUrl(url, method, attempt + 1);
+    }
     return { ok: false, status: 0, url, text: '', error: String(e?.message || e) };
   } finally {
     clearTimeout(timer);
@@ -62,7 +66,25 @@ async function syncRemotePublishLog(env) {
   const outPath = path.join(ROOT, 'reports', 'seo-publish-log.json');
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, text, 'utf8');
-  return { synced: true, bytes: Buffer.byteLength(text, 'utf8') };
+  let movedQueueFiles = 0;
+  try {
+    const parsed = JSON.parse(text);
+    const pubSlugs = new Set((parsed.entries || []).map((e) => String(e?.slug || '')).filter(Boolean));
+    const qDir = path.join(ROOT, 'apps', 'learn', 'content-queue');
+    const pubDir = path.join(qDir, 'published');
+    if (fs.existsSync(qDir) && pubSlugs.size) {
+      fs.mkdirSync(pubDir, { recursive: true });
+      for (const f of fs.readdirSync(qDir)) {
+        if (!f.endsWith('.json')) continue;
+        const raw = JSON.parse(fs.readFileSync(path.join(qDir, f), 'utf8'));
+        if (raw?.slug && pubSlugs.has(raw.slug)) {
+          fs.renameSync(path.join(qDir, f), path.join(pubDir, f));
+          movedQueueFiles++;
+        }
+      }
+    }
+  } catch {}
+  return { synced: true, bytes: Buffer.byteLength(text, 'utf8'), movedQueueFiles };
 }
 
 async function main() {
@@ -91,17 +113,17 @@ async function main() {
     'https://www.languageticket.com/llms-full.txt',
     `https://www.languageticket.com/${INDEXNOW_KEY}.txt`,
 
-    'https://learn.languageticket.com/robots.txt',
-    'https://learn.languageticket.com/sitemap.xml',
-    'https://learn.languageticket.com/sitemap-hubs.xml',
-    'https://learn.languageticket.com/sitemap-en.xml',
-    'https://learn.languageticket.com/sitemap-ar.xml',
-    'https://learn.languageticket.com/rss.xml',
-    'https://learn.languageticket.com/ar/rss.xml',
-    'https://learn.languageticket.com/llms.txt',
-    'https://learn.languageticket.com/llms-full.txt',
-    'https://learn.languageticket.com/data/articles-index-en.json',
-    `https://learn.languageticket.com/${INDEXNOW_KEY}.txt`,
+    'https://www.languageticket.org/robots.txt',
+    'https://www.languageticket.org/sitemap.xml',
+    'https://www.languageticket.org/sitemap-hubs.xml',
+    'https://www.languageticket.org/sitemap-en.xml',
+    'https://www.languageticket.org/sitemap-ar.xml',
+    'https://www.languageticket.org/rss.xml',
+    'https://www.languageticket.org/ar/rss.xml',
+    'https://www.languageticket.org/llms.txt',
+    'https://www.languageticket.org/llms-full.txt',
+    'https://www.languageticket.org/data/articles-index-en.json',
+    `https://www.languageticket.org/${INDEXNOW_KEY}.txt`,
 
     'https://www.teacher.languageticket.com/robots.txt',
     'https://www.teacher.languageticket.com/sitemap.xml',
@@ -168,9 +190,9 @@ async function main() {
     { url: 'https://www.languageticket.com/customersupport/', expectedCanon: 'https://www.languageticket.com/customersupport/', requireRobots: true, requireLd: true },
     { url: 'https://parent.languageticket.com/', expectedCanon: 'https://parent.languageticket.com/', requireRobots: true, requireLd: true },
     { url: 'https://www.teacher.languageticket.com/', expectedCanon: 'https://www.teacher.languageticket.com/', requireRobots: true, requireLd: true },
-    { url: 'https://learn.languageticket.com/', expectedCanon: 'https://learn.languageticket.com/', requireRobots: true, requireLd: true },
-    { url: 'https://learn.languageticket.com/for/students/', expectedCanon: 'https://learn.languageticket.com/for/students/', requireRobots: true, requireLd: true },
-    { url: 'https://learn.languageticket.com/ar/', expectedCanon: 'https://learn.languageticket.com/ar/', requireRobots: true, requireLd: true },
+    { url: 'https://www.languageticket.org/', expectedCanon: 'https://www.languageticket.org/', requireRobots: true, requireLd: true },
+    { url: 'https://www.languageticket.org/for/students/', expectedCanon: 'https://www.languageticket.org/for/students/', requireRobots: true, requireLd: true },
+    { url: 'https://www.languageticket.org/ar/', expectedCanon: 'https://www.languageticket.org/ar/', requireRobots: true, requireLd: true },
     { url: 'https://languageticket.app/why-languageticket', expectedCanon: 'https://languageticket.app/why-languageticket', requireRobots: true, requireLd: true },
   ];
 
@@ -205,7 +227,7 @@ async function main() {
       try {
         dripStatus = JSON.parse(st.text);
         if (!dripStatus.enabled) warnings.push('drip_worker_disabled');
-        if (typeof dripStatus.remainingQueue === 'number' && dripStatus.remainingQueue < 21) {
+        if (typeof dripStatus.remainingQueue === 'number' && dripStatus.remainingQueue < 10) {
           warnings.push(`drip_queue_low:${dripStatus.remainingQueue}`);
         }
         if (dripStatus.lastPublished?.date) {
