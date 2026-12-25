@@ -290,6 +290,102 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-25",
+      "file": "001-english-sentence-stress-and-schwa-rhythm-for-clear-speech.json",
+      "slug": "english-sentence-stress-and-schwa-rhythm-for-clear-speech",
+      "lang": "en",
+      "persona": "students",
+      "track": "speaking-pronunciation",
+      "title": "English Sentence Stress and Schwa Rhythm: How to Speak Clearly Without Rushing",
+      "metaDescription": "Master stress-timed English rhythm, schwa (/ə/) weak forms, and thought-group pausing so international listeners catch every key word in 60-minute live practice.",
+      "socialBlurb": "Talking faster does not make English sound more fluent—contrastive sentence stress and relaxed schwa weak forms do. Try these three interactive prosody drills to sharpen spoken clarity.",
+      "url": "https://www.languageticket.org/articles/english-sentence-stress-and-schwa-rhythm-for-clear-speech/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/ar/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/ar/rss.xml",
+            "status": 204
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "file": "002-private-vs-duo-trio-quad-languageticket-formats.json",
+      "slug": "private-vs-duo-trio-quad-languageticket-formats",
+      "lang": "ar",
+      "persona": "compare",
+      "track": "formats-pricing",
+      "title": "مقارنة الحصص الفردية والثنائية والثلاثية والرباعية في LanguageTicket: أي صيغة تناسب هدفك؟",
+      "metaDescription": "قارن بوضوح بين حصص الـ 60 دقيقة الفردية (350 EGP / $7) والثنائية (300 EGP / $6) والثلاثية (250 EGP / $5) والرباعية (200 EGP / $4) من حيث زمن التحدث والمرونة.",
+      "socialBlurb": "هل تناسبك الحصة الفردية المكثفة أم المجموعات المصغرة المتجانسة من طالبين إلى أربعة طلاب؟ قارن بين زمن التحدث الفعلي ومرونة الجدولة وآلية التحويل الحر بين الصيغ.",
+      "url": "https://www.languageticket.org/ar/articles/private-vs-duo-trio-quad-languageticket-formats/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/ar/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/ar/rss.xml",
+            "status": 204
+          }
+        ]
+      }
     }
   ],
   "failures": []
