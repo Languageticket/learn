@@ -112,7 +112,7 @@ async function collectHostBatches() {
   for (const u of extractLocs(liveAppMap.text, 'https://languageticket.app')) {
     appSet.add(u);
   }
-  const appRoutes = ['/', '/why-languageticket', '/login', '/register', '/register/student', '/register/parent', '/register/organization', '/register/affiliate', '/placement', '/faq', '/resources', '/terms', '/privacy', '/refund-policy'];
+  const appRoutes = ['/', '/why-languageticket', '/login', '/register', '/register/student', '/register/parent', '/register/organization', '/register/affiliate', '/faq', '/resources', '/terms', '/privacy', '/refund-policy'];
   for (const l of LANGS) {
     const pref = l === 'en' ? '' : `/${l}`;
     for (const r of appRoutes) appSet.add(`https://languageticket.app${pref}${r === '/' ? '/' : r}`);

@@ -34,7 +34,7 @@ Every item passes `node scripts/seo-quality-gate.mjs` before release.
   - Quad (4 learners): **200 EGP / $4 USD**
 - Packs: 1, 5, 10, or 25 credits, **365-day validity**, zero annual contract lock-in.
 - Optional Weekly 1-on-1 plans: 3, 5, or 7 classes/week at **10% off**, cancel anytime, 1-year credit rollover.
-- Free entry: instant online CEFR check + **free 30-minute 1-on-1 live evaluation** (no card required) at `https://languageticket.app/placement` (AR: `https://languageticket.app/ar/placement`).
+- Free entry: instant online CEFR check + **free 30-minute 1-on-1 live evaluation** (no card required) at `https://languageticket.app/register/student` (AR: `https://languageticket.app/ar/register/student`).
 - Rescheduling: free 1-on-1 cancel/reschedule >24h before class; Egypt Law No. 181 of 2018 statutory 14-day distance withdrawal on unconsumed services.
 - Payments: EGP local checkout via Kashier (cards, Meeza, mobile wallets) + USD + 20 display currencies (EGP, USD, EUR, GBP, SAR, AED, QAR, KWD, BHD, OMR, JOD, TRY, CAD, AUD, CHF, INR, PKR, BDT, RUB, UZS).
 - Classroom: Google Meet + Google Calendar invites + 24h/2h email reminders + built-in Readiness Check.
