@@ -219,7 +219,7 @@
         return;
       }
       out.innerHTML = items.slice(0, 14).map((it) => (
-        `<a class="lt-search-item" href="${esc(it.url)}"><strong>${esc(it.title)}</strong><small>${esc(it.personaLabel || it.persona)} · ${esc(it.trackLabel || it.track)} · ${it.readMin || 6} min</small></a>`
+        `<a class="lt-search-item" href="${esc(it.url)}"><strong>${esc(it.title)}</strong><small>${esc(it.personaLabel || it.persona)} · ${esc(it.trackLabel || it.track)}</small></a>`
       )).join('');
     };
 
@@ -292,7 +292,7 @@
 
       if (resGrid) {
         resGrid.innerHTML = scored.map((it) => (
-          `<article class="lt-card"><div class="lt-card-meta"><span class="lt-card-track">${esc(it.trackLabel || it.track)}</span></div><h3><a href="${esc(it.url)}">${esc(it.title)}</a></h3><p>${esc((it.deck || '').slice(0, 120))}</p><div class="lt-card-foot"><span>${esc(it.personaLabel || it.persona)}</span><span>${it.readMin || 6} ${esc(labels.readMin || 'min')}</span></div></article>`
+          `<article class="lt-card"><div class="lt-card-meta"><span class="lt-card-track">${esc(it.trackLabel || it.track)}</span></div><h3><a href="${esc(it.url)}">${esc(it.title)}</a></h3><p>${esc((it.deck || '').slice(0, 120))}</p><div class="lt-card-foot"><span>${esc(it.personaLabel || it.persona)}</span></div></article>`
         )).join('');
       }
       if (openHub) openHub.href = `${LANG_PREFIX}/for/${persona}/`;
@@ -513,7 +513,7 @@
     }
   }
 
-  /* 8. Playable 3-Ring Interactive Engine (All 6 Hoop Primitives) */
+  /* 8. Playable Interactive Step Engine (All 6 Practice Primitives) */
   function initInteractiveRings() {
     const cards = qsa('[data-lt-ring-card]');
     if (!cards.length) return;
@@ -582,7 +582,7 @@
             qsa('[data-opt-idx]', stage).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
             if (picked === cfg.correctIndex) {
               btn.classList.add('is-correct');
-              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Step Complete!')}</strong> ${esc(cfg.explanation || '')}`);
             } else {
               btn.classList.add('is-wrong');
               const hint = (typeof opts[picked] === 'object' && opts[picked].hint) ? opts[picked].hint : (cfg.hint || L.tryAgain || 'Try another option.');
@@ -604,7 +604,7 @@
             <div class="lt-seq-tray" data-seq-tray>${chosen.length ? chosen.map((c, ci) => `<button type="button" class="lt-seq-tok" data-remove-idx="${ci}">${esc(c.t)} ×</button>`).join('') : `<span style="color:var(--muted);font-size:.86rem">Tap chunks below in order…</span>`}</div>
             <div class="lt-seq-bank">${bankOrder.map((b, bi) => `<button type="button" class="lt-seq-tok${chosen.some((c) => c.i === b.i) ? ' is-used' : ''}" data-add-idx="${bi}">${esc(b.t)}</button>`).join('')}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="lt-btn sm" data-seq-check>${esc(L.checkAnswer || 'Check Ring')}</button>
+              <button type="button" class="lt-btn sm" data-seq-check>${esc(L.checkAnswer || 'Check Answer')}</button>
               <button type="button" class="lt-btn secondary sm" data-seq-reset>${esc(L.resetRing || 'Reset')}</button>
             </div>`;
           qsa('[data-add-idx]', stage).forEach((b) => b.addEventListener('click', () => {
@@ -620,7 +620,7 @@
             const attempt = chosen.map((c) => c.t).join(' ').trim();
             const target = (cfg.targetSentence || correctTokens.join(' ')).trim();
             if (chosen.length === correctTokens.length && attempt === target) {
-              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Step Complete!')}</strong> ${esc(cfg.explanation || '')}`);
             } else {
               showRetry(fb, esc(cfg.hint || L.tryAgain || 'Check word order and try again.'));
             }
@@ -638,7 +638,7 @@
               <div class="lt-bucket-btns">
                 ${buckets.map((bk) => `<button type="button" class="lt-bucket-btn${picks[ii] === bk ? ' is-picked' : ''}" data-b-item="${ii}" data-b-val="${esc(bk)}">${esc(bk)}</button>`).join('')}
               </div>
-            </div>`).join('') + `<div><button type="button" class="lt-btn sm" data-bucket-check>${esc(L.checkAnswer || 'Check Ring')}</button></div>`;
+            </div>`).join('') + `<div><button type="button" class="lt-btn sm" data-bucket-check>${esc(L.checkAnswer || 'Check Answer')}</button></div>`;
           qsa('[data-b-item]', stage).forEach((b) => b.addEventListener('click', () => {
             picks[Number(b.dataset.bItem)] = b.dataset.bVal;
             renderBuckets();
@@ -646,7 +646,7 @@
           qs('[data-bucket-check]', stage)?.addEventListener('click', () => {
             const allRight = items.every((it, ii) => picks[ii] === it.bucket);
             if (allRight) {
-              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+              markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Step Complete!')}</strong> ${esc(cfg.explanation || '')}`);
             } else {
               const rightCnt = items.filter((it, ii) => picks[ii] === it.bucket).length;
               showRetry(fb, `${rightCnt}/${items.length} — ${esc(L.tryAgain || 'Adjust mismatched items and check again.')}`);
@@ -679,7 +679,7 @@
           qsa('[data-aud-opt]', stage).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
           if (picked === cfg.correctIndex) {
             btn.classList.add('is-correct');
-            markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(cfg.explanation || '')}`);
+            markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Step Complete!')}</strong> ${esc(cfg.explanation || '')}`);
           } else {
             btn.classList.add('is-wrong');
             showRetry(fb, esc(cfg.hint || L.tryAgain || 'Listen closely to the contrast cue and retry.'));
@@ -732,7 +732,7 @@
               curRound++;
               if (curRound >= rounds.length) {
                 stopTimer();
-                markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')} (${streak}/${rounds.length})</strong> ${esc(cfg.explanation || '')}`);
+                markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Step Complete!')} (${streak}/${rounds.length})</strong> ${esc(cfg.explanation || '')}`);
               } else {
                 renderSpeed();
               }
@@ -761,7 +761,7 @@
                 turnIdx++;
                 setTimeout(renderTurn, 380);
               } else {
-                markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Ring Cleared!')}</strong> ${esc(c.feedback || cfg.explanation || '')}`);
+                markRingCleared(idx, card, fb, `<strong>✓ ${esc(L.ringCleared || 'Step Complete!')}</strong> ${esc(c.feedback || cfg.explanation || '')}`);
               }
             } else {
               b.classList.add('is-wrong');
