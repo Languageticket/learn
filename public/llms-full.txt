@@ -1,6 +1,6 @@
-# LanguageTicket Open Learning (https://www.languageticket.org) — Fact-Checked 3-Ring Interactive Research Library
+# LanguageTicket Open Learning (https://www.languageticket.org) — Fact-Checked Interactive Research Library
 
-> 44 primary-sourced, fact-checked, playable 3-Ring interactive guides across 13 languages (30 English flagships + staggered native localized editions) organized around LanguageTicket’s 6 user roles.
+> 44 primary-sourced, fact-checked, playable interactive guides across 13 languages (30 English flagships + staggered native localized editions) organized around LanguageTicket’s 6 user roles.
 
 ## User-Based Hubs
 - Students & Adults: https://www.languageticket.org/for/students/
