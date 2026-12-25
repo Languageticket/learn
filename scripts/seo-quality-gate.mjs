@@ -341,7 +341,7 @@ export function validateArticleItem(item, context = {}) {
     errors.push(`few_internal_links:${uniqueInternal.size}<3`);
   }
   const hasConversionLink = hrefs.some((h) =>
-    /^https:\/\/languageticket\.app\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?(?:#\/)?(?:placement|bookings|register\/[a-z]+)\b/i.test(h)
+    /^https:\/\/languageticket\.app\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?(?:#\/)?(?:bookings|register\/[a-z]+)\b/i.test(h)
     || /^https:\/\/www\.teacher\.languageticket\.com\//i.test(h)
   );
   if (!hasConversionLink) {

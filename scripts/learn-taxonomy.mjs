@@ -45,7 +45,7 @@ export const PERSONA_DEFS = {
     roleValue: 'student',
     image: '/images/spoken-english.webp',
     ctaHref: (lp) => `${APP_ORIGIN}${lp}/register/student`,
-    secondaryHref: (lp) => `${APP_ORIGIN}${lp}/placement`,
+    secondaryHref: (lp) => `${APP_ORIGIN}${lp}/register/student`,
     tracks: ['speaking-pronunciation', 'business-career', 'ielts-exams', 'cefr-foundations', 'study-habits'],
   },
   parents: {
@@ -84,7 +84,7 @@ export const PERSONA_DEFS = {
     key: 'compare',
     roleValue: 'student',
     image: '/images/cefr-review.webp',
-    ctaHref: (lp) => `${APP_ORIGIN}${lp}/placement`,
+    ctaHref: (lp) => `${APP_ORIGIN}${lp}/register/student`,
     secondaryHref: () => `${MKT_ORIGIN}/why-languageticket/`,
     tracks: ['peer-comparisons', 'switcher-guides', 'egypt-mena', 'buyer-guides'],
   },

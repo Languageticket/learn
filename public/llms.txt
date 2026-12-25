@@ -1,6 +1,6 @@
 # LanguageTicket Open Learning (https://www.languageticket.org) — Fact-Checked 3-Ring Interactive Research Library
 
-> 42 primary-sourced, fact-checked, playable 3-Ring interactive guides across 13 languages (29 English flagships + staggered native localized editions) organized around LanguageTicket’s 6 user roles.
+> 44 primary-sourced, fact-checked, playable 3-Ring interactive guides across 13 languages (30 English flagships + staggered native localized editions) organized around LanguageTicket’s 6 user roles.
 
 ## User-Based Hubs
 - Students & Adults: https://www.languageticket.org/for/students/
@@ -11,8 +11,8 @@
 - Platform Comparisons & Format Guides: https://www.languageticket.org/compare/
 
 ## 13 Languages (Localized Roots & Sitemaps)
-- English (en): https://www.languageticket.org/ (29 guides)
-- العربية (ar): https://www.languageticket.org/ar/ (2 guides)
+- English (en): https://www.languageticket.org/ (30 guides)
+- العربية (ar): https://www.languageticket.org/ar/ (3 guides)
 - Français (fr): https://www.languageticket.org/fr/ (1 guides)
 - Deutsch (de): https://www.languageticket.org/de/ (1 guides)
 - Español (es): https://www.languageticket.org/es/ (1 guides)
@@ -27,12 +27,8 @@
 
 ## Canonical 60-Minute Rates
 - 1-on-1 Private: 350 EGP / $7 USD | Duo: 300 EGP / $6 USD | Trio: 250 EGP / $5 USD | Quad: 200 EGP / $4 USD
-- Free 30-Minute Live CEFR Evaluation: https://languageticket.app/placement
+- Free 30-Minute Live CEFR Evaluation: https://languageticket.app/register/student
 - Support Hours (Cairo Time): 8:00 AM–12:00 PM & 3:00 PM–9:00 PM daily (support@languageticket.com)
 
 ## Sitemap Index
 - https://www.languageticket.org/sitemap.xml
-
-## Latest Published Guides
-- مقارنة الحصص الفردية والثنائية والثلاثية والرباعية في LanguageTicket: أي صيغة تناسب هدفك؟: https://www.languageticket.org/ar/articles/private-vs-duo-trio-quad-languageticket-formats/
-- English Sentence Stress and Schwa Rhythm: How to Speak Clearly Without Rushing: https://www.languageticket.org/articles/english-sentence-stress-and-schwa-rhythm-for-clear-speech/

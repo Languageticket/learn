@@ -5,24 +5,15 @@
     <link>https://www.languageticket.org/ar/</link>
     <description>اختر دورك وأجب عن 3 أسئلة سريعة لنرتّب لك خطة القراءة الأنسب—سواء كنت طالباً، ولي أمر، معلماً، مسؤول تدريب، أو شريكاً.</description>
     <language>ar</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:00:18 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 07:45:26 GMT</lastBuildDate>
     <atom:link href="https://www.languageticket.org/ar/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
     <item>
-      <title>مقارنة الحصص الفردية والثنائية والثلاثية والرباعية في LanguageTicket: أي صيغة تناسب هدفك؟</title>
-      <link>https://www.languageticket.org/ar/articles/private-vs-duo-trio-quad-languageticket-formats/</link>
-      <guid isPermaLink="true">https://www.languageticket.org/ar/articles/private-vs-duo-trio-quad-languageticket-formats/</guid>
-      <pubDate>Fri, 25 Dec 2026 07:00:18 GMT</pubDate>
-      <description>قارن بوضوح بين حصص الـ 60 دقيقة الفردية (350 EGP / $7) والثنائية (300 EGP / $6) والثلاثية (250 EGP / $5) والرباعية (200 EGP / $4) من حيث زمن التحدث والمرونة.</description>
-      <enclosure url="https://www.languageticket.org/images/cefr-review.webp" length="45000" type="image/webp"/>
-      <media:content url="https://www.languageticket.org/images/cefr-review.webp" medium="image" type="image/webp"/>
-    </item>
-    <item>
       <title>كيف يعمل تشخيص CEFR والمنهج التفاعلي الحي للناطقين بالعربية في LanguageTicket</title>
       <link>https://www.languageticket.org/ar/articles/how-cefr-placement-and-structured-materials-work/</link>
       <guid isPermaLink="true">https://www.languageticket.org/ar/articles/how-cefr-placement-and-structured-materials-work/</guid>
-      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <pubDate>Fri, 25 Dec 2026 07:00:00 GMT</pubDate>
       <description>خارطة عملية تشرح كيف ينتقل المتحدث بالعربية من فحص المستوى المجاني عبر الإنترنت والتقييم الشفهي الفردي إلى إتقان المحادثة الحية من A0 حتى C2 دون ترجمة ذهنية.</description>
       <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
@@ -31,10 +22,19 @@
       <title>خارطة طريق الطالب من A0 إلى C2: كيف تبني طلاقة الإنجليزية في حصص حية مدتها 60 دقيقة</title>
       <link>https://www.languageticket.org/ar/articles/student-roadmap-a0-to-c2-live-english/</link>
       <guid isPermaLink="true">https://www.languageticket.org/ar/articles/student-roadmap-a0-to-c2-live-english/</guid>
-      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <pubDate>Fri, 25 Dec 2026 07:00:00 GMT</pubDate>
       <description>دليل تطبيقي يشرح المهارات الشفهية المطلوبة في كل مرحلة من A0 حتى C2، وكيف توزع دقائق الحصة الستين وعادات المذاكرة الأسبوعية للوصول إلى الطلاقة الواقعية.</description>
       <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
       <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>مقارنة الحصص الفردية والثنائية والثلاثية والرباعية في LanguageTicket: أي صيغة تناسب هدفك؟</title>
+      <link>https://www.languageticket.org/ar/articles/private-vs-duo-trio-quad-languageticket-formats/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/ar/articles/private-vs-duo-trio-quad-languageticket-formats/</guid>
+      <pubDate>Fri, 25 Dec 2026 07:00:00 GMT</pubDate>
+      <description>تحليل عملي نزيه يساعدك على الموازنة بين التخصيص الفردي الكامل وتكلفة المجموعات المصغرة المتجانسة في CEFR، مع آلية تحويل الرصيد المرنة داخل المحفظة.</description>
+      <enclosure url="https://www.languageticket.org/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/cefr-review.webp" medium="image" type="image/webp"/>
     </item>
   </channel>
 </rss>

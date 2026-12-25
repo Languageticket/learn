@@ -749,7 +749,7 @@ function main() {
     '',
     '## Canonical 60-Minute Rates',
     '- 1-on-1 Private: 350 EGP / $7 USD | Duo: 300 EGP / $6 USD | Trio: 250 EGP / $5 USD | Quad: 200 EGP / $4 USD',
-    `- Free 30-Minute Live CEFR Evaluation: ${APP_ORIGIN}/placement`,
+    `- Free 30-Minute Live CEFR Evaluation: ${APP_ORIGIN}/register/student`,
     '- Support Hours (Cairo Time): 8:00 AM–12:00 PM & 3:00 PM–9:00 PM daily (support@languageticket.com)',
     '',
     '## Sitemap Index',

@@ -134,7 +134,7 @@ export function renderSharedHeader({ lang = 'en', activePersona = '', subPath = 
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <select class="lt-lang-select" data-lt-lang-select aria-label="Language">${langOptions}</select>
-      <a class="lt-btn sm lt-header-cta" href="${APP_ORIGIN}${lp}/placement">${esc(ui.navCta)}</a>
+      <a class="lt-btn sm lt-header-cta" href="${APP_ORIGIN}${lp}/register/student">${esc(ui.navCta)}</a>
       <button type="button" class="lt-icon-btn lt-menu-btn" data-lt-menu-btn aria-expanded="false" aria-label="Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
@@ -143,7 +143,7 @@ export function renderSharedHeader({ lang = 'en', activePersona = '', subPath = 
   <nav class="lt-mobile-drawer" data-lt-drawer aria-label="Mobile navigation">
     ${drawerLinks}
     <a href="${lp}/articles/">${esc(ui.allArticles)}</a>
-    <a href="${APP_ORIGIN}${lp}/placement" style="color:var(--accent-ink)">${esc(ui.navCta)} →</a>
+    <a href="${APP_ORIGIN}${lp}/register/student" style="color:var(--accent-ink)">${esc(ui.navCta)} →</a>
     <select class="lt-lang-select" data-lt-lang-select aria-label="Language">${langOptions}</select>
   </nav>
 </header>`;
@@ -343,7 +343,7 @@ export function renderCheatSheetVaultHtml(cheatSheet, lang = 'en', pDef = null, 
   if (!cheatSheet || !Array.isArray(cheatSheet.bullets) || !cheatSheet.bullets.length) return '';
   const rl = getRingLabels(lang);
   const copyPlain = `${cheatSheet.title}\n` + cheatSheet.bullets.map((b) => `• ${stripTags(b)}`).join('\n');
-  const evalHref = pDef ? pDef.secondaryHref(lp) : `${APP_ORIGIN}${lp}/placement`;
+  const evalHref = pDef ? pDef.secondaryHref(lp) : `${APP_ORIGIN}${lp}/register/student`;
   return `<section class="lt-cheatsheet-vault" id="lt-cheatsheet-vault" data-lt-cheatsheet>
     <div class="lt-cheatsheet-lock" data-lt-cs-locked>
       <div class="lt-ring-hud-inline">

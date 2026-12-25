@@ -121,16 +121,37 @@ async function postX(entry, env, fetchFn = globalThis.fetch) {
     if (!r.ok) throw new Error(`x_webhook_${r.status}`);
     return { remoteId: 'x_webhook_ok' };
   }
+  let tok = String(env.X_BEARER_TOKEN || '').trim();
+  const expMs = Date.parse(env.X_TOKEN_EXPIRES_AT || '');
+  if ((!tok || !Number.isFinite(expMs) || expMs - Date.now() < 600000) && env.X_REFRESH_TOKEN && env.X_CLIENT_ID && env.X_CLIENT_SECRET) {
+    const basic = Buffer.from(`${env.X_CLIENT_ID}:${env.X_CLIENT_SECRET}`).toString('base64');
+    const rr = await fetchFn('https://api.x.com/2/oauth2/token', {
+      method: 'POST',
+      headers: { Authorization: `Basic ${basic}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: env.X_REFRESH_TOKEN }).toString(),
+    }).catch(() => null);
+    const rj = await rr?.json().catch(() => null);
+    if (rr?.ok && rj?.access_token) {
+      tok = rj.access_token;
+      env.X_BEARER_TOKEN = rj.access_token;
+      if (rj.refresh_token) env.X_REFRESH_TOKEN = rj.refresh_token;
+      env.X_TOKEN_EXPIRES_AT = new Date(Date.now() + Number(rj.expires_in || 7200) * 1000).toISOString();
+    }
+  }
   const res = await fetchFn('https://api.x.com/2/tweets', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${env.X_BEARER_TOKEN}`,
+      Authorization: `Bearer ${tok}`,
     },
     body: JSON.stringify(payload),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`x_${res.status}:${data?.detail || data?.title || 'error'}`);
+  const errMsg = data?.detail || data?.title || 'error';
+  if (res.status === 402 || /credit|balance|payment|billing|spend\s*cap|enroll/i.test(String(errMsg))) {
+    return { skipped: 'credits_depleted', error: errMsg };
+  }
+  if (!res.ok) throw new Error(`x_${res.status}:${errMsg}`);
   return { remoteId: String(data?.data?.id || '') };
 }
 
@@ -167,6 +188,9 @@ async function postPinterest(entry, env, fetchFn = globalThis.fetch) {
     body: JSON.stringify(buildPinterestPayload(entry, env.PINTEREST_BOARD_ID)),
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 403 && /Trial access may not create Pins/i.test(String(data?.message || ''))) {
+    return { skipped: 'trial_access_rss_active' };
+  }
   if (!res.ok) throw new Error(`pinterest_${res.status}:${data?.message || 'error'}`);
   return { remoteId: String(data.id || '') };
 }
@@ -245,6 +269,29 @@ async function postFacebook(entry, env, fetchFn = globalThis.fetch) {
   return { remoteId: data.id };
 }
 
+export function buildBlueskyPostRecord(entry) {
+  const link = withUtm(entry.url, 'bluesky', entry.slug, 'social');
+  const ctaLabel = String(entry.lang || '').toLowerCase() === 'ar'
+    ? 'اقرأ الدليل الكامل ← languageticket.org'
+    : 'Read full guide → languageticket.org';
+  const maxPrefix = Math.max(40, 292 - [...ctaLabel].length);
+  const rawBlurb = String(entry.socialBlurb || entry.title || '').trim();
+  const prefixChars = [...rawBlurb];
+  const prefix = (prefixChars.length > maxPrefix ? `${prefixChars.slice(0, maxPrefix - 1).join('').trim()}…` : rawBlurb);
+  const fullText = `${prefix}\n\n${ctaLabel}`;
+  const byteStart = Buffer.byteLength(`${prefix}\n\n`, 'utf8');
+  const byteEnd = byteStart + Buffer.byteLength(ctaLabel, 'utf8');
+  return {
+    $type: 'app.bsky.feed.post',
+    text: fullText,
+    createdAt: new Date().toISOString(),
+    facets: [{
+      index: { byteStart, byteEnd },
+      features: [{ $type: 'app.bsky.richtext.facet#link', uri: link }],
+    }],
+  };
+}
+
 async function postBluesky(entry, env, fetchFn = globalThis.fetch) {
   const authRes = await fetchFn('https://bsky.social/xrpc/com.atproto.server.createSession', {
     method: 'POST',
@@ -254,12 +301,7 @@ async function postBluesky(entry, env, fetchFn = globalThis.fetch) {
   const session = await authRes.json().catch(() => ({}));
   if (!authRes.ok || !session.accessJwt) throw new Error(`bluesky_auth_${authRes.status}`);
 
-  const link = withUtm(entry.url, 'bluesky', entry.slug, 'social');
-  const prefix = entry.socialBlurb.slice(0, 220).trim();
-  const fullText = `${prefix}\n\n${link}`;
-  const byteStart = Buffer.byteLength(`${prefix}\n\n`, 'utf8');
-  const byteEnd = byteStart + Buffer.byteLength(link, 'utf8');
-
+  const record = buildBlueskyPostRecord(entry);
   const postRes = await fetchFn('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
     method: 'POST',
     headers: {
@@ -269,19 +311,11 @@ async function postBluesky(entry, env, fetchFn = globalThis.fetch) {
     body: JSON.stringify({
       repo: session.did,
       collection: 'app.bsky.feed.post',
-      record: {
-        $type: 'app.bsky.feed.post',
-        text: fullText,
-        createdAt: new Date().toISOString(),
-        facets: [{
-          index: { byteStart, byteEnd },
-          features: [{ $type: 'app.bsky.richtext.facet#link', uri: link }],
-        }],
-      },
+      record,
     }),
   });
   const data = await postRes.json().catch(() => ({}));
-  if (!postRes.ok) throw new Error(`bluesky_post_${postRes.status}`);
+  if (!postRes.ok) throw new Error(`bluesky_post_${postRes.status}:${data?.message || ''}`);
   return { remoteId: data.uri };
 }
 
@@ -328,7 +362,7 @@ export function resolveSocialImageUrl(entry) {
     : (PERSONA_OG_IMAGES[personaKey] || 'https://www.languageticket.com/pinterest-assets/v2/pin-v2-01-readiness-check.webp'));
 }
 
-export async function fetchVaultSocialStatus(env, fetchFn = globalThis.fetch) {
+export async function fetchVaultSocialSnapshot(env, fetchFn = globalThis.fetch) {
   const token = String(env?.OMNI_BRIDGE_TOKEN || '').trim();
   if (!token) return null;
   const baseUrl = String(env?.LT_PUBLIC_ORIGIN || env?.OMNI_API_BASE || DEFAULT_OMNI_ORIGIN).replace(/\/+$/, '');
@@ -338,10 +372,19 @@ export async function fetchVaultSocialStatus(env, fetchFn = globalThis.fetch) {
     });
     if (!res?.ok) return null;
     const data = await res.json().catch(() => null);
-    return data?.ok ? (data.channels || {}) : null;
+    if (!data?.ok) return null;
+    return {
+      channels: data.channels || {},
+      recentLogs: Array.isArray(data.recentLogs) ? data.recentLogs : [],
+    };
   } catch {
     return null;
   }
+}
+
+export async function fetchVaultSocialStatus(env, fetchFn = globalThis.fetch) {
+  const snap = await fetchVaultSocialSnapshot(env, fetchFn);
+  return snap ? snap.channels : null;
 }
 
 async function transcodeRemoteImageToJpeg(imageUrl) {
@@ -365,18 +408,28 @@ async function transcodeRemoteImageToJpeg(imageUrl) {
     const dataUri = `data:${ct};base64,${Buffer.from(arrBuf).toString('base64')}`;
     const jpgB64 = await page.evaluate(async (src) => {
       const img = new Image();
-      img.src = src;
-      await img.decode();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error('img_onload_error'));
+        img.src = src;
+      });
+      if (typeof img.decode === 'function') {
+        await img.decode().catch(() => {});
+      }
+      const w = img.naturalWidth || 1200;
+      const h = img.naturalHeight || 630;
       const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth || 1200;
-      canvas.height = img.naturalHeight || 630;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#0b0f17';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
-      return canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL('image/jpeg', 0.88).split(',')[1] || '';
     }, dataUri);
-    return Buffer.from(jpgB64, 'base64');
+    const outBuf = Buffer.from(jpgB64, 'base64');
+    if (outBuf.byteLength < 64) throw new Error('jpeg_transcode_empty');
+    return outBuf;
   } finally {
     await browser.close();
   }
@@ -460,7 +513,14 @@ export async function distributeEntries(options = {}) {
   const pubLog = readJsonSafe(pubLogPath, { entries: [], failures: [] });
   const distLog = readJsonSafe(distLogPath, { posts: [] });
   const candidates = options.entries || (pubLog.entries || []).filter((e) => e.date === today);
-  const vaultChannels = await fetchVaultSocialStatus(env, fetchFn);
+  const vaultSnap = await fetchVaultSocialSnapshot(env, fetchFn);
+  const vaultChannels = vaultSnap ? vaultSnap.channels : null;
+  const vaultPublishedKeys = new Set();
+  for (const r of (vaultSnap?.recentLogs || [])) {
+    if (String(r?.status || '') !== 'published' || !r?.slug || !r?.channel) continue;
+    const mappedCh = r.channel === 'telegram' ? 'telegram_channel' : (r.channel === 'discord' ? 'discord_announce' : r.channel);
+    vaultPublishedKeys.add(`${mappedCh}::${String(r.slug).toLowerCase()}`);
+  }
 
   const channels = [
     {
@@ -488,7 +548,13 @@ export async function distributeEntries(options = {}) {
       enabled: Boolean(env.DISCORD_ANNOUNCEMENTS_WEBHOOK || vaultChannels?.discordReady),
       fn: (entry, e, f) => e.DISCORD_ANNOUNCEMENTS_WEBHOOK ? postDiscordAnnounce(entry, e, f) : publishViaVaultBridge(entry, 'discord_announce', e, { fetchFn: f }),
     },
-    { name: 'x', enabled: Boolean(env.X_BEARER_TOKEN || env.X_POST_WEBHOOK_URL), fn: postX },
+    {
+      name: 'x',
+      enabled: Boolean(env.X_POST_WEBHOOK_URL || vaultChannels?.xReady || env.X_BEARER_TOKEN || (env.X_REFRESH_TOKEN && env.X_CLIENT_ID && env.X_CLIENT_SECRET)),
+      fn: (entry, e, f) => (!e.X_POST_WEBHOOK_URL && vaultChannels?.xReady && e.OMNI_BRIDGE_TOKEN)
+        ? publishViaVaultBridge(entry, 'x', e, { fetchFn: f })
+        : postX(entry, e, f),
+    },
   ];
 
   const results = [];
@@ -502,8 +568,14 @@ export async function distributeEntries(options = {}) {
         results.push({ slug: entry.slug, channel: ch.name, status: 'skipped_unconfigured' });
         continue;
       }
-      const already = (distLog.posts || []).some((p) => p.channel === ch.name && p.slug === entry.slug && p.status === 'posted');
-      if (already) {
+      if ((ch.name === 'devto' || ch.name === 'hashnode') && entry.lang !== 'en') {
+        results.push({ slug: entry.slug, channel: ch.name, status: 'skipped_english_only_channel' });
+        continue;
+      }
+      const alreadyLocal = (distLog.posts || []).some((p) => p.channel === ch.name && p.slug === entry.slug && p.status === 'posted');
+      const alreadyEntry = Array.isArray(entry.distributedChannels) && entry.distributedChannels.includes(ch.name);
+      const alreadyVault = vaultPublishedKeys.has(`${ch.name}::${String(entry.slug || '').toLowerCase()}`);
+      if (alreadyLocal || alreadyEntry || alreadyVault) {
         results.push({ slug: entry.slug, channel: ch.name, status: 'skipped_already_posted' });
         continue;
       }
