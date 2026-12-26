@@ -386,6 +386,114 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-26",
+      "file": "003-executive-english-standup-updates-and-stakeholder-pushback.json",
+      "slug": "executive-english-standup-updates-and-stakeholder-pushback",
+      "lang": "en",
+      "persona": "students",
+      "track": "business-career",
+      "title": "Executive English for Daily Standups and Diplomatic Stakeholder Pushback",
+      "metaDescription": "Deliver crisp 45-second English standup updates and push back on unrealistic stakeholder scope or deadlines politely using B2–C1 trade-off framing.",
+      "socialBlurb": "Stop rambling through three-minute status updates or saying yes to impossible sprint deadlines. Practise the 3-beat English standup structure and diplomatic trade-off pushback in three interactive challenges.",
+      "url": "https://www.languageticket.org/articles/executive-english-standup-updates-and-stakeholder-pushback/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/fr/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/fr/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky",
+        "discord_announce",
+        "facebook",
+        "telegram_channel"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "file": "004-student-roadmap-a0-to-c2-live-english.json",
+      "slug": "student-roadmap-a0-to-c2-live-english",
+      "lang": "fr",
+      "persona": "students",
+      "track": "speaking-pronunciation",
+      "title": "Feuille de route complète A0 à C2 : bâtir une vraie aisance orale en séances de 60 minutes",
+      "metaDescription": "Découvrez le plan étape par étape pour passer de débutant A0 à l’aisance C2 grâce à des cours d’anglais en direct de 60 minutes, sans abonnement annuel imposé.",
+      "socialBlurb": "Comment passer méthodiquement de phrases courtes hésitantes à une prise de parole fluide en réunion ou en examen ? Voici la feuille de route orale complète de A0 à C2 et son rythme hebdomadaire optimal.",
+      "url": "https://www.languageticket.org/fr/articles/student-roadmap-a0-to-c2-live-english/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/fr/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/fr/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky",
+        "discord_announce",
+        "facebook",
+        "telegram_channel"
+      ]
     }
   ],
   "failures": []
