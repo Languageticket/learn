@@ -494,6 +494,111 @@
         "facebook",
         "telegram_channel"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "file": "005-ielts-speaking-part-2-and-3-band-7-coherence-blueprint.json",
+      "slug": "ielts-speaking-part-2-and-3-band-7-coherence-blueprint",
+      "lang": "en",
+      "persona": "students",
+      "track": "ielts-exams",
+      "title": "IELTS Speaking Part 2 and Part 3 Blueprint: Building Band 7+ Coherence Naturally",
+      "metaDescription": "Structure your 2-minute IELTS Speaking Part 2 long turn and Part 3 abstract answers with natural discourse markers instead of stiff memorized templates.",
+      "socialBlurb": "Memorized essay transitions often trap IELTS Speaking candidates at Band 6.0. Practise the 3-Timeframe Part 2 arc and the PMEC Part 3 analytical blueprint inside these three interactive exam challenges.",
+      "url": "https://www.languageticket.org/articles/ielts-speaking-part-2-and-3-band-7-coherence-blueprint/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/de/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/de/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky",
+        "discord_announce",
+        "facebook",
+        "telegram_channel"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "file": "006-student-roadmap-a0-to-c2-live-english.json",
+      "slug": "student-roadmap-a0-to-c2-live-english",
+      "lang": "de",
+      "persona": "students",
+      "track": "speaking-pronunciation",
+      "title": "Der komplette Lernfahrplan von A0 bis C2: Flüssig Englisch sprechen in 60-Minuten-Kursen",
+      "metaDescription": "Schritt-für-Schritt-Plan für Erwachsene und Studierende: Wie Sie ohne Jahresbindung in vollen 60-Minuten-Live-Stunden systematisch von A0 bis C2 aufsteigen.",
+      "socialBlurb": "Wie gelingt der systematische Aufstieg von ersten kurzen englischen Sätzen bis zu souveränen Fachgesprächen auf C1 und C2? Hier ist der praxiserprobte 60-Minuten-Fahrplan für jede CEFR-Stufe.",
+      "url": "https://www.languageticket.org/de/articles/student-roadmap-a0-to-c2-live-english/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/de/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/de/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky"
+      ]
     }
   ],
   "failures": []
