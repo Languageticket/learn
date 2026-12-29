@@ -5,10 +5,19 @@
     <link>https://www.languageticket.org/pt/</link>
     <description>Escolha seu papel e responda 3 perguntas para montar sua trilha.</description>
     <language>pt</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:05:57 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:00:19 GMT</lastBuildDate>
     <atom:link href="https://www.languageticket.org/pt/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
+    <item>
+      <title>Roteiro completo do A0 ao C2: como construir fluência oral real em aulas de 60 minutos</title>
+      <link>https://www.languageticket.org/pt/articles/student-roadmap-a0-to-c2-live-english/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/pt/articles/student-roadmap-a0-to-c2-live-english/</guid>
+      <pubDate>Tue, 29 Dec 2026 07:00:19 GMT</pubDate>
+      <description>Guia prático passo a passo para universitários e adultos evoluírem do iniciante A0 à fluência C2 em aulas de inglês ao vivo de 60 minutos sem contrato anual.</description>
+      <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
     <item>
       <title>Como funcionam o teste oral CEFR ao vivo e os materiais estruturados na LanguageTicket</title>
       <link>https://www.languageticket.org/pt/articles/how-cefr-placement-and-structured-materials-work/</link>

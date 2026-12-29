@@ -704,6 +704,111 @@
       "distributedChannels": [
         "bluesky"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "file": "009-running-global-client-discovery-calls-in-english-for-b2-teams.json",
+      "slug": "running-global-client-discovery-calls-in-english-for-b2-teams",
+      "lang": "en",
+      "persona": "organizations",
+      "track": "team-programs",
+      "title": "Running Global Client Discovery Calls in English: Playbook for B2 Customer Teams",
+      "metaDescription": "Equip B2 sales, solutions, and account teams to lead 30-minute English client discovery calls with agenda contracts, layered probing, and clean next-step recaps.",
+      "socialBlurb": "Why do technically strong B2 teams rush into feature demos instead of uncovering real client pain on English discovery calls? Train consultative agenda contracts and two-layer probing with this interactive team playbook.",
+      "url": "https://www.languageticket.org/articles/running-global-client-discovery-calls-in-english-for-b2-teams/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/pt/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/pt/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky",
+        "discord_announce",
+        "facebook",
+        "telegram_channel"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "file": "010-student-roadmap-a0-to-c2-live-english.json",
+      "slug": "student-roadmap-a0-to-c2-live-english",
+      "lang": "pt",
+      "persona": "students",
+      "track": "speaking-pronunciation",
+      "title": "Roteiro completo do A0 ao C2: como construir fluência oral real em aulas de 60 minutos",
+      "metaDescription": "Guia prático passo a passo para universitários e adultos evoluírem do iniciante A0 à fluência C2 em aulas de inglês ao vivo de 60 minutos sem contrato anual.",
+      "socialBlurb": "Como evoluir com método desde frases curtas iniciais até liderar reuniões e entrevistas internacionais em inglês? Confira o roteiro oral completo do A0 ao C2 em sessões ao vivo de 60 minutos.",
+      "url": "https://www.languageticket.org/pt/articles/student-roadmap-a0-to-c2-live-english/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/pt/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/pt/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky"
+      ]
     }
   ],
   "failures": []
