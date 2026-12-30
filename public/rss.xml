@@ -5,10 +5,28 @@
     <link>https://www.languageticket.org/</link>
     <description>Pick your role below and answer 3 quick questions to unlock your tailored reading path—whether you are learning, parenting, teaching, training a team, or partnering with us.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:00:19 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:00:16 GMT</lastBuildDate>
     <atom:link href="https://www.languageticket.org/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
+    <item>
+      <title>How Many Live Speaking Hours Each CEFR Level Actually Takes (Realistic 2026 Math)</title>
+      <link>https://www.languageticket.org/articles/how-many-live-speaking-hours-each-cefr-level-actually-takes/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/articles/how-many-live-speaking-hours-each-cefr-level-actually-takes/</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:16 GMT</pubDate>
+      <description>Use Cambridge guided-learning-hour benchmarks to calculate realistic timelines and transparent EGP/USD budgets from A1 to C1 across Private and Quad live classes.</description>
+      <enclosure url="https://www.languageticket.org/images/cefr-review.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/cefr-review.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>A0’dan C2’ye Eksiksiz Öğrenci Yol Haritası: 60 Dakikalık Canlı Derslerle Akıcı İngilizce</title>
+      <link>https://www.languageticket.org/tr/articles/student-roadmap-a0-to-c2-live-english/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/tr/articles/student-roadmap-a0-to-c2-live-english/</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:16 GMT</pubDate>
+      <description>Üniversite öğrencileri ve yetişkinler için yıllık sözleşme olmadan 60 dakikalık canlı derslerle sıfırdan A0 seviyesinden C2 akıcılığına adım adım ulaşma planı.</description>
+      <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
     <item>
       <title>Running Global Client Discovery Calls in English: Playbook for B2 Customer Teams</title>
       <link>https://www.languageticket.org/articles/running-global-client-discovery-calls-in-english-for-b2-teams/</link>

@@ -809,6 +809,111 @@
       "distributedChannels": [
         "bluesky"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "file": "011-how-many-live-speaking-hours-each-cefr-level-actually-takes.json",
+      "slug": "how-many-live-speaking-hours-each-cefr-level-actually-takes",
+      "lang": "en",
+      "persona": "compare",
+      "track": "formats-pricing",
+      "title": "How Many Live Speaking Hours Each CEFR Level Actually Takes (Realistic 2026 Math)",
+      "metaDescription": "Use Cambridge guided-learning-hour benchmarks to calculate realistic timelines and transparent EGP/USD budgets from A1 to C1 across Private and Quad live classes.",
+      "socialBlurb": "Forget \"fluent in 21 days\" myths. Here is how official Cambridge guided-learning-hour benchmarks translate into realistic weekly live speaking schedules from A1 to C1.",
+      "url": "https://www.languageticket.org/articles/how-many-live-speaking-hours-each-cefr-level-actually-takes/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/tr/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/tr/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky",
+        "discord_announce",
+        "facebook",
+        "telegram_channel"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "file": "012-student-roadmap-a0-to-c2-live-english.json",
+      "slug": "student-roadmap-a0-to-c2-live-english",
+      "lang": "tr",
+      "persona": "students",
+      "track": "speaking-pronunciation",
+      "title": "A0’dan C2’ye Eksiksiz Öğrenci Yol Haritası: 60 Dakikalık Canlı Derslerle Akıcı İngilizce",
+      "metaDescription": "Üniversite öğrencileri ve yetişkinler için yıllık sözleşme olmadan 60 dakikalık canlı derslerle sıfırdan A0 seviyesinden C2 akıcılığına adım adım ulaşma planı.",
+      "socialBlurb": "Kısa ve duraksamalı cümlelerden uluslararası toplantıları özgüvenle yönetmeye adım adım nasıl geçilir? 60 dakikalık canlı derslerle A0’dan C2’ye uzanan eksiksiz konuşma yol haritasını inceleyin.",
+      "url": "https://www.languageticket.org/tr/articles/student-roadmap-a0-to-c2-live-english/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/tr/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/tr/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky"
+      ]
     }
   ],
   "failures": []

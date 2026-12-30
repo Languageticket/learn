@@ -5,10 +5,19 @@
     <link>https://www.languageticket.org/tr/</link>
     <description>Rolünüzü seçin, 3 kısa soruyu yanıtlayın ve okuma planınızı hemen görün.</description>
     <language>tr</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:05:57 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:00:16 GMT</lastBuildDate>
     <atom:link href="https://www.languageticket.org/tr/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
+    <item>
+      <title>A0’dan C2’ye Eksiksiz Öğrenci Yol Haritası: 60 Dakikalık Canlı Derslerle Akıcı İngilizce</title>
+      <link>https://www.languageticket.org/tr/articles/student-roadmap-a0-to-c2-live-english/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/tr/articles/student-roadmap-a0-to-c2-live-english/</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:16 GMT</pubDate>
+      <description>Üniversite öğrencileri ve yetişkinler için yıllık sözleşme olmadan 60 dakikalık canlı derslerle sıfırdan A0 seviyesinden C2 akıcılığına adım adım ulaşma planı.</description>
+      <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
     <item>
       <title>LanguageTicket Canlı CEFR Seviye Tespiti ve Etkileşimli Ders Materyalleri Nasıl Çalışır?</title>
       <link>https://www.languageticket.org/tr/articles/how-cefr-placement-and-structured-materials-work/</link>
