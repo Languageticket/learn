@@ -5,10 +5,28 @@
     <link>https://www.languageticket.org/</link>
     <description>Pick your role below and answer 3 quick questions to unlock your tailored reading path—whether you are learning, parenting, teaching, training a team, or partnering with us.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:00:16 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:00:20 GMT</lastBuildDate>
     <atom:link href="https://www.languageticket.org/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
+    <item>
+      <title>Eliciting 80% Student Talk Time in 60-Minute Online English Lessons</title>
+      <link>https://www.languageticket.org/articles/eliciting-80-percent-student-talk-time-in-60-minute-online-lessons/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/articles/eliciting-80-percent-student-talk-time-in-60-minute-online-lessons/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:00:20 GMT</pubDate>
+      <description>Practical online teaching techniques—wait-time discipline, concise ICQs, visual elicitation, and delayed error boards—to maximize learner speech in 60-minute classes.</description>
+      <enclosure url="https://www.languageticket.org/images/teachers-workshop.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/teachers-workshop.webp" medium="image" type="image/webp"/>
+    </item>
+    <item>
+      <title>A0からC2までの完全スピーキング設計図：60分ライブ授業で実践英語力を伸ばす方法</title>
+      <link>https://www.languageticket.org/ja/articles/student-roadmap-a0-to-c2-live-english/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/ja/articles/student-roadmap-a0-to-c2-live-english/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:00:20 GMT</pubDate>
+      <description>年間契約の縛りなしで、超初級A0から上級C2まで60分間のライブ英会話レッスンと週次ルーティンで段階的にスピーキング力を引き上げる実践ロードマップ。</description>
+      <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
     <item>
       <title>How Many Live Speaking Hours Each CEFR Level Actually Takes (Realistic 2026 Math)</title>
       <link>https://www.languageticket.org/articles/how-many-live-speaking-hours-each-cefr-level-actually-takes/</link>

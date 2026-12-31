@@ -914,6 +914,111 @@
       "distributedChannels": [
         "bluesky"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "file": "013-eliciting-80-percent-student-talk-time-in-60-minute-online-lessons.json",
+      "slug": "eliciting-80-percent-student-talk-time-in-60-minute-online-lessons",
+      "lang": "en",
+      "persona": "teachers",
+      "track": "lesson-craft",
+      "title": "Eliciting 80% Student Talk Time in 60-Minute Online English Lessons",
+      "metaDescription": "Practical online teaching techniques—wait-time discipline, concise ICQs, visual elicitation, and delayed error boards—to maximize learner speech in 60-minute classes.",
+      "socialBlurb": "Are unconscious teacher echoes and 1.5-second silence rescues quietly eating half your online speaking class? Test four high-craft elicitation moves for 60-minute lessons in this interactive educator guide.",
+      "url": "https://www.languageticket.org/articles/eliciting-80-percent-student-talk-time-in-60-minute-online-lessons/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/ja/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/ja/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky",
+        "discord_announce",
+        "facebook",
+        "telegram_channel"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "file": "014-student-roadmap-a0-to-c2-live-english.json",
+      "slug": "student-roadmap-a0-to-c2-live-english",
+      "lang": "ja",
+      "persona": "students",
+      "track": "speaking-pronunciation",
+      "title": "A0からC2までの完全スピーキング設計図：60分ライブ授業で実践英語力を伸ばす方法",
+      "metaDescription": "年間契約の縛りなしで、超初級A0から上級C2まで60分間のライブ英会話レッスンと週次ルーティンで段階的にスピーキング力を引き上げる実践ロードマップ。",
+      "socialBlurb": "短いフレーズに詰まる段階から、海外会議や英語面接を堂々とリードする段階までどう進めばいいのか？60分ライブ授業でA0からC2まで着実に積み上げる実践スピーキング設計図を公開しました。",
+      "url": "https://www.languageticket.org/ja/articles/student-roadmap-a0-to-c2-live-english/",
+      "pingResults": {
+        "indexNow": [
+          {
+            "host": "api.indexnow.org",
+            "status": 429,
+            "retryAfter": null
+          },
+          {
+            "host": "www.bing.com",
+            "status": 429,
+            "retryAfter": null
+          }
+        ],
+        "webSub": [
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.appspot.com/",
+            "feed": "https://www.languageticket.org/ja/rss.xml",
+            "status": 204
+          },
+          {
+            "hub": "https://pubsubhubbub.superfeedr.com/",
+            "feed": "https://www.languageticket.org/ja/rss.xml",
+            "status": 204
+          }
+        ]
+      },
+      "distributedChannels": [
+        "bluesky"
+      ]
     }
   ],
   "failures": []

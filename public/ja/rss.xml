@@ -5,10 +5,19 @@
     <link>https://www.languageticket.org/ja/</link>
     <description>役割を選んで3つの質問に答えるだけで、最適な記事ルートを提案します。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:05:57 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:00:20 GMT</lastBuildDate>
     <atom:link href="https://www.languageticket.org/ja/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <atom:link href="https://pubsubhubbub.superfeedr.com/" rel="hub"/>
+    <item>
+      <title>A0からC2までの完全スピーキング設計図：60分ライブ授業で実践英語力を伸ばす方法</title>
+      <link>https://www.languageticket.org/ja/articles/student-roadmap-a0-to-c2-live-english/</link>
+      <guid isPermaLink="true">https://www.languageticket.org/ja/articles/student-roadmap-a0-to-c2-live-english/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:00:20 GMT</pubDate>
+      <description>年間契約の縛りなしで、超初級A0から上級C2まで60分間のライブ英会話レッスンと週次ルーティンで段階的にスピーキング力を引き上げる実践ロードマップ。</description>
+      <enclosure url="https://www.languageticket.org/images/spoken-english.webp" length="45000" type="image/webp"/>
+      <media:content url="https://www.languageticket.org/images/spoken-english.webp" medium="image" type="image/webp"/>
+    </item>
     <item>
       <title>LanguageTicketのライブCEFR英語力診断と60分インタラクティブ教材の仕組み</title>
       <link>https://www.languageticket.org/ja/articles/how-cefr-placement-and-structured-materials-work/</link>
